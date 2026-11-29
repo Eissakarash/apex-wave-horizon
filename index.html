@@ -135,6 +135,7 @@ body.mn-open .awh-mnav nav a{opacity:1;transform:none;transition-delay:calc(var(
 .awh-mnav nav a:active,.awh-mnav nav a:hover{color:#C99A3D}
 .mn-cta{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:999px;background:#C99A3D;color:#0B1F3B !important;font-weight:700;font-size:17px}
 .mn-foot{display:flex;flex-direction:column;gap:8px;font-size:15px}.mn-foot a{color:rgba(244,241,234,.75)}
+@keyframes awhStrip{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 @media(max-width:900px){
  html{scroll-padding-top:84px}
  .awh-hdr{position:fixed !important;background:rgba(7,21,40,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
@@ -144,17 +145,29 @@ body.mn-open .awh-mnav nav a{opacity:1;transform:none;transition-delay:calc(var(
  .awh-hdr a[href="#top"] span{font-size:13px !important;letter-spacing:1px !important}
  .awh-burger{display:flex;order:3}
  body.mn-open .awh-hdr{z-index:130 !important;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:transparent !important}
- #top>svg{opacity:.35}
+ #top>svg{display:none}
+ #top::after{content:'';position:absolute;left:-40%;right:-40%;bottom:-150px;height:220px;border-top:2px solid rgba(201,154,61,.75);border-radius:50%;pointer-events:none}
  #top{min-height:0 !important}
  #top>div{padding:116px 22px 110px !important;gap:24px !important}
  #top [style*="flex: 1 1 380px"]{display:none !important}
  #top h1{font-size:42px !important}
  [style*="padding: 22px 40px"]{flex-wrap:nowrap !important;overflow-x:auto;justify-content:flex-start !important;white-space:nowrap;padding:14px 20px !important;font-size:14px !important;scrollbar-width:none}
  [style*="padding: 22px 40px"]::-webkit-scrollbar{display:none}
- [style*="position: relative; height: 640px"]{height:420px !important}
+ [style*="position: relative; height: 640px"]{height:470px !important}
+ #scMain{width:88% !important;right:0 !important;height:300px !important}
+ [style*="position: relative; height: 640px"]>[aria-hidden="true"][style*="top: 34px"]{display:none}
+ #scSecWrap{width:46% !important;height:180px !important;left:0 !important}
+ #scCard{top:auto !important;bottom:0 !important;left:auto !important;right:0 !important;width:52%;min-width:0 !important;padding:12px 14px !important;gap:4px !important}
+ #scTitle{font-size:15px !important;line-height:1.5}#scScope{font-size:12px !important}
+ [style*="position: relative; height: 640px"] [style*="bottom: 120px; right: 4%"]{display:none !important}
+ .awh-strip-track{display:flex;width:max-content;animation:awhStrip 22s linear infinite}
+ .awh-strip-track>div{display:flex;align-items:center;gap:28px;padding-inline-end:28px}
  [style*="position: relative; height: 640px"] [style*="height: 470px"]{height:330px !important}
  [style*="position: relative; height: 640px"] [style*="height: 300px"]{height:190px !important;border-width:6px !important}
- [style*="position: relative; height: 640px"] svg{display:none}
+ [style*="position: relative; height: 640px"] svg:not(.awh-tri){display:none}
+.awh-tri-b{width:76px !important;height:96px !important;bottom:auto !important;top:250px !important;right:-6px !important}
+ .awh-frame2{width:46% !important;height:180px !important;left:-10px !important;bottom:-10px !important}
+ .awh-corner{display:none}
  [style*="position: relative; height: 640px"] [style*="min-width: 270px"]{min-width:0 !important;padding:14px 16px !important;top:auto !important;bottom:40px}
  [style*="padding: 44px"]{padding:28px 22px !important}
  [style*="padding: 36px 32px"],[style*="padding: 36px 28px"],[style*="padding: 44px 26px 40px"]{padding:26px 22px !important}
@@ -407,12 +420,19 @@ body.mn-open .awh-mnav nav a{opacity:1;transform:none;transition-delay:calc(var(
 </div>
 </div>
 <div style="flex: 1 1 520px; min-width: 0; position: relative; height: 640px">
+<!-- triangle clusters -->
+<svg class="awh-tri awh-tri-b" aria-hidden="true" viewBox="0 0 112 140" style="position: absolute; bottom: 24px; right: -10px; width: 112px; height: 140px; z-index: 0"><path d="M0 0h22L0 22z" fill="#F4F1EA" opacity="0.7" transform="rotate(0 11 11)"></path><path d="M28 0h22L28 22z" fill="#C99A3D" opacity="0.25" transform="rotate(270 39 11)"></path><path d="M84 0h22L84 22z" fill="#C99A3D" opacity="0.45" transform="rotate(270 95 11)"></path><path d="M0 28h22L0 50z" fill="#F4F1EA" opacity="0.25" transform="rotate(90 11 39)"></path><path d="M28 28h22L28 50z" fill="#C99A3D" opacity="0.45" transform="rotate(270 39 39)"></path><path d="M56 28h22L56 50z" fill="#C99A3D" opacity="0.9" transform="rotate(180 67 39)"></path><path d="M84 28h22L84 50z" fill="#C99A3D" opacity="0.45" transform="rotate(90 95 39)"></path><path d="M56 56h22L56 78z" fill="#C99A3D" opacity="0.45" transform="rotate(180 67 67)"></path><path d="M84 56h22L84 78z" fill="#C99A3D" opacity="0.7" transform="rotate(180 95 67)"></path><path d="M0 84h22L0 106z" fill="#C99A3D" opacity="0.25" transform="rotate(270 11 95)"></path><path d="M28 84h22L28 106z" fill="#F4F1EA" opacity="0.9" transform="rotate(270 39 95)"></path><path d="M56 84h22L56 106z" fill="#C99A3D" opacity="0.9" transform="rotate(0 67 95)"></path><path d="M0 112h22L0 134z" fill="#C99A3D" opacity="0.25" transform="rotate(180 11 123)"></path><path d="M28 112h22L28 134z" fill="#C99A3D" opacity="0.45" transform="rotate(0 39 123)"></path><path d="M56 112h22L56 134z" fill="#C99A3D" opacity="0.25" transform="rotate(90 67 123)"></path><path d="M84 112h22L84 134z" fill="#C99A3D" opacity="0.7" transform="rotate(180 95 123)"></path></svg>
+<!-- secondary frame -->
+<div class="awh-frame2" aria-hidden="true" style="position: absolute; bottom: -16px; left: -16px; width: 38%; height: 230px; border: 1px solid rgba(201,154,61,.55); z-index: 0"></div>
+<!-- corner accents -->
+<span class="awh-corner" aria-hidden="true" style="position: absolute; top: -14px; right: 16px; width: 46px; height: 46px; border-top: 2px solid #C99A3D; border-right: 2px solid #C99A3D; z-index: 2"></span>
+<span class="awh-corner" aria-hidden="true" style="position: absolute; top: 456px; right: 16px; width: 46px; height: 46px; border-bottom: 2px solid #C99A3D; border-right: 2px solid #C99A3D; z-index: 2"></span>
 <!-- gold offset frame -->
-<div aria-hidden="true" style="position: absolute; top: 34px; right: 0; width: 74%; height: 470px; border: 1px solid #C99A3D"></div>
+<div aria-hidden="true" style="position: absolute; top: 34px; right: 0; width: 74%; height: 470px; border: 1px solid rgba(201,154,61,.7)"></div>
 <!-- main photo -->
 <img id="scMain" src="assets/projects/bayan-1.jpg" alt="فلل خاصة – حي البيان" style="position: absolute; top: 0; right: 30px; width: 74%; height: 470px; object-fit: cover; box-shadow: 0 30px 60px rgba(11,31,59,.25)">
 <!-- geometric peaks pattern -->
-<svg aria-hidden="true" viewBox="0 0 120 150" style="position: absolute; left: 2%; top: 270px; width: 150px; height: 190px">
+<svg aria-hidden="true" viewBox="0 0 120 150" style="position: absolute; left: 2%; top: 250px; width: 120px; height: 150px">
 <g fill="#C99A3D">
 <path d="M0 0h24L0 24z" opacity=".9"></path><path d="M30 0l24 24H30z" opacity=".55"></path><path d="M60 0h24L60 24z" opacity=".35"></path>
 <path d="M0 30l24 24H0z" opacity=".55"></path><path d="M54 30v24H30z" opacity=".9"></path><path d="M60 30h24L60 54z" opacity=".55"></path>
@@ -423,11 +443,11 @@ body.mn-open .awh-mnav nav a{opacity:1;transform:none;transition-delay:calc(var(
 <g fill="#F4F1EA"><path d="M90 0l24 24H90z" opacity=".7"></path><path d="M114 30v24H90z" opacity=".4"></path><path d="M84 60v24H60z" opacity=".7"></path></g>
 </svg>
 <!-- secondary photo -->
-<div id="scSecWrap" style="position: absolute; bottom: 0; left: 6%; width: 50%; height: 300px; border: 10px solid #102A4C; box-shadow: 0 30px 60px rgba(11,31,59,.3); overflow: hidden">
+<div id="scSecWrap" style="position: absolute; bottom: 0; left: 0; width: 38%; height: 230px; border: 10px solid #102A4C; box-shadow: 0 30px 60px rgba(11,31,59,.3); overflow: hidden">
 <img id="scSec" src="assets/projects/bayan-2.jpg" alt="" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover">
 </div>
 <!-- floating project card -->
-<div id="scCard" style="position: absolute; top: 46px; left: 0; z-index: 3; min-width: 290px; background: #0B1F3B; border: 1px solid rgba(201,154,61,.45); border-radius: 8px; padding: 22px 26px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 24px 50px rgba(11,31,59,.35)">
+<div id="scCard" style="position: absolute; top: 46px; left: -48px; z-index: 3; min-width: 250px; background: #0B1F3B; border: 1px solid rgba(201,154,61,.45); border-radius: 8px; padding: 22px 26px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 24px 50px rgba(11,31,59,.35)">
 <span dir="ltr" style="font-family: Cinzel, serif; font-weight: 700; font-size: 13px; letter-spacing: 2px; color: #C99A3D; text-align: right" id="scNum">P-01</span>
 <span style="font-family: 'Alexandria', sans-serif; font-weight: 700; font-size: 21px; color: #F4F1EA" id="scTitle">فلل خاصة – حي البيان</span>
 <span style="font-size: 14px; color: #B9A999" id="scScope">من الأساسات حتى التسليم</span>
@@ -994,6 +1014,13 @@ function lbClose() { const lb = document.getElementById('lb'); lb.classList.remo
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('mn-open')) set(false); });
   addEventListener('resize', () => { if (innerWidth > 900) set(false); });
 })();
+(function () {
+  if (!matchMedia('(max-width: 900px)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const strip = document.querySelector('[style*="padding: 22px 40px"]'); if (!strip) return;
+  const items = strip.innerHTML;
+  strip.setAttribute('dir', 'ltr'); strip.style.overflow = 'hidden';
+  strip.innerHTML = '<div class="awh-strip-track"><div>' + items + '</div><div aria-hidden="true">' + items + '</div></div>';
+})();
 
 // ================= ABOUT SHOWCASE =================
 (function () {
@@ -1011,7 +1038,7 @@ function lbClose() { const lb = document.getElementById('lb'); lb.classList.remo
   P.forEach(p => { [p.a, p.b].forEach(u => { const im = new Image(); im.src = u; }); });
   let i = 0, timer = null, paused = false;
   function swap(img, src) {
-    const n = img.cloneNode(); n.removeAttribute('id'); n.src = src; n.classList.add('sc-fade');
+    const n = img.cloneNode(), cs = getComputedStyle(img); n.removeAttribute('id'); ['top', 'right', 'left', 'width', 'height'].forEach(k => { n.style[k] = cs[k]; }); n.style.zIndex = 1; n.src = src; n.classList.add('sc-fade');
     img.parentNode.insertBefore(n, img.nextSibling);
     requestAnimationFrame(() => requestAnimationFrame(() => n.classList.add('in')));
     setTimeout(() => { img.src = src; n.remove(); }, 950);
