@@ -155,7 +155,8 @@ body.mn-open .awh-mnav nav a{opacity:1;transform:none;transition-delay:calc(var(
  [style*="padding: 22px 40px"]::-webkit-scrollbar{display:none}
  [style*="position: relative; height: 640px"]{height:470px !important}
  #scMain{width:88% !important;right:0 !important;height:300px !important}
- [style*="position: relative; height: 640px"]>[aria-hidden="true"][style*="top: 34px"]{display:none}
+ [style*="position: relative; height: 640px"]>[aria-hidden="true"][style*="top: 34px"]{display:block !important;top:16px !important;right:16px !important;width:88% !important;height:300px !important;border-color:rgba(201,154,61,.55) !important}
+ [style*="position: relative; height: 640px"] svg[viewBox="0 0 120 150"]{display:block !important;left:-6px !important;top:24px !important;width:52px !important;height:66px !important;opacity:.85}
  #scSecWrap{width:46% !important;height:180px !important;left:0 !important}
  #scCard{top:auto !important;bottom:0 !important;left:auto !important;right:0 !important;width:52%;min-width:0 !important;padding:12px 14px !important;gap:4px !important}
  #scTitle{font-size:15px !important;line-height:1.5}#scScope{font-size:12px !important}
@@ -1031,17 +1032,17 @@ function lbClose() { const lb = document.getElementById('lb'); lb.classList.remo
     { t: 'Private Villas – Al Yasmin', s: 'Construction & exterior finishes', a: 'assets/projects/yasmin-1.jpg', b: 'assets/projects/yasmin-3.jpg' },
     { t: 'Real Estate Developer Sales Office', s: 'Design, build & fit-out', a: 'assets/projects/sales-1.jpg', b: 'assets/projects/sales-2.jpg' }
   ];
-  const D = 2000, bars = [...document.querySelectorAll('#scBars i')];
+  const D = 3500, bars = [...document.querySelectorAll('#scBars i')];
   const ids = ['scNum', 'scTitle', 'scScope'].map(id => document.getElementById(id)); ids.forEach(e => e.classList.add('sc-t'));
   document.getElementById('scBars').style.setProperty('--o', document.documentElement.dir === 'rtl' ? 'right' : 'left');
   document.getElementById('scBars').style.setProperty('--d', D + 'ms');
   P.forEach(p => { [p.a, p.b].forEach(u => { const im = new Image(); im.src = u; }); });
   let i = 0, timer = null, paused = false;
   function swap(img, src) {
-    const n = img.cloneNode(), cs = getComputedStyle(img); n.removeAttribute('id'); ['top', 'right', 'left', 'width', 'height'].forEach(k => { n.style[k] = cs[k]; }); n.style.zIndex = 1; n.src = src; n.classList.add('sc-fade');
+    const n = img.cloneNode(), cs = getComputedStyle(img); n.removeAttribute('id'); const r = img.getBoundingClientRect(), pr = img.offsetParent.getBoundingClientRect(); const op = img.offsetParent; [['top', (r.top - pr.top - op.clientTop) + 'px'], ['left', (r.left - pr.left - op.clientLeft) + 'px'], ['right', 'auto'], ['bottom', 'auto'], ['width', r.width + 'px'], ['height', r.height + 'px'], ['inset', 'auto'], ['transform', 'none']].forEach(([k, v]) => { if (k !== 'inset') n.style.setProperty(k, v, 'important'); }); n.style.setProperty('z-index', '2', 'important'); n.src = src; n.classList.add('sc-fade');
     img.parentNode.insertBefore(n, img.nextSibling);
     requestAnimationFrame(() => requestAnimationFrame(() => n.classList.add('in')));
-    setTimeout(() => { img.src = src; n.remove(); }, 950);
+    setTimeout(() => { img.src = src; img.onload = () => { n.remove(); img.onload = null; }; if (img.complete) { n.remove(); } }, 950);
   }
   function bar() { bars.forEach((b, k) => { b.classList.remove('on'); b.classList.toggle('done', k < i); }); void bars[0].offsetWidth; bars[i].classList.add('on'); }
   function go(k) {
