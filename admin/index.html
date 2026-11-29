@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة التحكم | APEX WAVE HORIZON</title>
+<link rel="icon" href="../assets/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1F3B;--deep:#071528;--panel:#0E2547;--panel2:#102A4C;--gold:#C99A3D;--gold2:#E2BC6E;--ivory:#F4F1EA;--mut:rgba(244,241,234,.66);--line:rgba(201,154,61,.22);--red:#E57B7B;--green:#6FCF97;--blue:#7FB2F0}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--deep);color:var(--ivory);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-size:15px}
+a{color:var(--gold);text-decoration:none}
+h1,h2,h3{font-family:'Alexandria',sans-serif;margin:0}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:15px;color:var(--ivory);background:var(--navy);border:1px solid rgba(244,241,234,.16);border-radius:12px;padding:12px 14px;width:100%;outline:none;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:500;color:var(--mut)}
+.hidden{display:none !important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid transparent;font-weight:600;font-size:14px;transition:all .2s;white-space:nowrap}
+.btn-gold{background:var(--gold);color:var(--navy)}.btn-gold:hover{background:var(--gold2)}
+.btn-ghost{background:transparent;border-color:rgba(244,241,234,.2);color:var(--ivory)}.btn-ghost:hover{border-color:var(--gold);color:var(--gold2)}
+.btn-danger{background:transparent;border-color:rgba(229,123,123,.4);color:var(--red)}.btn-danger:hover{background:rgba(229,123,123,.1)}
+.btn-sm{min-height:36px;padding:0 14px;font-size:13px}
+.icon-btn{width:38px;height:38px;border-radius:10px;border:1px solid rgba(244,241,234,.14);background:transparent;color:var(--ivory);display:inline-flex;align-items:center;justify-content:center}
+.icon-btn:hover{border-color:var(--gold);color:var(--gold2)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px}
+.eyebrow{font-family:Cinzel,serif;letter-spacing:3px;font-size:11px;color:var(--gold)}
+/* login */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(90% 90% at 50% 30%,#14325C 0%,#0B1F3B 50%,#050F1E 100%)}
+.login-card{width:100%;max-width:420px;padding:44px 36px;display:flex;flex-direction:column;gap:20px;position:relative;overflow:hidden}
+.login-card:after{content:'';position:absolute;left:-60px;right:-60px;bottom:-110px;height:160px;border-top:2px solid var(--gold);border-radius:50%;opacity:.7}
+/* app layout */
+#app{display:flex;min-height:100vh}
+aside{width:270px;flex:none;background:var(--navy);border-left:1px solid var(--line);display:flex;flex-direction:column;padding:26px 18px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:12px;padding:0 6px 26px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.brand img{height:46px}
+.brand b{font-family:Cinzel,serif;font-size:14px;letter-spacing:1.5px;display:block}
+.brand small{font-size:11px;color:var(--mut)}
+.nav{display:flex;flex-direction:column;gap:6px;flex:1}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;border-radius:14px;border:0;background:transparent;color:var(--mut);font-size:15px;font-weight:500;text-align:right;position:relative}
+.nav button:hover{background:rgba(244,241,234,.04);color:var(--ivory)}
+.nav button.on{background:rgba(201,154,61,.12);color:var(--gold2)}
+.nav button.on:before{content:'';position:absolute;right:-18px;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--gold)}
+.nav .badge{margin-right:auto;min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:var(--gold);color:var(--navy);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.side-foot{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
+.side-foot a,.side-foot button{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:12px;border:0;background:transparent;color:var(--mut);font-size:14px}
+.side-foot a:hover,.side-foot button:hover{color:var(--gold2);background:rgba(244,241,234,.04)}
+main{flex:1;min-width:0;padding:30px 38px 60px}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+.topbar h1{font-size:28px;font-weight:800}
+.topbar p{margin:6px 0 0;color:var(--mut);font-size:14px}
+.user-chip{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--mut)}
+.user-chip span.av{width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:700;display:flex;align-items:center;justify-content:center;font-family:Cinzel,serif}
+.demo-bar{margin-bottom:22px;padding:12px 18px;border-radius:14px;border:1px dashed rgba(201,154,61,.5);background:rgba(201,154,61,.08);color:var(--gold2);font-size:14px;line-height:1.7}
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:26px}
+.tile{padding:22px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
+.tile .ic{width:46px;height:46px;border-radius:14px;background:rgba(201,154,61,.12);display:flex;align-items:center;justify-content:center;color:var(--gold)}
+.tile b{font-family:Cinzel,serif;font-size:34px;line-height:1}
+.tile span{color:var(--mut);font-size:14px}
+.tile.hl{background:linear-gradient(150deg,#C99A3D,#A47A2A);border:0;color:var(--navy)}
+.tile.hl span{color:rgba(11,31,59,.75)}.tile.hl .ic{background:rgba(11,31,59,.14);color:var(--navy)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px}.grid2>*,.tiles>*{min-width:0}
+.sec{padding:24px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.sec-head h2{font-size:19px}
+/* table */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th{font-size:12px;font-weight:600;color:var(--mut);text-align:right;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:14px;border-bottom:1px solid rgba(244,241,234,.06);font-size:14px;vertical-align:middle}
+tr:hover td{background:rgba(244,241,234,.02)}
+td .name{font-weight:600;color:var(--ivory)}
+td .sub{font-size:12px;color:var(--mut);margin-top:3px}
+.status{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:600}
+.st-new{background:rgba(201,154,61,.16);color:var(--gold2)}
+.st-in_progress{background:rgba(127,178,240,.14);color:var(--blue)}
+.st-done{background:rgba(111,207,151,.14);color:var(--green)}
+.status:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+select.st-select{width:auto;padding:7px 12px;border-radius:999px;font-size:13px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{min-height:38px;padding:0 16px;border-radius:999px;border:1px solid rgba(244,241,234,.16);background:transparent;color:var(--mut);font-size:13px;font-weight:600}
+.tabs button.on{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.tabs button i{font-style:normal;opacity:.75;margin-right:4px}
+.search{max-width:280px}
+.empty{padding:50px 20px;text-align:center;color:var(--mut)}
+.empty svg{color:var(--gold);opacity:.6;margin-bottom:10px}
+/* project cards */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.pcard{overflow:hidden;display:flex;flex-direction:column}
+.pcard .cover{height:180px;position:relative;background:var(--navy)}
+.pcard .cover img{width:100%;height:100%;object-fit:cover;display:block}
+.pcard .pill{position:absolute;top:12px;right:12px;padding:5px 12px;border-radius:999px;background:var(--gold);color:var(--navy);font-size:12px;font-weight:700}
+.pcard .pub{position:absolute;top:12px;left:12px;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(7,21,40,.85)}
+.pcard .body{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pcard h3{font-size:17px}
+.pcard .meta{font-size:13px;color:var(--mut)}
+.pcard .acts{display:flex;gap:8px;padding:0 18px 18px;flex-wrap:wrap}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}.gcard{overflow:hidden;display:flex;flex-direction:column}.gimg{position:relative;aspect-ratio:4/3;background:var(--navy)}.gimg img{width:100%;height:100%;object-fit:cover;display:block}.gimg .pill{position:absolute;top:10px;right:10px;padding:4px 10px;border-radius:999px;background:var(--gold);color:var(--navy);font-size:11px;font-weight:700}.gbody{padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}.gcap{font-size:13px;line-height:1.6;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.gacts{display:flex;gap:6px;flex:none}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.lcard{padding:16px;display:flex;flex-direction:column;gap:12px}
+.lcard .logo{height:120px;border-radius:14px;background:var(--ivory);display:flex;align-items:center;justify-content:center;padding:16px}
+.lcard .logo img{max-width:100%;max-height:100%;object-fit:contain}
+.lcard .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+/* forms */
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.form-grid .full{grid-column:1/-1}
+.set-group{padding:26px;margin-bottom:18px}
+.set-group h2{font-size:18px;margin-bottom:4px}
+.set-group p.hint{margin:0 0 18px;color:var(--mut);font-size:13px}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px}
+.thumb{width:110px;height:84px;border-radius:10px;overflow:hidden;position:relative;border:1px solid var(--line);background:var(--navy)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb .x{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(7,21,40,.85);color:#fff;font-size:14px;line-height:1}
+.thumb .cv{position:absolute;bottom:4px;right:4px;font-size:10px;padding:2px 7px;border-radius:999px;background:var(--gold);color:var(--navy);font-weight:700}
+.drop{border:1.5px dashed rgba(201,154,61,.45);border-radius:14px;padding:18px;text-align:center;color:var(--mut);font-size:13px;cursor:pointer;position:relative}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.en-box{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:rgba(244,241,234,.02)}.en-box summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--gold2)}
+.check{flex-direction:row;align-items:center;gap:10px;font-size:14px;color:var(--ivory)}
+.check input{width:20px;height:20px;accent-color:var(--gold)}
+/* modal & toast */
+.modal-bg{position:fixed;inset:0;background:rgba(3,10,22,.72);backdrop-filter:blur(4px);display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;z-index:50;overflow-y:auto}
+.modal{width:100%;max-width:680px;padding:28px;display:flex;flex-direction:column;gap:18px}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.modal-head h2{font-size:20px}
+.modal-foot{display:flex;justify-content:flex-start;gap:10px;flex-wrap:wrap;padding-top:6px}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:10px 16px;font-size:14px}
+.kv dt{color:var(--mut)}.kv dd{margin:0;white-space:pre-wrap;word-break:break-word}
+#toasts{position:fixed;bottom:24px;left:24px;display:flex;flex-direction:column;gap:10px;z-index:60}
+.toast{padding:13px 18px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.4);font-size:14px;animation:tin .3s ease}
+.toast.err{border-color:rgba(229,123,123,.5);color:#F6C2C2}
+@keyframes tin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.spinner{width:22px;height:22px;border:2.5px solid rgba(201,154,61,.25);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading{display:flex;align-items:center;justify-content:center;gap:12px;padding:60px;color:var(--mut)}
+@media(max-width:1100px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){
+ #app{flex-direction:column}
+ aside{width:100%;min-width:0;height:auto;position:static;padding:14px;border-left:0;border-bottom:1px solid var(--line)}
+ html,body{overflow-x:hidden}
+ .tile b{font-size:28px}.tile{padding:16px}
+ .search{max-width:none}
+ #toasts{left:12px;right:12px}
+ .brand{padding-bottom:12px;margin-bottom:10px}
+ .nav{flex-direction:row;overflow-x:auto;gap:6px}
+ .nav button{width:auto;white-space:nowrap;padding:10px 14px}
+ .nav button.on:before{display:none}
+ .side-foot{flex-direction:row;border-top:0;padding-top:8px}
+ main{padding:22px 16px 50px}
+ .form-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<section id="login" class="hidden">
+<form class="card login-card" id="loginForm" novalidate>
+<div style="display:flex;align-items:center;gap:12px">
+<img src="../assets/logo-mark.png" alt="" style="height:54px">
+<div><div style="font-family:Cinzel,serif;font-weight:700;letter-spacing:1.5px">APEX <span style="color:var(--gold)">WAVE</span> HORIZON</div><div class="eyebrow" style="font-size:10px;margin-top:4px">ADMIN DASHBOARD</div></div>
+</div>
+<div><h1 style="font-size:24px">تسجيل الدخول</h1><p style="margin:6px 0 0;color:var(--mut);font-size:14px">لوحة التحكم الخاصة بإدارة الموقع.</p></div>
+<label>البريد الإلكتروني<input type="email" name="email" required autocomplete="username" dir="ltr"></label>
+<label>كلمة المرور<input type="password" name="password" required autocomplete="current-password" dir="ltr"></label>
+<p id="loginErr" class="hidden" role="alert" style="margin:0;color:var(--red);font-size:14px"></p>
+<button class="btn btn-gold" type="submit" id="loginBtn" style="min-height:50px;font-size:15px">دخول</button>
+<a href="../" style="font-size:13px;text-align:center;position:relative;z-index:1">← العودة للموقع</a>
+</form>
+</section>
+
+<!-- ================= APP ================= -->
+<div id="app" class="hidden">
+<aside>
+<div class="brand"><img src="../assets/logo-mark.png" alt=""><div><b>APEX <span style="color:var(--gold)">WAVE</span> HORIZON</b><small>لوحة التحكم</small></div></div>
+<nav class="nav" id="nav" aria-label="أقسام لوحة التحكم">
+<button data-page="overview"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>نظرة عامة</button>
+<button data-page="requests"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 4h16v12H5.2L4 17.2z"/><path d="M8 9h8M8 12h5"/></svg>طلبات عروض الأسعار<span class="badge hidden" id="newBadge">0</span></button>
+<button data-page="projects"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-5h6v5M9 10h.01M15 10h.01"/></svg>المشاريع</button>
+<button data-page="partners"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 10l4-4 4 1.5"/><path d="M22 10l-4-4-6 2-3 3a1.4 1.4 0 0 0 2 2l2.5-1.5"/><path d="M5 9.5l-1 1 6 6a1.4 1.4 0 0 0 2-2"/><path d="M12.5 13l2 2a1.4 1.4 0 0 0 2-2l-3-3"/></svg>الشركاء</button>
+<button data-page="gallery"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>معرض الصور</button>
+<button data-page="settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>بيانات التواصل والأرقام</button>
+</nav>
+<div class="side-foot">
+<a href="../" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>عرض الموقع</a>
+<button id="logoutBtn" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M15 4h4a1 1 0 011 1v14a1 1 0 01-1 1h-4M10 8l-4 4 4 4M6 12h11"/></svg>تسجيل الخروج</button>
+</div>
+</aside>
+<main>
+<div id="demoBar" class="demo-bar hidden">وضع تجريبي: اللوحة تشتغل ببيانات تجريبية في متصفحك فقط وما تنحفظ. لتشغيلها فعلياً اربطها بـ Supabase من ملف <b dir="ltr">config.js</b> (الخطوات في دليل الإطلاق).</div>
+<div class="topbar">
+<div><h1 id="pageTitle">نظرة عامة</h1><p id="pageSub"></p></div>
+<div class="user-chip"><span id="userEmail" dir="ltr">admin</span><span class="av" id="userAv">A</span></div>
+</div>
+<div id="view"></div>
+</main>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toasts" aria-live="polite"></div>
+
+<script src="../config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function () {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const digits = v => String(v || '').replace(/\D/g, '');
+const intl = v => { let d = digits(v); if (d.startsWith('00')) d = d.slice(2); if (d.startsWith('0')) d = '966' + d.slice(1); return d; };
+const src = u => !u ? '' : (/^(https?:|blob:|data:)/.test(u) ? u : '../' + u);
+const fmtDate = d => { try { return new Date(d).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', { year: 'numeric', month: 'short', day: 'numeric' }); } catch (e) { return String(d).slice(0, 10); } };
+const fmtTime = d => { try { return new Date(d).toLocaleTimeString('ar-SA-u-nu-latn', { hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } };
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+const CAT = { res: 'سكني', com: 'تجاري' };
+const GCAT = { interiors: 'التصميم الداخلي', villas: 'الفلل', commercial: 'تجاري', finish: 'التشطيبات', site: 'مواقع التنفيذ' };
+const STATUS = { new: 'جديد', in_progress: 'قيد المتابعة', done: 'مكتمل' };
+
+function toast(msg, err) {
+  const t = document.createElement('div'); t.className = 'toast' + (err ? ' err' : ''); t.textContent = msg;
+  $('#toasts').appendChild(t); setTimeout(() => t.remove(), 3800);
+}
+
+/* ---------------- data layer ---------------- */
+const CFG = window.AWH_CONFIG || {};
+const LIVE = !!(CFG.supabaseUrl && !/YOUR_/.test(CFG.supabaseUrl) && window.supabase && window.supabase.createClient);
+const sb = LIVE ? window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey) : null;
+
+const SEED = {
+  settings: { phone1: '0592361009', phone2: '0559407770', whatsapp: '0592361009', email: 'info@apexw.sa', address: 'الرياض، حي العليا', address_en: 'Al Olaya, Riyadh', instagram: 'https://www.instagram.com/apex.wave.horizon', x: 'https://x.com/Apexwavehorizon', tiktok: 'https://www.tiktok.com/@apex.wave.horizon', stat_projects: '45', stat_years: '7', stat_area: '32541' },
+  projects: [
+    ['مشروع الفريدة السكني', 'res', 'الدمام', 'مقاولات عامة · بنية تحتية', '760 وحدة سكنية', 'مشروع إسكان متكامل يضم 760 وحدة سكنية حديثة.', 'fareeda'],
+    ['مكتب مبيعات لمطوّر عقاري', 'com', 'المملكة العربية السعودية', 'تصميم وتنفيذ وتجهيز', 'تجهيز تجاري', 'مقر عصري لعرض المشاريع واستقبال العملاء.', 'sales'],
+    ['إنشاء مكتب خاص', 'com', 'المملكة العربية السعودية', 'إنشاء وتجهيز داخلي', 'نجارة مخصصة', 'مساحة عمل راقية تجمع بين التصميم الحديث والكفاءة.', 'office'],
+    ['فلل خاصة – حي البيان', 'res', 'حي البيان', 'من الأساسات حتى التسليم', 'فلل فاخرة', 'مجموعة فلل سكنية راقية.', 'bayan'],
+    ['فلل خاصة – حي الياسمين', 'res', 'حي الياسمين', 'إنشاء وتشطيبات خارجية', 'كسوة حجرية', 'فلل فاخرة بتصميم معاصر.', 'yasmin'],
+    ['فلل خاصة – حي النرجس', 'res', 'حي النرجس', 'إنشاء وتشطيبات داخلية', 'مطابقة التصميم', 'فلل خاصة نطابق فيها التصميم مع الموقع.', 'narjes']
+  ].map((p, i) => ({ id: uid(), title: p[0], category: p[1], location: p[2], scope: p[3], highlight: p[4], description: p[5], images: [1, 2, 3].map(n => `assets/projects/${p[6]}-${n}.jpg`), sort_order: i + 1, published: true, created_at: new Date().toISOString() })),
+  partners: [['الشركة الوطنية للخدمات الزراعية', 'agriserv'], ['رعاية الطبية', 'caremedical'], ['الشركة الوطنية للإسكان', 'nhc'], ['أمانة منطقة الرياض', 'riyadh'], ['مجموعة روشن', 'roshn']]
+    .map((p, i) => ({ id: uid(), name: p[0], logo_url: `assets/partner-${p[1]}.png`, sort_order: i + 1, created_at: new Date().toISOString() })),
+  quote_requests: [
+    ['محمد العتيبي', '0551234567', 'مقاولات عامة', 'الرياض', 'فيلا دورين بمساحة 450م² في حي الملقا، نبي نبدأ خلال شهرين.', 'new', 0.2],
+    ['شركة دار الأفق', '0509876543', 'تشطيبات وتجهيز', 'جدة', 'تجهيز مكاتب إدارية 600م² مع أعمال كهرباء وتكييف.', 'new', 1.1],
+    ['عبدالله القحطاني', '0532223344', 'ترميم وتجديد', 'الرياض', 'ترميم شقة 180م² وتغيير الأرضيات والدهانات.', 'in_progress', 3],
+    ['نورة الشمري', '0567778899', 'أعمال خارجية', 'الخبر', 'مسبح وتنسيق حديقة لفيلا.', 'done', 9]
+  ].map(r => ({ id: uid(), name: r[0], phone: r[1], project_type: r[2], city: r[3], details: r[4], status: r[5], notes: '', created_at: new Date(Date.now() - r[6] * 86400000).toISOString() }))
+};
+[['Al Fareeda Residential Project','Dammam'],['Real Estate Developer Sales Office','Saudi Arabia'],['Private Office Construction','Saudi Arabia'],['Private Villas – Al Bayan','Al Bayan'],['Private Villas – Al Yasmin','Al Yasmin'],['Private Villas – Al Narjes','Al Narjes']]
+  .forEach((e, i) => { Object.assign(SEED.projects[i], { title_en: e[0], location_en: e[1], scope_en: '', highlight_en: '', description_en: '' }); });
+SEED.gallery = [{"image_url": "assets/gallery/g24.jpg", "category": "interiors", "caption": "ردهة بكسوة ترافرتين وألواح خشبية", "caption_en": "Lounge in travertine cladding and timber slats"}, {"image_url": "assets/gallery/g27.jpg", "category": "commercial", "caption": "رعاية الطبية — منطقة الاستقبال والانتظار", "caption_en": "Care Medical — reception and waiting area"}, {"image_url": "assets/gallery/g10.jpg", "category": "villas", "caption": "فلل البيان — الواجهة", "caption_en": "Al Bayan villas — façade"}, {"image_url": "assets/gallery/g21.jpg", "category": "interiors", "caption": "صالة معيشة بجدار خشبي وثريا كريستالية", "caption_en": "Living room with timber wall and crystal chandelier"}, {"image_url": "assets/gallery/g33.jpg", "category": "villas", "caption": "فلل بكسوة حجرية وأبواب خشبية", "caption_en": "Stone-clad villas with timber doors"}, {"image_url": "assets/gallery/g01.jpg", "category": "site", "caption": "مشروع الفريدة — الهياكل الخرسانية", "caption_en": "Al Fareeda — concrete structures"}, {"image_url": "assets/gallery/g29.jpg", "category": "villas", "caption": "فيلا بواجهة شرائح خشبية وإضاءة مخفية", "caption_en": "Villa with timber-slat façade and concealed lighting"}, {"image_url": "assets/gallery/g25.jpg", "category": "finish", "caption": "حمّام بتشطيب خشبي وأرضية حصوية", "caption_en": "Bathroom with timber-look finish and pebble floor"}, {"image_url": "assets/gallery/g13.jpg", "category": "finish", "caption": "تشطيب رخام وإضاءة مخفية", "caption_en": "Marble finish with concealed lighting"}, {"image_url": "assets/gallery/g22.jpg", "category": "interiors", "caption": "مجلس واسع بإضاءة دافئة وستائر مزدوجة", "caption_en": "Spacious majlis with warm lighting and layered drapes"}, {"image_url": "assets/gallery/g28.jpg", "category": "commercial", "caption": "رعاية الطبية — مكتب الاستقبال", "caption_en": "Care Medical — reception desk"}, {"image_url": "assets/gallery/g14.jpg", "category": "villas", "caption": "فلل الياسمين — الكسوة الحجرية", "caption_en": "Al Yasmin villas — stone cladding"}, {"image_url": "assets/gallery/g30.jpg", "category": "villas", "caption": "فيلا معاصرة ببوابات معدنية وزجاج", "caption_en": "Contemporary villa with metal gates and glazing"}, {"image_url": "assets/gallery/g23.jpg", "category": "interiors", "caption": "جدار تلفزيون خشبي مع رفوف مضاءة", "caption_en": "Timber TV wall with lit shelving"}, {"image_url": "assets/gallery/g02.jpg", "category": "site", "caption": "فريق العمل في موقع الفريدة", "caption_en": "Our team on the Al Fareeda site"}, {"image_url": "assets/gallery/g26.jpg", "category": "commercial", "caption": "منطقة جلوس بإضاءة دائرية معلّقة", "caption_en": "Seating area with suspended ring lighting"}, {"image_url": "assets/gallery/g31.jpg", "category": "villas", "caption": "فيلا بلون بيج وتفاصيل إضاءة", "caption_en": "Beige villa with lighting details"}, {"image_url": "assets/gallery/g32.jpg", "category": "interiors", "caption": "مدخل وصالة بتشطيب خشبي فاتح", "caption_en": "Entry and living area in light timber finish"}, {"image_url": "assets/gallery/g03.jpg", "category": "site", "caption": "أعمال الواجهات بالرافعات", "caption_en": "Façade works with aerial lifts"}, {"image_url": "assets/gallery/g04.jpg", "category": "site", "caption": "تجهيز الموقع وأعمال الرفع", "caption_en": "Site mobilization and lifting works"}, {"image_url": "assets/gallery/g05.jpg", "category": "site", "caption": "أعمال الطرق والسفلتة", "caption_en": "Road works and asphalting"}, {"image_url": "assets/gallery/g06.jpg", "category": "site", "caption": "تقدّم الأعمال الإنشائية", "caption_en": "Structural works in progress"}, {"image_url": "assets/gallery/g07.jpg", "category": "commercial", "caption": "مكتب المبيعات — منطقة الاستقبال", "caption_en": "Sales office — reception area"}, {"image_url": "assets/gallery/g08.jpg", "category": "commercial", "caption": "مكتب المبيعات — ركن عرض المخططات", "caption_en": "Sales office — plans display"}, {"image_url": "assets/gallery/g09.jpg", "category": "commercial", "caption": "ممر المكتب الخاص بإضاءة مخفية", "caption_en": "Private office corridor with concealed lighting"}, {"image_url": "assets/gallery/g11.jpg", "category": "villas", "caption": "فلل البيان — صف الفلل", "caption_en": "Al Bayan villas — the row"}, {"image_url": "assets/gallery/g12.jpg", "category": "villas", "caption": "فلل البيان — المدخل", "caption_en": "Al Bayan villas — entrance"}, {"image_url": "assets/gallery/g15.jpg", "category": "finish", "caption": "قطع الحجر قبل التركيب", "caption_en": "Stone pieces ready for installation"}, {"image_url": "assets/gallery/g16.jpg", "category": "finish", "caption": "أعمال تركيب البلاط", "caption_en": "Tiling works"}, {"image_url": "assets/gallery/g17.jpg", "category": "site", "caption": "توريد المواد إلى الموقع", "caption_en": "Material delivery to site"}, {"image_url": "assets/gallery/g18.jpg", "category": "finish", "caption": "عيّنات الخشب والتشطيبات", "caption_en": "Wood and finish samples"}, {"image_url": "assets/gallery/g19.jpg", "category": "finish", "caption": "أعمال الجبس والتجاويف", "caption_en": "Gypsum works and niches"}, {"image_url": "assets/gallery/g20.jpg", "category": "finish", "caption": "مطابقة التصميم في فلل النرجس", "caption_en": "Design check at Al Narjes villas"}].map((g, i) => Object.assign({ id: uid(), sort_order: i + 1, created_at: new Date().toISOString() }, g));
+const demo = JSON.parse(JSON.stringify(SEED));
+
+const api = {
+  async list(table) {
+    if (!LIVE) {
+      const rows = demo[table].slice();
+      return table === 'quote_requests' ? rows.sort((a, b) => b.created_at.localeCompare(a.created_at)) : rows.sort((a, b) => a.sort_order - b.sort_order);
+    }
+    let q = sb.from(table).select('*');
+    q = table === 'quote_requests' ? q.order('created_at', { ascending: false }) : q.order('sort_order').order('created_at');
+    const { data, error } = await q; if (error) throw error; return data;
+  },
+  async insert(table, row) {
+    if (!LIVE) { const r = Object.assign({ id: uid(), created_at: new Date().toISOString() }, row); demo[table].push(r); return r; }
+    const { data, error } = await sb.from(table).insert(row).select().single(); if (error) throw error; return data;
+  },
+  async update(table, id, patch) {
+    if (!LIVE) { const r = demo[table].find(x => x.id === id); Object.assign(r, patch); return r; }
+    const { error } = await sb.from(table).update(patch).eq('id', id); if (error) throw error;
+  },
+  async remove(table, id) {
+    if (!LIVE) { demo[table] = demo[table].filter(x => x.id !== id); return; }
+    const { error } = await sb.from(table).delete().eq('id', id); if (error) throw error;
+  },
+  async getSettings() {
+    if (!LIVE) return Object.assign({}, demo.settings);
+    const { data, error } = await sb.from('settings').select('key,value'); if (error) throw error;
+    const o = {}; data.forEach(r => { o[r.key] = r.value; }); return o;
+  },
+  async saveSettings(obj) {
+    if (!LIVE) { Object.assign(demo.settings, obj); return; }
+    const rows = Object.keys(obj).map(k => ({ key: k, value: obj[k], updated_at: new Date().toISOString() }));
+    const { error } = await sb.from('settings').upsert(rows, { onConflict: 'key' }); if (error) throw error;
+  },
+  async upload(file, folder) {
+    const blob = await compress(file);
+    if (!LIVE) return URL.createObjectURL(blob);
+    const ext = blob.type === 'image/png' ? 'png' : blob.type === 'image/webp' ? 'webp' : blob.type === 'image/svg+xml' ? 'svg' : 'jpg';
+    const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+    const { error } = await sb.storage.from('media').upload(path, blob, { contentType: blob.type, cacheControl: '31536000', upsert: false });
+    if (error) throw error;
+    return sb.storage.from('media').getPublicUrl(path).data.publicUrl;
+  },
+  async removeFiles(urls) {
+    if (!LIVE) return;
+    const marker = '/storage/v1/object/public/media/';
+    const paths = (urls || []).filter(u => u && u.includes(marker)).map(u => decodeURIComponent(u.split(marker)[1]));
+    if (paths.length) { try { await sb.storage.from('media').remove(paths); } catch (e) { /* ignore */ } }
+  }
+};
+
+function compress(file) {
+  return new Promise(resolve => {
+    if (!file.type.startsWith('image/') || file.type === 'image/svg+xml' || file.type === 'image/gif') return resolve(file);
+    const keepPng = file.type === 'image/png';
+    const img = new Image(); const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const max = keepPng ? 900 : 1600; let w = img.naturalWidth, h = img.naturalHeight;
+      if (w > max || h > max) { const k = Math.min(max / w, max / h); w = Math.round(w * k); h = Math.round(h * k); }
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h); URL.revokeObjectURL(url);
+      c.toBlob(b => resolve(b && b.size < file.size ? b : file), keepPng ? 'image/png' : 'image/jpeg', 0.82);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); resolve(file); };
+    img.src = url;
+  });
+}
+
+/* ---------------- modal ---------------- */
+function openModal(html, onMount) {
+  const root = $('#modalRoot');
+  root.innerHTML = `<div class="modal-bg" data-close-bg><div class="card modal" role="dialog" aria-modal="true">${html}</div></div>`;
+  const bg = root.firstElementChild;
+  bg.addEventListener('click', e => { if (e.target === bg || e.target.closest('[data-close]')) closeModal(); });
+  if (onMount) onMount(bg.firstElementChild);
+  const f = bg.querySelector('input,select,textarea'); if (f) f.focus();
+}
+function closeModal() { $('#modalRoot').innerHTML = ''; }
+function confirmBox(title, text, okLabel) {
+  return new Promise(res => {
+    openModal(`<div class="modal-head"><h2>${esc(title)}</h2><button class="icon-btn" data-close aria-label="إغلاق">✕</button></div>
+      <p style="margin:0;color:var(--mut);line-height:1.8">${esc(text)}</p>
+      <div class="modal-foot"><button class="btn btn-danger" id="cfOk">${esc(okLabel || 'حذف')}</button><button class="btn btn-ghost" data-close>إلغاء</button></div>`,
+      m => { m.querySelector('#cfOk').onclick = () => { closeModal(); res(true); }; m.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => res(false))); });
+  });
+}
+
+/* ---------------- pages ---------------- */
+const state = { page: 'overview', reqFilter: 'all', reqSearch: '', galFilter: 'all', cache: {} };
+const PAGES = {
+  overview: { title: 'نظرة عامة', sub: 'ملخص سريع لنشاط الموقع.', render: renderOverview },
+  requests: { title: 'طلبات عروض الأسعار', sub: 'كل الطلبات اللي وصلت من نموذج الموقع.', render: renderRequests },
+  projects: { title: 'المشاريع', sub: 'المشاريع المعروضة في قسم «أعمالنا» بالموقع.', render: renderProjects },
+  partners: { title: 'الشركاء', sub: 'الشعارات اللي تظهر في شريط «شركاؤنا في النجاح».', render: renderPartners },
+  gallery: { title: 'معرض الصور', sub: 'كل الصور اللي تظهر في قسم «معرض الصور» بالموقع.', render: renderGallery },
+  settings: { title: 'بيانات التواصل والأرقام', sub: 'الجوالات والإيميل والحسابات والأرقام اللي تظهر في الموقع.', render: renderSettings }
+};
+const ICON = {
+  inbox: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h16v12H5.2L4 17.2z"/><path d="M8 9h8M8 12h5"/></svg>',
+  clock: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  bldg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-5h6v5"/></svg>',
+  hand: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 10l4-4 4 1.5"/><path d="M22 10l-4-4-6 2-3 3a1.4 1.4 0 0 0 2 2l2.5-1.5"/><path d="M5 9.5l-1 1 6 6a1.4 1.4 0 0 0 2-2"/></svg>',
+  wa: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>',
+  eye: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  trash: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
+  edit: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
+  plus: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>',
+  refresh: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/></svg>'
+};
+
+function go(page) {
+  state.page = page;
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.page === page));
+  $('#pageTitle').textContent = PAGES[page].title; $('#pageSub').textContent = PAGES[page].sub;
+  $('#view').innerHTML = '<div class="loading"><span class="spinner"></span>جارٍ التحميل…</div>';
+  try { history.replaceState(null, '', '#' + page); } catch (e) {}
+  PAGES[page].render().catch(err => { console.error(err); $('#view').innerHTML = `<div class="card empty">تعذّر تحميل البيانات: ${esc(err.message || err)}</div>`; });
+}
+async function refreshBadge() {
+  try { const rows = await api.list('quote_requests'); state.cache.requests = rows; const n = rows.filter(r => r.status === 'new').length; const b = $('#newBadge'); b.textContent = n; b.classList.toggle('hidden', !n); } catch (e) {}
+}
+
+/* ---- overview ---- */
+async function renderOverview() {
+  const [req, proj, part] = await Promise.all([api.list('quote_requests'), api.list('projects'), api.list('partners')]);
+  state.cache.requests = req;
+  const n = s => req.filter(r => r.status === s).length;
+  const latest = req.slice(0, 5);
+  $('#view').innerHTML = `
+  <div class="tiles">
+    <div class="card tile hl"><div class="ic">${ICON.inbox}</div><b>${n('new')}</b><span>طلبات جديدة</span></div>
+    <div class="card tile"><div class="ic">${ICON.clock}</div><b>${n('in_progress')}</b><span>قيد المتابعة</span></div>
+    <div class="card tile"><div class="ic">${ICON.bldg}</div><b>${proj.filter(p => p.published).length}</b><span>مشاريع منشورة</span></div>
+    <div class="card tile"><div class="ic">${ICON.hand}</div><b>${part.length}</b><span>شركاء</span></div>
+  </div>
+  <div class="grid2">
+    <div class="card sec">
+      <div class="sec-head"><h2>آخر الطلبات</h2><button class="btn btn-ghost btn-sm" data-go="requests">عرض الكل</button></div>
+      ${latest.length ? `<div class="table-wrap"><table style="min-width:520px"><thead><tr><th>العميل</th><th>نوع المشروع</th><th>التاريخ</th><th>الحالة</th></tr></thead><tbody>
+      ${latest.map(r => `<tr><td><div class="name">${esc(r.name)}</div><div class="sub" dir="ltr" style="text-align:right">${esc(r.phone)}</div></td><td>${esc(r.project_type)}<div class="sub">${esc(r.city)}</div></td><td>${fmtDate(r.created_at)}</td><td><span class="status st-${esc(r.status)}">${STATUS[r.status] || ''}</span></td></tr>`).join('')}
+      </tbody></table></div>` : `<div class="empty">ما وصلت طلبات للحين.</div>`}
+    </div>
+    <div class="card sec" style="display:flex;flex-direction:column;gap:12px">
+      <h2 style="font-size:19px;margin-bottom:6px">إجراءات سريعة</h2>
+      <button class="btn btn-gold" data-go="projects" data-new="1">${ICON.plus}إضافة مشروع</button>
+      <button class="btn btn-ghost" data-go="partners" data-new="1">${ICON.plus}إضافة شريك</button>
+      <button class="btn btn-ghost" data-go="gallery">رفع صور للمعرض</button>
+      <button class="btn btn-ghost" data-go="settings">تعديل بيانات التواصل</button>
+      <a class="btn btn-ghost" href="../" target="_blank" rel="noopener">فتح الموقع</a>
+      <div style="margin-top:auto;padding-top:14px;border-top:1px solid var(--line);color:var(--mut);font-size:13px;line-height:1.8">إجمالي الطلبات: <b style="color:var(--ivory)">${req.length}</b> · المكتملة: <b style="color:var(--green)">${n('done')}</b></div>
+    </div>
+  </div>`;
+}
+
+/* ---- requests ---- */
+async function renderRequests() {
+  const rows = await api.list('quote_requests'); state.cache.requests = rows;
+  const cnt = s => s === 'all' ? rows.length : rows.filter(r => r.status === s).length;
+  const q = state.reqSearch.trim();
+  const list = rows.filter(r => (state.reqFilter === 'all' || r.status === state.reqFilter) && (!q || [r.name, r.phone, r.city, r.project_type, r.details].join(' ').includes(q)));
+  $('#view').innerHTML = `
+  <div class="card sec">
+    <div class="sec-head">
+      <div class="tabs" role="tablist">${['all', 'new', 'in_progress', 'done'].map(s => `<button data-filter="${s}" class="${state.reqFilter === s ? 'on' : ''}">${s === 'all' ? 'الكل' : STATUS[s]}<i>${cnt(s)}</i></button>`).join('')}</div>
+      <div style="display:flex;gap:10px;align-items:center;flex:1;justify-content:flex-end;min-width:240px">
+        <input class="search" id="reqSearch" type="search" placeholder="بحث بالاسم أو الجوال أو المدينة" value="${esc(state.reqSearch)}" aria-label="بحث">
+        <button class="icon-btn" data-act="reload" aria-label="تحديث">${ICON.refresh}</button>
+      </div>
+    </div>
+    ${list.length ? `<div class="table-wrap"><table><thead><tr><th>العميل</th><th>نوع المشروع</th><th>المدينة</th><th>التاريخ</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody>
+    ${list.map(r => `<tr>
+      <td><div class="name">${esc(r.name)}</div><a class="sub" dir="ltr" href="tel:+${intl(r.phone)}" style="display:block;text-align:right">${esc(r.phone)}</a></td>
+      <td>${esc(r.project_type)}</td><td>${esc(r.city) || '—'}</td>
+      <td>${fmtDate(r.created_at)}<div class="sub">${fmtTime(r.created_at)}</div></td>
+      <td><select class="st-select" data-status="${esc(r.id)}" aria-label="حالة الطلب">${Object.keys(STATUS).map(s => `<option value="${s}" ${r.status === s ? 'selected' : ''}>${STATUS[s]}</option>`).join('')}</select></td>
+      <td><div style="display:flex;gap:6px">
+        <button class="icon-btn" data-act="view-req" data-id="${esc(r.id)}" aria-label="عرض التفاصيل" title="التفاصيل">${ICON.eye}</button>
+        <a class="icon-btn" href="https://wa.me/${intl(r.phone)}?text=${encodeURIComponent('السلام عليكم ' + r.name + '، معك فريق APEX WAVE HORIZON بخصوص طلب عرض السعر لمشروع ' + r.project_type + '.')}" target="_blank" rel="noopener" aria-label="مراسلة واتساب" title="واتساب">${ICON.wa}</a>
+        <button class="icon-btn" data-act="del-req" data-id="${esc(r.id)}" aria-label="حذف" title="حذف" style="color:var(--red)">${ICON.trash}</button>
+      </div></td></tr>`).join('')}
+    </tbody></table></div>` : `<div class="empty">${ICON.inbox}<div>لا توجد طلبات ${state.reqFilter !== 'all' ? 'بهذه الحالة' : ''}.</div></div>`}
+  </div>`;
+  const s = $('#reqSearch'); s.addEventListener('input', () => { state.reqSearch = s.value; clearTimeout(s._t); s._t = setTimeout(() => { renderRequests().then(() => { const n = $('#reqSearch'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }); }, 250); });
+}
+function viewRequest(id) {
+  const r = (state.cache.requests || []).find(x => x.id === id); if (!r) return;
+  openModal(`<div class="modal-head"><h2>تفاصيل الطلب</h2><button class="icon-btn" data-close aria-label="إغلاق">✕</button></div>
+    <dl class="kv"><dt>الاسم</dt><dd>${esc(r.name)}</dd><dt>الجوال</dt><dd dir="ltr" style="text-align:right"><a href="tel:+${intl(r.phone)}">${esc(r.phone)}</a></dd>
+    <dt>نوع المشروع</dt><dd>${esc(r.project_type)}</dd><dt>المدينة</dt><dd>${esc(r.city) || '—'}</dd>
+    <dt>التاريخ</dt><dd>${fmtDate(r.created_at)} · ${fmtTime(r.created_at)}</dd><dt>التفاصيل</dt><dd>${esc(r.details) || '—'}</dd></dl>
+    <label>ملاحظات داخلية (ما تظهر للعميل)<textarea id="reqNotes" rows="3">${esc(r.notes)}</textarea></label>
+    <label>الحالة<select id="reqStatus">${Object.keys(STATUS).map(s => `<option value="${s}" ${r.status === s ? 'selected' : ''}>${STATUS[s]}</option>`).join('')}</select></label>
+    <div class="modal-foot"><button class="btn btn-gold" id="reqSave">حفظ</button>
+    <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/${intl(r.phone)}">${ICON.wa}واتساب</a><button class="btn btn-ghost" data-close>إغلاق</button></div>`,
+    m => { m.querySelector('#reqSave').onclick = async () => { try { await api.update('quote_requests', r.id, { notes: m.querySelector('#reqNotes').value, status: m.querySelector('#reqStatus').value }); closeModal(); toast('تم حفظ الطلب'); refreshBadge(); renderRequests(); } catch (e) { toast('تعذّر الحفظ: ' + e.message, true); } }; });
+}
+
+/* ---- projects ---- */
+async function renderProjects(openNew) {
+  const rows = await api.list('projects'); state.cache.projects = rows;
+  $('#view').innerHTML = `
+  <div class="sec-head"><div style="color:var(--mut);font-size:14px">${rows.length} مشروع · الترتيب حسب رقم «الترتيب»</div><button class="btn btn-gold" data-act="new-proj">${ICON.plus}إضافة مشروع</button></div>
+  ${rows.length ? `<div class="pgrid">${rows.map(p => `<article class="card pcard">
+    <div class="cover">${p.images && p.images[0] ? `<img src="${esc(src(p.images[0]))}" alt="">` : ''}<span class="pill">${CAT[p.category] || ''}</span>
+    <span class="pub" style="color:${p.published ? 'var(--green)' : 'var(--mut)'}">${p.published ? '● منشور' : '○ مخفي'}</span></div>
+    <div class="body"><h3>${esc(p.title)}</h3><div class="meta">${esc(p.location)}${p.highlight ? ' · ' + esc(p.highlight) : ''}</div><div class="meta">الترتيب: ${esc(p.sort_order)} · ${(p.images || []).length} صور · ${p.title_en ? '<span style="color:var(--green)">EN ✓</span>' : '<span>بدون إنجليزي</span>'}</div></div>
+    <div class="acts"><button class="btn btn-ghost btn-sm" data-act="edit-proj" data-id="${esc(p.id)}">${ICON.edit}تعديل</button>
+    <button class="btn btn-ghost btn-sm" data-act="toggle-proj" data-id="${esc(p.id)}">${p.published ? 'إخفاء' : 'نشر'}</button>
+    <button class="btn btn-danger btn-sm" data-act="del-proj" data-id="${esc(p.id)}">${ICON.trash}حذف</button></div></article>`).join('')}</div>`
+  : `<div class="card empty">${ICON.bldg}<div>ما فيه مشاريع للحين.</div></div>`}`;
+  if (openNew) projectForm();
+}
+function projectForm(p) {
+  const isNew = !p; p = p || { title: '', category: 'res', location: '', scope: '', highlight: '', description: '', title_en: '', location_en: '', scope_en: '', highlight_en: '', description_en: '', images: [], sort_order: (state.cache.projects || []).length + 1, published: true };
+  let imgs = (p.images || []).map(u => ({ url: u })); // {url} existing or {file, url(blob)}
+  const removed = [];
+  openModal(`<div class="modal-head"><h2>${isNew ? 'إضافة مشروع' : 'تعديل المشروع'}</h2><button class="icon-btn" data-close aria-label="إغلاق">✕</button></div>
+  <form id="projForm" class="form-grid" novalidate>
+    <label class="full">اسم المشروع *<input name="title" required maxlength="120" value="${esc(p.title)}"></label>
+    <label>التصنيف<select name="category"><option value="res" ${p.category === 'res' ? 'selected' : ''}>سكني</option><option value="com" ${p.category === 'com' ? 'selected' : ''}>تجاري</option></select></label>
+    <label>الموقع<input name="location" maxlength="80" value="${esc(p.location)}" placeholder="مثال: حي النرجس، الرياض"></label>
+    <label>نطاق العمل<input name="scope" maxlength="80" value="${esc(p.scope)}" placeholder="مثال: من الأساسات حتى التسليم"></label>
+    <label>شارة مميزة<input name="highlight" maxlength="40" value="${esc(p.highlight)}" placeholder="مثال: 760 وحدة سكنية"></label>
+    <label class="full">الوصف<textarea name="description" rows="3" maxlength="600">${esc(p.description)}</textarea></label>
+    <details class="full en-box" ${p.title_en ? 'open' : ''}><summary>النسخة الإنجليزية <span style="color:var(--mut);font-weight:400">(تظهر في موقع English — اختيارية)</span></summary>
+      <div class="form-grid" dir="ltr" style="margin-top:14px">
+        <label class="full">Project name<input name="title_en" maxlength="120" value="${esc(p.title_en)}" placeholder="e.g. Private Villas – Al Narjes"></label>
+        <label>Location<input name="location_en" maxlength="80" value="${esc(p.location_en)}" placeholder="e.g. Al Narjes, Riyadh"></label>
+        <label>Scope<input name="scope_en" maxlength="80" value="${esc(p.scope_en)}" placeholder="e.g. From foundations to handover"></label>
+        <label class="full">Highlight<input name="highlight_en" maxlength="40" value="${esc(p.highlight_en)}" placeholder="e.g. 760 residential units"></label>
+        <label class="full">Description<textarea name="description_en" rows="3" maxlength="600">${esc(p.description_en)}</textarea></label>
+      </div></details>
+    <div class="full" style="display:flex;flex-direction:column;gap:10px"><span style="font-size:13px;color:var(--mut);font-weight:500">الصور (حتى 3 — الأولى هي الغلاف)</span>
+      <div class="thumbs" id="thumbs"></div>
+      <div class="drop" id="drop">اضغط أو اسحب الصور هنا<input type="file" accept="image/*" multiple id="projFiles" aria-label="رفع صور المشروع"></div></div>
+    <label>الترتيب<input name="sort_order" type="number" min="0" value="${esc(p.sort_order)}"></label>
+    <label class="check" style="align-self:end;padding-bottom:12px"><input type="checkbox" name="published" ${p.published ? 'checked' : ''}>منشور في الموقع</label>
+  </form>
+  <div class="modal-foot"><button class="btn btn-gold" id="projSave">${isNew ? 'إضافة المشروع' : 'حفظ التعديلات'}</button><button class="btn btn-ghost" data-close>إلغاء</button></div>`,
+  m => {
+    const draw = () => { m.querySelector('#thumbs').innerHTML = imgs.map((im, i) => `<div class="thumb"><img src="${esc(src(im.url))}" alt="">${i === 0 ? '<span class="cv">الغلاف</span>' : ''}<button type="button" class="x" data-rm="${i}" aria-label="إزالة الصورة">✕</button></div>`).join(''); m.querySelector('#drop').classList.toggle('hidden', imgs.length >= 3); };
+    draw();
+    m.querySelector('#thumbs').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (!b) return; const [x] = imgs.splice(+b.dataset.rm, 1); if (!x.file) removed.push(x.url); draw(); });
+    m.querySelector('#projFiles').addEventListener('change', e => { [...e.target.files].slice(0, 3 - imgs.length).forEach(f => imgs.push({ file: f, url: URL.createObjectURL(f) })); e.target.value = ''; draw(); });
+    m.querySelector('#projSave').onclick = async () => {
+      const f = new FormData(m.querySelector('#projForm'));
+      const row = { title: String(f.get('title')).trim(), category: f.get('category'), location: String(f.get('location')).trim(), scope: String(f.get('scope')).trim(), highlight: String(f.get('highlight')).trim(), description: String(f.get('description')).trim(), title_en: String(f.get('title_en') || '').trim(), location_en: String(f.get('location_en') || '').trim(), scope_en: String(f.get('scope_en') || '').trim(), highlight_en: String(f.get('highlight_en') || '').trim(), description_en: String(f.get('description_en') || '').trim(), sort_order: parseInt(f.get('sort_order'), 10) || 0, published: !!f.get('published') };
+      if (!row.title) return toast('اكتب اسم المشروع', true);
+      if (!imgs.length) return toast('أضف صورة واحدة على الأقل', true);
+      const btn = m.querySelector('#projSave'); btn.disabled = true; btn.innerHTML = '<span class="spinner" style="width:18px;height:18px"></span> جارٍ الحفظ…';
+      try {
+        row.images = []; for (const im of imgs) row.images.push(im.file ? await api.upload(im.file, 'projects') : im.url);
+        if (isNew) await api.insert('projects', row); else { await api.update('projects', p.id, row); api.removeFiles(removed); }
+        closeModal(); toast(isNew ? 'تمت إضافة المشروع' : 'تم حفظ المشروع'); renderProjects();
+      } catch (e) { console.error(e); toast('تعذّر الحفظ: ' + e.message, true); btn.disabled = false; btn.textContent = 'حفظ'; }
+    };
+  });
+}
+
+/* ---- partners ---- */
+async function renderPartners(openNew) {
+  const rows = await api.list('partners'); state.cache.partners = rows;
+  $('#view').innerHTML = `
+  <div class="sec-head"><div style="color:var(--mut);font-size:14px">${rows.length} شريك · تظهر بالترتيب في شريط الموقع</div><button class="btn btn-gold" data-act="new-part">${ICON.plus}إضافة شريك</button></div>
+  ${rows.length ? `<div class="lgrid">${rows.map(p => `<div class="card lcard"><div class="logo"><img src="${esc(src(p.logo_url))}" alt="${esc(p.name)}"></div>
+    <div><div style="font-weight:600">${esc(p.name) || '—'}</div><div style="font-size:12px;color:var(--mut);margin-top:3px">الترتيب: ${esc(p.sort_order)}</div></div>
+    <div class="row"><button class="btn btn-ghost btn-sm" data-act="edit-part" data-id="${esc(p.id)}">${ICON.edit}تعديل</button><button class="btn btn-danger btn-sm" data-act="del-part" data-id="${esc(p.id)}">${ICON.trash}حذف</button></div></div>`).join('')}</div>`
+  : `<div class="card empty">${ICON.hand}<div>ما فيه شركاء للحين.</div></div>`}`;
+  if (openNew) partnerForm();
+}
+function partnerForm(p) {
+  const isNew = !p; p = p || { name: '', logo_url: '', sort_order: (state.cache.partners || []).length + 1 };
+  let file = null, preview = p.logo_url;
+  openModal(`<div class="modal-head"><h2>${isNew ? 'إضافة شريك' : 'تعديل الشريك'}</h2><button class="icon-btn" data-close aria-label="إغلاق">✕</button></div>
+  <div class="form-grid">
+    <label class="full">اسم الشريك<input id="pName" maxlength="100" value="${esc(p.name)}"></label>
+    <div class="full" style="display:flex;flex-direction:column;gap:10px"><span style="font-size:13px;color:var(--mut);font-weight:500">الشعار (يفضّل PNG بخلفية شفافة)</span>
+      <div class="lcard" style="padding:0"><div class="logo" id="pPrev">${preview ? `<img src="${esc(src(preview))}" alt="">` : '<span style="color:#8a8f96;font-size:13px">لا يوجد شعار</span>'}</div></div>
+      <div class="drop">اختر ملف الشعار<input type="file" accept="image/*" id="pFile" aria-label="رفع الشعار"></div></div>
+    <label>الترتيب<input id="pSort" type="number" min="0" value="${esc(p.sort_order)}"></label>
+  </div>
+  <div class="modal-foot"><button class="btn btn-gold" id="pSave">${isNew ? 'إضافة' : 'حفظ'}</button><button class="btn btn-ghost" data-close>إلغاء</button></div>`,
+  m => {
+    m.querySelector('#pFile').addEventListener('change', e => { file = e.target.files[0] || null; if (file) m.querySelector('#pPrev').innerHTML = `<img src="${URL.createObjectURL(file)}" alt="">`; });
+    m.querySelector('#pSave').onclick = async () => {
+      if (!file && !p.logo_url) return toast('اختر شعار الشريك', true);
+      const btn = m.querySelector('#pSave'); btn.disabled = true; btn.innerHTML = '<span class="spinner" style="width:18px;height:18px"></span>';
+      try {
+        const row = { name: m.querySelector('#pName').value.trim(), sort_order: parseInt(m.querySelector('#pSort').value, 10) || 0, logo_url: file ? await api.upload(file, 'partners') : p.logo_url };
+        if (isNew) await api.insert('partners', row); else { await api.update('partners', p.id, row); if (file) api.removeFiles([p.logo_url]); }
+        closeModal(); toast(isNew ? 'تمت إضافة الشريك' : 'تم حفظ الشريك'); renderPartners();
+      } catch (e) { toast('تعذّر الحفظ: ' + e.message, true); btn.disabled = false; btn.textContent = 'حفظ'; }
+    };
+  });
+}
+
+
+/* ---- gallery ---- */
+async function renderGallery() {
+  const rows = await api.list('gallery'); state.cache.gallery = rows;
+  const cnt = c => c === 'all' ? rows.length : rows.filter(r => r.category === c).length;
+  const list = rows.filter(r => state.galFilter === 'all' || r.category === state.galFilter);
+  $('#view').innerHTML = `
+  <div class="card sec" style="margin-bottom:18px">
+    <div class="sec-head" style="margin-bottom:12px"><h2>رفع صور جديدة</h2><span style="color:var(--mut);font-size:13px">تقدر تختار صور كثيرة مرة وحدة — تنضغط تلقائياً قبل الرفع</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:stretch">
+      <label style="flex:0 1 220px">التصنيف<select id="gUpCat">${Object.keys(GCAT).map(k => `<option value="${k}">${GCAT[k]}</option>`).join('')}</select></label>
+      <div class="drop" id="gDrop" style="flex:1 1 320px;display:flex;align-items:center;justify-content:center;min-height:86px;font-size:14px">
+        <span id="gDropTxt">${ICON.plus} اضغط لاختيار الصور أو اسحبها هنا</span>
+        <input type="file" accept="image/*" multiple id="gFiles" aria-label="رفع صور للمعرض"></div>
+    </div>
+  </div>
+  <div class="sec-head">
+    <div class="tabs">${['all'].concat(Object.keys(GCAT)).map(c => `<button data-gfilter="${c}" class="${state.galFilter === c ? 'on' : ''}">${c === 'all' ? 'الكل' : GCAT[c]}<i>${cnt(c)}</i></button>`).join('')}</div>
+    <div style="color:var(--mut);font-size:13px">${rows.length} صورة</div>
+  </div>
+  ${list.length ? `<div class="ggrid">${list.map(g => `<div class="card gcard">
+    <div class="gimg"><img src="${esc(src(g.image_url))}" alt="" loading="lazy"><span class="pill">${GCAT[g.category] || ''}</span></div>
+    <div class="gbody"><div class="gcap">${esc(g.caption) || '<span style="color:var(--mut)">بدون عنوان</span>'}</div>
+    <div class="gacts"><button class="icon-btn" data-act="edit-gal" data-id="${esc(g.id)}" aria-label="تعديل">${ICON.edit}</button><button class="icon-btn" data-act="del-gal" data-id="${esc(g.id)}" aria-label="حذف" style="color:var(--red)">${ICON.trash}</button></div></div></div>`).join('')}</div>`
+  : `<div class="card empty">لا توجد صور${state.galFilter !== 'all' ? ' في هذا التصنيف' : ''}.</div>`}`;
+  const inp = $('#gFiles'), drop = $('#gDrop');
+  ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, () => drop.style.borderColor = 'var(--gold)'));
+  ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, () => drop.style.borderColor = ''));
+  inp.addEventListener('change', async () => {
+    const files = [...inp.files].filter(f => f.type.startsWith('image/')); if (!files.length) return;
+    const cat = $('#gUpCat').value, txt = $('#gDropTxt'); inp.disabled = true;
+    let base = rows.reduce((m, r) => Math.max(m, r.sort_order || 0), 0), ok = 0;
+    for (let i = 0; i < files.length; i++) {
+      txt.innerHTML = `<span class="spinner" style="width:18px;height:18px;vertical-align:middle"></span> جارٍ رفع ${i + 1} من ${files.length}…`;
+      try { const url = await api.upload(files[i], 'gallery'); await api.insert('gallery', { image_url: url, category: cat, caption: '', caption_en: '', sort_order: base + i + 1 }); ok++; }
+      catch (e) { console.error(e); toast('تعذّر رفع ' + files[i].name + ': ' + e.message, true); }
+    }
+    toast(`تم رفع ${ok} صورة — تقدر تضيف لها عناوين من زر التعديل`); renderGallery();
+  });
+}
+function galleryForm(g) {
+  openModal(`<div class="modal-head"><h2>تعديل الصورة</h2><button class="icon-btn" data-close aria-label="إغلاق">✕</button></div>
+  <div style="border-radius:14px;overflow:hidden;max-height:300px;display:flex;justify-content:center;background:var(--navy)"><img src="${esc(src(g.image_url))}" alt="" style="max-width:100%;max-height:300px;object-fit:contain"></div>
+  <div class="form-grid">
+    <label class="full">العنوان<input id="gCap" maxlength="120" value="${esc(g.caption)}" placeholder="مثال: فلل النرجس — المدخل"></label>
+    <label class="full">العنوان بالإنجليزي<input id="gCapEn" dir="ltr" maxlength="120" value="${esc(g.caption_en)}" placeholder="e.g. Al Narjes villas — entrance"></label>
+    <label>التصنيف<select id="gCat">${Object.keys(GCAT).map(k => `<option value="${k}" ${g.category === k ? 'selected' : ''}>${GCAT[k]}</option>`).join('')}</select></label>
+    <label>الترتيب<input id="gSort" type="number" min="0" value="${esc(g.sort_order)}"></label>
+  </div>
+  <div class="modal-foot"><button class="btn btn-gold" id="gSave">حفظ</button><button class="btn btn-ghost" data-close>إلغاء</button></div>`,
+  m => { m.querySelector('#gSave').onclick = async () => {
+    try { await api.update('gallery', g.id, { caption: m.querySelector('#gCap').value.trim(), caption_en: m.querySelector('#gCapEn').value.trim(), category: m.querySelector('#gCat').value, sort_order: parseInt(m.querySelector('#gSort').value, 10) || 0 }); closeModal(); toast('تم حفظ الصورة'); renderGallery(); }
+    catch (e) { toast('تعذّر الحفظ: ' + e.message, true); } }; });
+}
+
+/* ---- settings ---- */
+async function renderSettings() {
+  const s = await api.getSettings();
+  const f = (k, label, extra = '') => `<label>${label}<input name="${k}" value="${esc(s[k] || '')}" ${extra}></label>`;
+  $('#view').innerHTML = `<form id="setForm" novalidate>
+  <div class="card set-group"><h2>التواصل</h2><p class="hint">تظهر في قسم «تواصل معنا» والفوتر وزر الواتساب.</p>
+    <div class="form-grid">${f('phone1', 'الجوال الأول', 'dir="ltr" inputmode="tel"')}${f('phone2', 'الجوال الثاني', 'dir="ltr" inputmode="tel"')}${f('whatsapp', 'رقم الواتساب', 'dir="ltr" inputmode="tel"')}${f('email', 'البريد الإلكتروني', 'dir="ltr" type="email"')}<label>العنوان<input name="address" value="${esc(s.address || '')}"></label><label>العنوان بالإنجليزي<input name="address_en" dir="ltr" value="${esc(s.address_en || '')}" placeholder="Al Olaya, Riyadh"></label></div></div>
+  <div class="card set-group"><h2>حسابات التواصل الاجتماعي</h2><p class="hint">الرابط الكامل لكل حساب.</p>
+    <div class="form-grid">${f('instagram', 'إنستقرام', 'dir="ltr"')}${f('x', 'إكس (تويتر)', 'dir="ltr"')}<label class="full">تيك توك<input name="tiktok" dir="ltr" value="${esc(s.tiktok || '')}"></label></div></div>
+  <div class="card set-group"><h2>أرقام الموقع</h2><p class="hint">الأرقام اللي تعدّ في قسم «من نحن».</p>
+    <div class="form-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">${f('stat_projects', 'مشروع منجز', 'inputmode="numeric" dir="ltr"')}${f('stat_years', 'سنوات الخبرة', 'inputmode="numeric" dir="ltr"')}${f('stat_area', 'م² منفّذة', 'inputmode="numeric" dir="ltr"')}</div></div>
+  <div style="position:sticky;bottom:16px;display:flex;justify-content:flex-start"><button class="btn btn-gold" type="submit" id="setSave" style="min-height:50px;padding:0 34px;box-shadow:0 12px 30px rgba(0,0,0,.35)">حفظ التغييرات</button></div>
+  </form>`;
+  $('#setForm').addEventListener('submit', async e => {
+    e.preventDefault(); const fd = new FormData(e.target); const obj = {}; fd.forEach((v, k) => { obj[k] = String(v).trim(); });
+    const btn = $('#setSave'); btn.disabled = true;
+    try { await api.saveSettings(obj); toast('تم حفظ البيانات — تظهر في الموقع مباشرة'); } catch (err) { toast('تعذّر الحفظ: ' + err.message, true); }
+    btn.disabled = false;
+  });
+}
+
+/* ---------------- global events ---------------- */
+document.addEventListener('click', async e => {
+  const nav = e.target.closest('#nav button'); if (nav) return go(nav.dataset.page);
+  const g = e.target.closest('[data-go]');
+  if (g) { const pg = g.dataset.go; if (g.dataset.new) { state.page = pg; go(pg); setTimeout(() => (pg === 'projects' ? projectForm() : partnerForm()), 350); } else go(pg); return; }
+  const tab = e.target.closest('[data-filter]'); if (tab) { state.reqFilter = tab.dataset.filter; return renderRequests(); }
+  const gt = e.target.closest('[data-gfilter]'); if (gt) { state.galFilter = gt.dataset.gfilter; return renderGallery(); }
+  const a = e.target.closest('[data-act]'); if (!a) return;
+  const id = a.dataset.id, act = a.dataset.act;
+  try {
+    if (act === 'reload') { await renderRequests(); refreshBadge(); toast('تم التحديث'); }
+    else if (act === 'view-req') viewRequest(id);
+    else if (act === 'del-req') { if (await confirmBox('حذف الطلب', 'بيتم حذف الطلب نهائياً ولا يمكن استرجاعه.')) { await api.remove('quote_requests', id); toast('تم حذف الطلب'); renderRequests(); refreshBadge(); } }
+    else if (act === 'new-proj') projectForm();
+    else if (act === 'edit-proj') projectForm((state.cache.projects || []).find(x => x.id === id));
+    else if (act === 'toggle-proj') { const p = state.cache.projects.find(x => x.id === id); await api.update('projects', id, { published: !p.published }); toast(p.published ? 'تم إخفاء المشروع من الموقع' : 'تم نشر المشروع'); renderProjects(); }
+    else if (act === 'del-proj') { const p = state.cache.projects.find(x => x.id === id); if (await confirmBox('حذف المشروع', `بيتم حذف «${p.title}» وصوره من الموقع نهائياً.`)) { await api.remove('projects', id); api.removeFiles(p.images); toast('تم حذف المشروع'); renderProjects(); } }
+    else if (act === 'edit-gal') galleryForm((state.cache.gallery || []).find(x => x.id === id));
+    else if (act === 'del-gal') { const g = state.cache.gallery.find(x => x.id === id); if (await confirmBox('حذف الصورة', 'بيتم حذف الصورة من معرض الموقع نهائياً.')) { await api.remove('gallery', id); api.removeFiles([g.image_url]); toast('تم حذف الصورة'); renderGallery(); } }
+    else if (act === 'new-part') partnerForm();
+    else if (act === 'edit-part') partnerForm((state.cache.partners || []).find(x => x.id === id));
+    else if (act === 'del-part') { const p = state.cache.partners.find(x => x.id === id); if (await confirmBox('حذف الشريك', `بيتم حذف شعار «${p.name || 'الشريك'}» من الموقع.`)) { await api.remove('partners', id); api.removeFiles([p.logo_url]); toast('تم حذف الشريك'); renderPartners(); } }
+  } catch (err) { console.error(err); toast('حدث خطأ: ' + (err.message || err), true); }
+});
+document.addEventListener('change', async e => {
+  const sel = e.target.closest('[data-status]'); if (!sel) return;
+  try { await api.update('quote_requests', sel.dataset.status, { status: sel.value }); const r = (state.cache.requests || []).find(x => x.id === sel.dataset.status); if (r) r.status = sel.value; toast('تم تحديث الحالة: ' + STATUS[sel.value]); refreshBadge(); if (state.reqFilter !== 'all') renderRequests(); }
+  catch (err) { toast('تعذّر التحديث: ' + err.message, true); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#modalRoot').firstChild) closeModal(); });
+
+/* ---------------- auth & boot ---------------- */
+function showApp(email) {
+  $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
+  $('#userEmail').textContent = email || 'admin'; $('#userAv').textContent = (email || 'A')[0].toUpperCase();
+  $('#demoBar').classList.toggle('hidden', LIVE);
+  const start = (location.hash || '').slice(1); go(PAGES[start] ? start : 'overview'); refreshBadge();
+}
+function showLogin(msg) {
+  $('#app').classList.add('hidden'); $('#login').classList.remove('hidden');
+  const er = $('#loginErr'); if (msg) { er.textContent = msg; er.classList.remove('hidden'); } else er.classList.add('hidden');
+}
+async function checkAdmin(session) {
+  if (!session) return showLogin();
+  const { data, error } = await sb.rpc('is_admin');
+  if (error || !data) { await sb.auth.signOut(); return showLogin('هذا الحساب ما عنده صلاحية مشرف. تواصل مع مسؤول الموقع.'); }
+  showApp(session.user.email);
+}
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault(); if (!LIVE) return showApp('demo@apexw.sa');
+  const f = new FormData(e.target), btn = $('#loginBtn'); btn.disabled = true; btn.innerHTML = '<span class="spinner" style="width:18px;height:18px"></span>';
+  const { data, error } = await sb.auth.signInWithPassword({ email: String(f.get('email')).trim(), password: String(f.get('password')) });
+  btn.disabled = false; btn.textContent = 'دخول';
+  if (error) return showLogin(error.message === 'Invalid login credentials' ? 'البريد أو كلمة المرور غير صحيحة.' : 'تعذّر الدخول: ' + error.message);
+  checkAdmin(data.session);
+});
+$('#logoutBtn').addEventListener('click', async () => { if (LIVE) await sb.auth.signOut(); showLogin(); });
+
+(async function boot() {
+  if (!LIVE) return showApp('demo@apexw.sa');
+  const { data } = await sb.auth.getSession();
+  await checkAdmin(data.session);
+})();
+})();
+</script>
+</body>
+</html>

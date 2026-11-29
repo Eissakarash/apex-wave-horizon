@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>APEX WAVE HORIZON | مقاولات عامة وتشطيبات</title>
 <meta name="description" content="APEX WAVE HORIZON شركة مقاولات في الرياض: مقاولات عامة، تشطيبات، ترميم، أعمال كهروميكانيكية وإدارة مشاريع حتى تسليم المفتاح.">
+<link rel="alternate" hreflang="en" href="en.html">
+<link rel="alternate" hreflang="ar" href="./">
 <link rel="icon" href="assets/logo-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&amp;family=Cinzel:wght@500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&amp;family=Cinzel:wght@500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
 <style>
 
 body{margin:0;background:#0B1F3B}
@@ -22,8 +24,20 @@ a{color:#C99A3D;text-decoration:none}a:hover{color:#E2BC6E}
 .awh-ln{width:1px;height:20px;margin-left:22px;background:rgba(244,241,234,.18);transition:background .35s}.awh-ln.done{background:#C99A3D}
 @keyframes awhPulse{0%{box-shadow:0 0 0 0 rgba(201,154,61,.55)}100%{box-shadow:0 0 0 18px rgba(201,154,61,0)}}
 @media(max-width:900px){.awh-side{display:none !important}}
+.rv-on .awh-rvx{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}.rv-on .awh-rvx.in{opacity:1;transform:none}
+.awh-ba input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;cursor:ew-resize}.awh-ba input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:64px;height:600px;background:transparent}.awh-ba input[type=range]::-moz-range-thumb{width:64px;height:600px;background:transparent;border:0}
 .awh-card{transition:transform .35s ease,box-shadow .35s ease}.awh-card:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(11,31,59,.18)}
 .awh-svc{transition:background .25s ease}
+.awh-fh{position:relative;padding-bottom:12px}.awh-fh::after{content:'';position:absolute;right:0;bottom:0;width:38px;height:2px;border-radius:2px;background:#C99A3D}
+.awh-flink{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;color:rgba(244,241,234,.75);transition:color .3s ease}.awh-flink::before{content:'';flex:none;width:4px;height:2px;border-radius:2px;background:currentColor;opacity:.55;transition:width .35s cubic-bezier(.2,.8,.2,1),background .3s,opacity .3s}
+a.awh-flink:hover{color:#C99A3D}a.awh-flink:hover::before{width:18px;background:#C99A3D;opacity:1}
+html{scroll-padding-top:110px}
+.awh-hdr{position:fixed;top:0;left:0;right:0;z-index:60;transition:padding .5s cubic-bezier(.2,.8,.2,1),border-color .4s}
+.awh-hdr>div{border:1px solid transparent;border-radius:0;transition:max-width .5s cubic-bezier(.2,.8,.2,1),padding .5s cubic-bezier(.2,.8,.2,1),border-radius .5s,background .4s,border-color .4s,box-shadow .5s}
+.awh-hdr-logo{transition:height .5s cubic-bezier(.2,.8,.2,1)}.awh-hdr-sub{transition:opacity .3s}
+@media(min-width:901px){.awh-hdr.scrolled{padding:14px 24px 0;border-bottom-color:transparent !important}.awh-hdr.scrolled>div{max-width:1180px !important;padding:9px 12px 9px 28px !important;border-radius:999px;background:rgba(7,21,40,.8);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);border-color:rgba(201,154,61,.3);box-shadow:0 18px 44px rgba(0,0,0,.4),inset 0 1px 0 rgba(244,241,234,.06)}.awh-hdr.scrolled .awh-hdr-logo{height:40px !important}.awh-hdr.scrolled .awh-hdr-sub{opacity:0;height:0;overflow:hidden}}
+@media(max-width:900px){.awh-hdr{position:relative}#top>div{padding-top:72px !important}}
+.awh-zoom{transition:transform .9s cubic-bezier(.2,.8,.2,1)}.awh-card:hover .awh-zoom{transform:scale(1.06)}
 @keyframes awhMarq{from{transform:translateX(calc(-50% - 10px))}to{transform:translateX(0)}}
 .awh-marq:hover{animation-play-state:paused}
 input,select,textarea{font-family:inherit}
@@ -55,7 +69,120 @@ html{scroll-behavior:smooth}
  #projGrid,[style*="repeat(2, minmax(0, 1fr)); gap: 28px"]{grid-template-columns:1fr !important}
  [style*="padding: 120px 40px"],[style*="padding: 110px 40px"]{padding:72px 20px !important}
  [style*="position: relative; height: 640px"]{height:520px !important}
+ .awh-ba{height:380px !important}
+ [style*="repeat(3, minmax(0, 1fr)); gap: 24px"],[style*="repeat(3, minmax(0, 1fr)); gap: 22px"]{grid-template-columns:1fr !important}
 }
+
+/* ---------- gallery ---------- */
+.awh-gal{width:100%;margin-top:30px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:210px;grid-auto-flow:dense;gap:14px}
+.awh-gi{position:relative;overflow:hidden;border-radius:18px;border:1px solid rgba(201,154,61,.18);padding:0;margin:0;background:#102A4C;cursor:zoom-in;color:inherit;font:inherit;text-align:inherit;opacity:0;transform:translateY(26px) scale(.97);animation:galIn .8s cubic-bezier(.2,.8,.2,1) forwards;--mx:0;--my:0;isolation:isolate}
+.awh-gi.big{grid-column:span 2;grid-row:span 2}.awh-gi.wide{grid-column:span 2}.awh-gi.tall{grid-row:span 2}
+.awh-gi img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;display:block;transform:translate(calc(var(--mx) * -14px),calc(var(--my) * -14px)) scale(1);transition:transform .9s cubic-bezier(.2,.8,.2,1),filter .6s ease}
+.awh-gi:hover img,.awh-gi:focus-visible img{transform:translate(calc(var(--mx) * -14px),calc(var(--my) * -14px)) scale(1.09);filter:saturate(1.12) brightness(.82)}
+.awh-gi::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,21,40,0) 35%,rgba(7,21,40,.92) 100%);opacity:.35;transition:opacity .5s ease;z-index:1}
+.awh-gi:hover::after,.awh-gi:focus-visible::after{opacity:1}
+.awh-gi .gc{position:absolute;width:0;height:0;z-index:2;transition:width .5s cubic-bezier(.2,.8,.2,1),height .5s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.awh-gi .gc1{top:14px;right:14px;border-top:2px solid #C99A3D;border-right:2px solid #C99A3D}
+.awh-gi .gc2{bottom:14px;left:14px;border-bottom:2px solid #C99A3D;border-left:2px solid #C99A3D}
+.awh-gi:hover .gc,.awh-gi:focus-visible .gc{width:42px;height:42px}
+.awh-gi .gz{position:absolute;top:50%;left:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;border:1px solid rgba(201,154,61,.8);background:rgba(7,21,40,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#E2BC6E;display:flex;align-items:center;justify-content:center;z-index:2;opacity:0;transform:scale(.5) rotate(-45deg);transition:opacity .4s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+.awh-gi:hover .gz,.awh-gi:focus-visible .gz{opacity:1;transform:none}
+.awh-gi figcaption{position:absolute;inset-inline:20px;bottom:18px;z-index:2;display:flex;flex-direction:column;gap:6px;opacity:0;transform:translateY(18px);transition:opacity .45s ease .05s,transform .55s cubic-bezier(.2,.8,.2,1) .05s}
+.awh-gi:hover figcaption,.awh-gi:focus-visible figcaption{opacity:1;transform:none}
+.awh-gi figcaption b{font-family:Cinzel,serif;font-size:11px;letter-spacing:2px;color:#C99A3D;font-weight:600}
+.awh-gi figcaption span{font-size:16px;font-weight:600;line-height:1.5;color:#F4F1EA}
+.awh-gi.big figcaption span{font-size:20px}
+.awh-gi:focus-visible{outline:2px solid #C99A3D;outline-offset:3px}
+@keyframes galIn{to{opacity:1;transform:none}}
+.awh-gf{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(244,241,234,.22);background:transparent;color:#F4F1EA;font:inherit;font-size:15px;font-weight:500;cursor:pointer;transition:all .3s ease;display:inline-flex;align-items:center;gap:8px}
+.awh-gf i{font-style:normal;font-size:12px;opacity:.6}
+.awh-gf:hover{border-color:#C99A3D;color:#E2BC6E}
+.awh-gf.on{background:#C99A3D;border-color:#C99A3D;color:#0B1F3B}
+.awh-gal-more{margin-top:18px;min-height:50px;padding:0 34px;border-radius:999px;border:1px solid #C99A3D;background:transparent;color:#E2BC6E;font:inherit;font-weight:600;font-size:15px;cursor:pointer;transition:all .3s ease}
+.awh-gal-more:hover{background:#C99A3D;color:#0B1F3B}
+/* ---------- lightbox ---------- */
+.awh-lb{position:fixed;inset:0;z-index:150;background:rgba(3,10,22,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;gap:18px;padding:24px;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
+.awh-lb.on{opacity:1;visibility:visible}
+.lb-fig{margin:0;flex:1;max-width:1180px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:16px}
+.lb-stage{width:100%;display:flex;align-items:center;justify-content:center;min-height:0}
+.lb-stage img{max-width:100%;max-height:70vh;border-radius:16px;border:1px solid rgba(201,154,61,.3);box-shadow:0 40px 100px rgba(0,0,0,.6);transform:scale(.94);opacity:0;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .35s ease}
+.awh-lb.on .lb-stage img.ready{transform:none;opacity:1}
+.lb-cap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;color:#F4F1EA;font-size:17px;text-align:center}
+.lb-count{font-family:Cinzel,serif;color:#C99A3D;font-size:14px;letter-spacing:2px}
+.lb-cat{font-size:12px;padding:4px 12px;border-radius:999px;background:rgba(201,154,61,.14);color:#E2BC6E}
+.lb-thumbs{display:flex;gap:8px;overflow-x:auto;max-width:100%;padding:4px;scrollbar-width:thin}
+.lb-thumbs button{flex:none;width:74px;height:54px;border-radius:8px;overflow:hidden;padding:0;border:2px solid transparent;background:#102A4C;cursor:pointer;opacity:.5;transition:all .25s}
+.lb-thumbs button img{width:100%;height:100%;object-fit:cover;display:block}
+.lb-thumbs button:hover{opacity:.85}.lb-thumbs button.on{border-color:#C99A3D;opacity:1}
+.lb-btn{flex:none;width:56px;height:56px;border-radius:50%;border:1px solid rgba(201,154,61,.5);background:rgba(11,31,59,.6);color:#F4F1EA;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s ease}
+.lb-btn:hover{background:#C99A3D;color:#0B1F3B;border-color:#C99A3D}
+.lb-close{position:absolute;top:22px;left:22px;width:48px;height:48px}
+@media(max-width:900px){.awh-gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;gap:10px}.awh-gi figcaption{opacity:1;transform:none;inset-inline:12px;bottom:10px}.awh-gi figcaption span{display:none}.awh-gi.big figcaption span{display:block;font-size:16px}.awh-gi::after{opacity:.7}.awh-gi .gz{display:none}.lb-prev,.lb-next{position:absolute;bottom:22px;width:48px;height:48px}.lb-prev{right:22px}.lb-next{left:22px}.awh-lb{padding:70px 12px 90px}.lb-thumbs{display:none}}
+@media(prefers-reduced-motion:reduce){.awh-gi,.awh-gi img,.lb-stage img{animation:none;transition:none;opacity:1;transform:none}}
+
+/* ---------- mobile ---------- */
+.awh-burger{display:none;width:46px;height:46px;border-radius:14px;border:1px solid rgba(201,154,61,.45);background:rgba(7,21,40,.5);flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;padding:0;position:relative;z-index:120}
+.awh-burger span{display:block;width:20px;height:2px;border-radius:2px;background:#F4F1EA;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+body.mn-open .awh-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+body.mn-open .awh-burger span:nth-child(2){opacity:0}
+body.mn-open .awh-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.awh-mnav{position:fixed;inset:0;z-index:110;background:radial-gradient(120% 80% at 50% 0%,#14325C 0%,#0B1F3B 55%,#050F1E 100%);display:flex;flex-direction:column;justify-content:center;gap:28px;padding:110px 32px 40px;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
+.awh-mnav::after{content:'';position:absolute;left:-20%;right:-20%;bottom:-80px;height:200px;border-top:2px solid rgba(201,154,61,.6);border-radius:50%;pointer-events:none}
+body.mn-open .awh-mnav{opacity:1;visibility:visible}
+.awh-mnav nav{display:flex;flex-direction:column;gap:4px}
+.awh-mnav nav a{font-family:'Alexandria',sans-serif;font-size:26px;font-weight:700;color:#F4F1EA;padding:10px 0;border-bottom:1px solid rgba(201,154,61,.14);opacity:0;transform:translateY(16px);transition:opacity .4s ease,transform .5s cubic-bezier(.2,.8,.2,1),color .25s}
+body.mn-open .awh-mnav nav a{opacity:1;transform:none;transition-delay:calc(var(--i) * 45ms + 80ms)}
+.awh-mnav nav a:active,.awh-mnav nav a:hover{color:#C99A3D}
+.mn-cta{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:999px;background:#C99A3D;color:#0B1F3B !important;font-weight:700;font-size:17px}
+.mn-foot{display:flex;flex-direction:column;gap:8px;font-size:15px}.mn-foot a{color:rgba(244,241,234,.75)}
+@media(max-width:900px){
+ html{scroll-padding-top:84px}
+ .awh-hdr{position:fixed !important;background:rgba(7,21,40,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+ .awh-hdr>div{flex-wrap:nowrap !important;padding:10px 16px !important;gap:10px !important}
+ .awh-hdr nav.awh-nav,.awh-hdr a[href="#contact"]{display:none !important}
+ .awh-hdr-logo{height:38px !important}.awh-hdr-sub{display:none}
+ .awh-hdr a[href="#top"] span{font-size:13px !important;letter-spacing:1px !important}
+ .awh-burger{display:flex;order:3}
+ body.mn-open .awh-hdr{z-index:130 !important;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:transparent !important}
+ #top>svg{opacity:.35}
+ #top{min-height:0 !important}
+ #top>div{padding:116px 22px 110px !important;gap:24px !important}
+ #top [style*="flex: 1 1 380px"]{display:none !important}
+ #top h1{font-size:42px !important}
+ [style*="padding: 22px 40px"]{flex-wrap:nowrap !important;overflow-x:auto;justify-content:flex-start !important;white-space:nowrap;padding:14px 20px !important;font-size:14px !important;scrollbar-width:none}
+ [style*="padding: 22px 40px"]::-webkit-scrollbar{display:none}
+ [style*="position: relative; height: 640px"]{height:420px !important}
+ [style*="position: relative; height: 640px"] [style*="height: 470px"]{height:330px !important}
+ [style*="position: relative; height: 640px"] [style*="height: 300px"]{height:190px !important;border-width:6px !important}
+ [style*="position: relative; height: 640px"] svg{display:none}
+ [style*="position: relative; height: 640px"] [style*="min-width: 270px"]{min-width:0 !important;padding:14px 16px !important;top:auto !important;bottom:40px}
+ [style*="padding: 44px"]{padding:28px 22px !important}
+ [style*="padding: 36px 32px"],[style*="padding: 36px 28px"],[style*="padding: 44px 26px 40px"]{padding:26px 22px !important}
+ [style*="flex: 1.3 1 520px"]{padding:28px 20px !important}
+ [style*="flex: 1.3 1 520px"] [style*="repeat(2, minmax(0, 1fr)); gap: 14px"]{grid-template-columns:1fr !important;gap:8px !important}
+ [style*="flex: 1.3 1 520px"] [style*="font-size: 180px"]{font-size:110px !important}
+ .awh-svc{padding:14px 18px !important}
+ #process [aria-hidden="true"][style*="top: 36px"]{display:none}
+ #reality [style*="repeat(3, minmax(0, 1fr)); gap: 22px"]{display:flex !important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px !important;margin-inline:-20px;padding-inline:20px;scrollbar-width:none}
+ #reality [style*="repeat(3, minmax(0, 1fr)); gap: 22px"]>figure{flex:0 0 76%;scroll-snap-align:center}
+ [style*="repeat(4, minmax(0, 1fr)); gap: 14px"]>div{margin-top:0 !important}
+ [style*="height: 240px; border-radius: 18px"]{height:120px !important}
+ #contact [style*="padding: 56px"]{padding:30px 22px !important}
+ #quoteForm{grid-template-columns:1fr !important;gap:14px !important}
+ #quoteForm>*{grid-column:auto !important}
+ footer>div{padding:48px 20px 96px !important}
+ a[data-k="whatsapp"][style*="position: fixed"]{width:54px !important;height:54px !important;bottom:16px !important;left:16px !important}
+}
+
+#scCard .sc-t{transition:opacity .45s ease,transform .45s ease}#scCard.sw .sc-t{opacity:0;transform:translateY(8px)}
+.sc-bars{display:flex;gap:6px;margin-top:6px}.sc-bars i{flex:1;height:3px;border-radius:3px;background:rgba(244,241,234,.15);overflow:hidden;position:relative}
+.sc-bars i::after{content:'';position:absolute;inset:0;background:#C99A3D;transform:scaleX(0);transform-origin:var(--o,right)}
+.sc-bars.hold i.on::after{animation-play-state:paused}.sc-bars i.done::after{transform:scaleX(1)}.sc-bars i.on::after{animation:scFill var(--d,2000ms) linear forwards}
+@keyframes scFill{to{transform:scaleX(1)}}
+.sc-kb{animation:scKb 6s ease-in-out infinite alternate}@keyframes scKb{from{transform:scale(1)}to{transform:scale(1.06)}}
+#scSecWrap{position:absolute}
+.sc-fade{opacity:0;transition:opacity .9s ease}.sc-fade.in{opacity:1}
+@media(prefers-reduced-motion:reduce){.sc-kb{animation:none}}
 </style>
 </head>
 <body>
@@ -128,7 +255,7 @@ html{scroll-behavior:smooth}
 <span style="width: 90px; height: 1px; background: #C99A3D; transform: scaleX(0); transform-origin: right; animation: awGrow .8s ease 4.6s forwards"></span>
 </div>
 
-<p class="aw-u" style="margin: 6px 0 0; font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 700; font-size: 26px; color: #F4F1EA; animation-delay: 5.2s">نبني بدقّة، ونسلّم بتميّز.</p>
+<p class="aw-u" style="margin: 6px 0 0; font-family: 'Alexandria', sans-serif; font-weight: 700; font-size: 26px; color: #F4F1EA; animation-delay: 5.2s">نبني بدقّة، ونسلّم بتميّز.</p>
 <p dir="ltr" class="aw-u" style="margin: 0; font-family: Cinzel, serif; font-size: 16px; letter-spacing: 2px; color: #C99A3D; animation-delay: 5.45s">Built with Precision. Delivered with Excellence.</p>
 
 <a href="#top" data-enter="1" class="aw-u" style="margin-top: 14px; display: inline-flex; align-items: center; gap: 12px; padding: 15px 34px; border-radius: 999px; background: #C99A3D; color: #0B1F3B; font-weight: 600; font-size: 17px; min-height: 44px; box-sizing: border-box; animation-delay: 6.1s">ادخل الموقع
@@ -156,13 +283,13 @@ html{scroll-behavior:smooth}
 <div dir="rtl" style="font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; color: #F4F1EA; background: #0B1F3B; width: 100%; overflow: hidden">
 
 <!-- ============ HEADER ============ -->
-<header style="position: relative; z-index: 5; border-bottom: 1px solid rgba(201,154,61,.18)">
+<header class="awh-hdr" style="border-bottom: 1px solid rgba(201,154,61,.18)">
 <div style="max-width: 1280px; margin: 0 auto; padding: 18px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
 <a href="#top" style="display: flex; align-items: center; gap: 14px">
-<img src="assets/logo-mark.png" alt="شعار APEX WAVE HORIZON" style="height: 52px; width: auto">
+<img class="awh-hdr-logo" src="assets/logo-mark.png" alt="شعار APEX WAVE HORIZON" style="height: 52px; width: auto">
 <div style="display: flex; flex-direction: column; gap: 2px">
 <span style="font-family: Cinzel, serif; font-weight: 600; font-size: 17px; letter-spacing: 2px; color: #F4F1EA">APEX <span style="color: #C99A3D">WAVE</span> HORIZON</span>
-<span style="font-family: Cinzel, serif; font-size: 10px; letter-spacing: 3.5px; color: #B9A999">CONSTRUCTION &amp; CONTRACTING</span>
+<span class="awh-hdr-sub" style="font-family: Cinzel, serif; font-size: 10px; letter-spacing: 3.5px; color: #B9A999">CONSTRUCTION &amp; CONTRACTING</span>
 </div>
 </a>
 <nav class="awh-nav" aria-label="القائمة الرئيسية" style="display: flex; flex-wrap: wrap; gap: 34px; font-size: 15px; font-weight: 500">
@@ -173,28 +300,34 @@ html{scroll-behavior:smooth}
 <a href="#projects" class="awh-link" data-sec="projects">مشاريعنا</a>
 <a href="#contact" class="awh-link" data-sec="contact">تواصل معنا</a>
 </nav>
+<button type="button" class="awh-burger" id="mnBtn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
 <div style="display: flex; align-items: center; gap: 14px">
-<a href="#" style="font-family: Cinzel, serif; font-size: 13px; letter-spacing: 1.5px; color: #F4F1EA; border: 1px solid rgba(244,241,234,.25); border-radius: 999px; padding: 10px 16px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">EN</a>
+<a href="en.html" hreflang="en" lang="en" aria-label="English" style="font-family: Cinzel, serif; font-size: 13px; letter-spacing: 1.5px; color: #F4F1EA; border: 1px solid rgba(244,241,234,.25); border-radius: 999px; padding: 10px 16px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">EN</a>
 <a href="#contact" style="background: #C99A3D; color: #0B1F3B; font-weight: 600; font-size: 15px; padding: 12px 24px; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">اطلب عرض سعر</a>
 </div>
 </div>
 </header>
-
-<!-- ============ SIDE NAV ============ -->
-<nav class="awh-side" aria-label="التنقل بين الأقسام" dir="ltr" style="position: fixed; left: 28px; top: 50%; transform: translateY(-50%); z-index: 40; display: flex; flex-direction: column">
-<div style="display: flex; flex-direction: column"><a href="#top" class="awh-dot on" data-sec="top" aria-label="الرئيسية"><b>01</b><i dir="rtl">الرئيسية</i></a></div>
-<div style="display: flex; flex-direction: column"><span aria-hidden="true" class="awh-ln"></span><a href="#about" class="awh-dot" data-sec="about" aria-label="من نحن"><b>02</b><i dir="rtl">من نحن</i></a></div>
-<div style="display: flex; flex-direction: column"><span aria-hidden="true" class="awh-ln"></span><a href="#services" class="awh-dot" data-sec="services" aria-label="خدماتنا"><b>03</b><i dir="rtl">خدماتنا</i></a></div>
-<div style="display: flex; flex-direction: column"><span aria-hidden="true" class="awh-ln"></span><a href="#projects" class="awh-dot" data-sec="projects" aria-label="أعمالنا"><b>04</b><i dir="rtl">أعمالنا</i></a></div>
-<div style="display: flex; flex-direction: column"><span aria-hidden="true" class="awh-ln"></span><a href="#partners" class="awh-dot" data-sec="partners" aria-label="شركاؤنا"><b>05</b><i dir="rtl">شركاؤنا</i></a></div>
-<div style="display: flex; flex-direction: column"><span aria-hidden="true" class="awh-ln"></span><a href="#contact" class="awh-dot" data-sec="contact" aria-label="تواصل معنا"><b>06</b><i dir="rtl">تواصل معنا</i></a></div>
+<div id="mnav" class="awh-mnav" aria-hidden="true">
+<nav aria-label="القائمة الرئيسية">
+<a href="#top" style="--i:0">الرئيسية</a>
+<a href="#about" style="--i:1">من نحن</a>
+<a href="#services" style="--i:2">خدماتنا</a>
+<a href="#process" style="--i:3">منهجيتنا</a>
+<a href="#projects" style="--i:4">مشاريعنا</a>
+<a href="#gallery" style="--i:5">معرض الصور</a>
+<a href="#contact" style="--i:6">تواصل معنا</a>
 </nav>
-<a href="https://wa.me/966592361009" aria-label="تواصل عبر واتساب" style="position: fixed; left: 28px; bottom: 28px; z-index: 40; width: 62px; height: 62px; border-radius: 50%; background: #C99A3D; color: #0B1F3B; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 3px solid rgba(244,241,234,.9); animation: awhPulse 2s ease-out infinite">
+<a href="#contact" class="mn-cta">اطلب عرض سعر</a>
+<div class="mn-foot"><a data-k="phone1" href="tel:+966592361009" dir="ltr">059 236 1009</a><a data-k="email" href="mailto:info@apexw.sa" dir="ltr">info@apexw.sa</a></div>
+</div>
+
+
+<a data-k="whatsapp" href="https://wa.me/966592361009" aria-label="تواصل عبر واتساب" style="position: fixed; left: 28px; bottom: 28px; z-index: 40; width: 62px; height: 62px; border-radius: 50%; background: #C99A3D; color: #0B1F3B; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 3px solid rgba(244,241,234,.9); animation: awhPulse 2s ease-out infinite">
 <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"></path><g transform="translate(7.3 7.1) scale(0.42)" stroke-width="3.4"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></g></svg>
 </a>
 
 <!-- ============ HERO ============ -->
-<section id="top" style="position: relative; min-height: 780px; background: radial-gradient(120% 80% at 20% 0%, #14325C 0%, #0B1F3B 55%, #071528 100%)">
+<section id="top" style="position: relative; min-height: 860px; background: radial-gradient(120% 80% at 20% 0%, #14325C 0%, #0B1F3B 55%, #071528 100%)">
 <!-- skyline + horizon arc -->
 <svg aria-hidden="true" viewBox="0 0 1440 780" preserveAspectRatio="xMidYMax slice" style="position: absolute; inset: 0; width: 100%; height: 100%">
 <g stroke="rgba(201,154,61,.07)" stroke-width="1">
@@ -220,19 +353,23 @@ html{scroll-behavior:smooth}
 <path d="M -40 780 Q 720 600 1480 780" fill="none" stroke="#C99A3D" stroke-width="1" stroke-opacity=".35"></path>
 </svg>
 
-<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 110px 40px 180px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 200px 40px 180px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
 <div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; align-items: center; gap: 14px">
 <span style="width: 48px; height: 2px; background: #C99A3D"></span>
-<span style="font-family: Cinzel, serif; letter-spacing: 4px; font-size: 13px; color: #C99A3D">GENERAL CONTRACTING · FIT-OUT · TURNKEY</span>
+<span style="font-family: Cinzel, serif; letter-spacing: 4px; font-size: 13px; color: #C99A3D">DESIGN · BUILD · DELIVER</span>
 </div>
-<h1 style="margin: 0; font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 800; font-size: 72px; line-height: 1.25; color: #F4F1EA">نبني <span style="color: #C99A3D">بدقّة</span>،<br>ونسلّم <span style="color: #C99A3D">بتميّز</span>.</h1>
+<h1 style="margin: 0; font-family: 'Alexandria', sans-serif; font-weight: 700; font-size: 68px; line-height: 1.3; color: #F4F1EA">نبني <span style="color: #C99A3D">بدقّة</span>،<br>ونسلّم <span style="color: #C99A3D">بتميّز</span>.</h1>
 <p dir="ltr" style="margin: 0; font-family: Cinzel, serif; font-size: 20px; letter-spacing: 2px; color: #D8CABB; text-align: right">Built with Precision. Delivered with Excellence.</p>
 <p style="margin: 0; font-size: 19px; line-height: 1.9; color: rgba(244,241,234,.78); max-width: 560px">شركة مقاولات متخصصة في تنفيذ المشاريع والتشطيبات وإدارة التنفيذ؛ نحوّل المخططات إلى نتائج ملموسة بجودة وكفاءة في كل مرحلة، حتى التسليم.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px">
 <a href="#contact" style="background: #C99A3D; color: #0B1F3B; font-weight: 600; font-size: 17px; padding: 16px 32px; border-radius: 999px; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; box-sizing: border-box">ابدأ مشروعك معنا
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></a>
 <a href="#services" style="color: #F4F1EA; font-weight: 500; font-size: 17px; padding: 16px 30px; border-radius: 999px; border: 1px solid rgba(244,241,234,.3); display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box">استكشف خدماتنا</a>
+</div>
+<div style="display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(201,154,61,.35); background: rgba(201,154,61,.08); font-size: 14px; color: #D8CABB">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C99A3D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7l7-4z"></path><path d="M9 12l2 2 4-4"></path></svg>
+نعمل وفق كود البناء السعودي وبما يتوافق مع مستهدفات رؤية 2030
 </div>
 </div>
 <div style="flex: 1 1 380px; min-width: 0; display: flex; justify-content: center">
@@ -246,7 +383,7 @@ html{scroll-behavior:smooth}
 
 <!-- ============ SERVICES STRIP ============ -->
 <div style="background: #C99A3D; color: #0B1F3B">
-<div style="max-width: 1280px; margin: 0 auto; padding: 22px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px 28px; font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 700; font-size: 16px">
+<div style="max-width: 1280px; margin: 0 auto; padding: 22px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px 28px; font-family: 'Alexandria', sans-serif; font-weight: 700; font-size: 16px">
 <span>المقاولات العامة</span><span aria-hidden="true">◆</span>
 <span>البناء والإنشاء</span><span aria-hidden="true">◆</span>
 <span>التشطيبات والتجهيز</span><span aria-hidden="true">◆</span>
@@ -261,19 +398,19 @@ html{scroll-behavior:smooth}
 <div style="max-width: 1280px; margin: 0 auto; padding: 120px 40px; display: flex; flex-wrap: wrap; gap: 64px; align-items: stretch">
 <div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <span style="font-family: Cinzel, serif; letter-spacing: 4px; font-size: 13px; color: #C99A3D">ABOUT US · من نحن</span>
-<h2 style="margin: 0; font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 800; font-size: 46px; line-height: 1.35">من المخطط على الورق<br>إلى مبنى يقف بثقة.</h2>
-<p style="margin: 0; font-size: 18px; line-height: 2; color: rgba(244,241,234,.72)">APEX WAVE HORIZON شركة مقاولات ملتزمة بتقديم مشاريع عالية الجودة من خلال الدقة والتنفيذ الاحترافي والإدارة الموثوقة للمشاريع. نحوّل مخططات البناء إلى نتائج ملموسة، ونضمن الجودة والكفاءة والتميّز في كل مرحلة من مراحل المشروع.</p>
+<h2 style="margin: 0; font-family: 'Alexandria', sans-serif; font-weight: 700; font-size: 46px; line-height: 1.35">من المخطط على الورق<br>إلى مبنى يقف بثقة.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 2; color: rgba(244,241,234,.72)">APEX WAVE HORIZON شركة سعودية للمقاولات والإنشاءات، ملتزمة بتقديم بيئات عمرانية عالية الجودة في مختلف مناطق المملكة. ننطلق من قيم الدقة والموثوقية والتميّز، ونتخصص في الإنشاءات المدنية والمقاولات الإنشائية وتنفيذ المشاريع السكنية والتجارية ومشاريع البنية التحتية، بفرق عمل مؤهلة تجمع بين معرفة عميقة بالسوق المحلي والمعايير الدولية — لنسلّم كل مشروع بأمان، وفي موعده، ووفق المواصفات.</p>
 <div style="display: flex; gap: 40px; flex-wrap: wrap; padding-top: 24px; border-top: 1px solid rgba(201,154,61,.25)">
-<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: Cinzel, serif; font-size: 40px; font-weight: 700; color: #C99A3D">+45</span><span style="font-size: 15px; color: rgba(244,241,234,.72)">مشروع منجز</span></div>
-<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: Cinzel, serif; font-size: 40px; font-weight: 700; color: #C99A3D">+7</span><span style="font-size: 15px; color: rgba(244,241,234,.72)">سنة خبرة</span></div>
-<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: Cinzel, serif; font-size: 40px; font-weight: 700; color: #C99A3D">32,541</span><span style="font-size: 15px; color: rgba(244,241,234,.72)">م² منفّذة</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: Cinzel, serif; font-size: 40px; font-weight: 700; color: #C99A3D" data-k="stat_projects" data-count="45" data-prefix="+">+45</span><span style="font-size: 15px; color: rgba(244,241,234,.72)">مشروع منجز</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: Cinzel, serif; font-size: 40px; font-weight: 700; color: #C99A3D" data-k="stat_years" data-count="7" data-prefix="+">+7</span><span style="font-size: 15px; color: rgba(244,241,234,.72)">سنة خبرة</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: Cinzel, serif; font-size: 40px; font-weight: 700; color: #C99A3D" data-k="stat_area" data-count="32541">32,541</span><span style="font-size: 15px; color: rgba(244,241,234,.72)">م² منفّذة</span></div>
 </div>
 </div>
 <div style="flex: 1 1 520px; min-width: 0; position: relative; height: 640px">
 <!-- gold offset frame -->
 <div aria-hidden="true" style="position: absolute; top: 34px; right: 0; width: 74%; height: 470px; border: 1px solid #C99A3D"></div>
 <!-- main photo -->
-<img src="assets/p-villa.jpg" alt="فيلا سكنية فاخرة من تنفيذ الشركة في حي قرطبة" style="position: absolute; top: 0; right: 30px; width: 74%; height: 470px; object-fit: cover; box-shadow: 0 30px 60px rgba(11,31,59,.25)">
+<img id="scMain" src="assets/projects/bayan-1.jpg" alt="فلل خاصة – حي البيان" style="position: absolute; top: 0; right: 30px; width: 74%; height: 470px; object-fit: cover; box-shadow: 0 30px 60px rgba(11,31,59,.25)">
 <!-- geometric peaks pattern -->
 <svg aria-hidden="true" viewBox="0 0 120 150" style="position: absolute; left: 2%; top: 270px; width: 150px; height: 190px">
 <g fill="#C99A3D">
@@ -286,21 +423,52 @@ html{scroll-behavior:smooth}
 <g fill="#F4F1EA"><path d="M90 0l24 24H90z" opacity=".7"></path><path d="M114 30v24H90z" opacity=".4"></path><path d="M84 60v24H60z" opacity=".7"></path></g>
 </svg>
 <!-- secondary photo -->
-<div style="position: absolute; bottom: 0; left: 6%; width: 50%; height: 300px; border: 10px solid #102A4C; box-shadow: 0 30px 60px rgba(11,31,59,.3); overflow: hidden">
-<img src="assets/p-building.jpg" alt="مبنى تجاري إداري في حي العليا" style="display: block; width: 100%; height: 100%; object-fit: cover">
+<div id="scSecWrap" style="position: absolute; bottom: 0; left: 6%; width: 50%; height: 300px; border: 10px solid #102A4C; box-shadow: 0 30px 60px rgba(11,31,59,.3); overflow: hidden">
+<img id="scSec" src="assets/projects/bayan-2.jpg" alt="" style="position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover">
 </div>
 <!-- floating project card -->
-<div style="position: absolute; top: 46px; left: 0; min-width: 270px; background: #0B1F3B; border: 1px solid rgba(201,154,61,.45); border-radius: 8px; padding: 22px 26px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 24px 50px rgba(11,31,59,.35)">
-<span dir="ltr" style="font-family: Cinzel, serif; font-weight: 700; font-size: 13px; letter-spacing: 2px; color: #C99A3D; text-align: right">P-01</span>
-<span style="font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 700; font-size: 21px; color: #F4F1EA">فيلا سكنية فاخرة</span>
-<span style="font-size: 14px; color: #B9A999">تسليم مفتاح · حي قرطبة</span>
+<div id="scCard" style="position: absolute; top: 46px; left: 0; z-index: 3; min-width: 290px; background: #0B1F3B; border: 1px solid rgba(201,154,61,.45); border-radius: 8px; padding: 22px 26px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 24px 50px rgba(11,31,59,.35)">
+<span dir="ltr" style="font-family: Cinzel, serif; font-weight: 700; font-size: 13px; letter-spacing: 2px; color: #C99A3D; text-align: right" id="scNum">P-01</span>
+<span style="font-family: 'Alexandria', sans-serif; font-weight: 700; font-size: 21px; color: #F4F1EA" id="scTitle">فلل خاصة – حي البيان</span>
+<span style="font-size: 14px; color: #B9A999" id="scScope">من الأساسات حتى التسليم</span>
+<div class="sc-bars" id="scBars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 </div>
 <!-- gold badge -->
 <div style="position: absolute; bottom: 120px; right: 4%; background: #C99A3D; color: #0B1F3B; border-radius: 999px; padding: 12px 20px; display: flex; align-items: center; gap: 10px; box-shadow: 0 16px 34px rgba(201,154,61,.35)">
-<span style="font-family: Cinzel, serif; font-weight: 700; font-size: 22px">+45</span>
+<span style="font-family: Cinzel, serif; font-weight: 700; font-size: 22px" data-k="stat_projects" data-count="45" data-prefix="+">+45</span>
 <span style="font-size: 14px; font-weight: 600">مشروع منجز</span>
 </div>
 </div>
+</div>
+</section>
+
+<!-- ============ VISION MISSION ============ -->
+<section id="vision" style="background: #0E2547; color: #F4F1EA">
+<div style="max-width: 1280px; margin: 0 auto; padding: 110px 40px; display: flex; flex-direction: column; align-items: center; gap: 22px">
+<span style="font-family: Cinzel, serif; letter-spacing: 4px; font-size: 13px; color: #C99A3D">VISION · MISSION · VALUES</span>
+<h2 style="margin: 0; font-family: 'Alexandria', sans-serif; font-weight: 700; font-size: 60px; line-height: 1.3; text-align: center">رؤيتنا <span style="color: #C99A3D">ورسالتنا</span></h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.9; color: rgba(244,241,234,.72); text-align: center; max-width: 820px">رؤية واضحة، ورسالة هادفة، وقيم ثابتة تحدد طريقة عملنا وتسليمنا ونموّنا في كل مشروع داخل المملكة.</p>
+<div style="width: 100%; margin-top: 40px; display: flex; flex-wrap: wrap; gap: 24px">
+<div class="awh-card" style="flex: 1 1 440px; box-sizing: border-box; min-width: 0; position: relative; overflow: hidden; border-radius: 24px; padding: 44px; background: linear-gradient(160deg, #14325C 0%, #0B1F3B 100%); border: 1px solid rgba(201,154,61,.3); display: flex; flex-direction: column; gap: 18px">
+<span aria-hidden="true" style="position: absolute; left: -40px; bottom: -40px; width: 200px; height: 200px; border-radius: 50%; border: 1px solid rgba(201,154,61,.18)"></span>
+<div style="display: flex; align-items: center; gap: 14px"><span style="width: 56px; height: 56px; border-radius: 50%; background: rgba(201,154,61,.12); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C99A3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></span><span dir="ltr" style="font-family: Cinzel, serif; letter-spacing: 3px; font-size: 13px; color: #C99A3D">OUR VISION</span></div>
+<h3 style="margin: 0; font-family: 'Alexandria', sans-serif; font-weight: 700; font-size: 30px">رؤيتنا</h3>
+<p style="margin: 0; font-size: 17px; line-height: 2; color: rgba(244,241,234,.72)">أن نكون شركة المقاولات الأكثر ثقة وتميّزاً في المملكة العربية السعودية — معروفين بالتميّز في التنفيذ والسلامة الإنشائية، والمساهمة في تطوير البيئة العمرانية بما يتوافق مع رؤية 2030.</p>
+</div>
+<div class="awh-card" style="flex: 1 1 440px; box-sizing: border-box; min-width: 0; position: relative; overflow: hidden; border-radius: 24px; padding: 44px; background: linear-gradient(160deg, #14325C 0%, #0B1F3B 100%); border: 1px solid rgba(201,154,61,.3); display: flex; flex-direction: column; gap: 18px">
+<span aria-hidden="true" style="position: absolute; left: -40px; bottom: -40px; width: 200px; height: 200px; border-radius: 50%; border: 1px solid rgba(201,154,61,.18)"></span>
+<div style="display: flex; align-items: center; gap: 14px"><span style="width: 56px; height: 56px; border-radius: 50%; background: rgba(201,154,61,.12); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C99A3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1"></circle></svg></span><span dir="ltr" style="font-family: Cinzel, serif; letter-spacing: 3px; font-size: 13px; color: #C99A3D">OUR MISSION</span></div>
+<h3 style="margin: 0; font-family: 'Alexandria', sans-serif; font-weight: 700; font-size: 30px">رسالتنا</h3>
+<p style="margin: 0; font-size: 17px; line-height: 2; color: rgba(244,241,234,.72)">تقديم حلول مقاولات وإنشاءات عالية الجودة تتجاوز توقعات عملائنا، من خلال تنفيذ متقن وإدارة مشاريع منضبطة والتزام راسخ بالسلامة والجودة والتسليم في الموعد. نبني منشآت تدوم، وعلاقات تدوم.</p>
+</div>
+</div>
+<div style="width: 100%; display: flex; align-items: center; gap: 16px; margin-top: 30px"><span style="flex: 1; height: 1px; background: rgba(201,154,61,.25)"></span><span style="font-family: 'Alexandria', sans-serif; font-weight: 700; font-size: 18px; color: #C99A3D">قيمنا</span><span style="flex: 1; height: 1px; background: rgba(201,154,61,.25)"></span></div>
+<div style="width: 100%; display: flex; flex-wrap: wrap; gap: 14px">
+<div class="awh-card" style="flex: 1 1 180px; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 20px 18px; border-radius: 16px; border: 1px solid rgba(201,154,61,.25); background: rgba(244,241,234,.03); font-family: 'Alexandria', sans-serif; font-weight: 600; font-size: 16px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C99A3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7l7-4z"></path><path d="M9 12l2 2 4-4"></path></svg><span>النزاهة والشفافية</span></div>
+<div class="awh-card" style="flex: 1 1 180px; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 20px 18px; border-radius: 16px; border: 1px solid rgba(201,154,61,.25); background: rgba(244,241,234,.03); font-family: 'Alexandria', sans-serif; font-weight: 600; font-size: 16px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C99A3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6 21V8l6-5 6 5v13"></path><path d="M10 21v-6h4v6"></path></svg><span>التميّز الهندسي</span></div>
+<div class="awh-card" style="flex: 1 1 180px; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 20px 18px; border-radius: 16px; border: 1px solid rgba(201,154,61,.25); background: rgba(244,241,234,.03); font-family: 'Alexandria', sans-serif; font-weight: 600; font-size: 16px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C99A3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 0116 0"></path><path d="M2 15h20v3H2z"></path><path d="M12 7V4"></path></svg><span>السلامة أولاً</span></div>
+<div class="awh-card" style="flex: 1 1 180px; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 20px 18px; border-radius: 16px; border: 1px solid rgba(201,154,61,.25); background: rgba(244,241,234,.03); font-family: 'Alexandria', sans-serif; font-weight: 600; font-size: 16px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C99A3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8l-8 8-4-4"></path><circle cx="12" cy="12" r="9"></circle></svg><span>الالتزام تجاه العملاء</span></div>
+<div class="awh-card" style="flex: 1 1 180px; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 20px 18px; border-radius: 16px; border: 1px solid rgba(201,154,61,.25); background: rgba(244,241,234,.03); font-family: 'Alexandria', sans-serif; font-weight: 600; font-size: 16px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C99A3D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c0-6 3-10 9-12-1 7-4 11-9 12z"></path><path d="M12 21C12 15 9 11 3 9c1 7 4 11 9 12z"></path></svg><span>البناء المستدام</span></div>
 </div>
 </div>
 </section>
@@ -311,7 +479,7 @@ html{scroll-behavior:smooth}
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 16px">
 <span style="font-family: Cinzel, serif; letter-spacing: 4px; font-size: 13px; color: #C99A3D">OUR SERVICES · خدماتنا</span>
-<h2 style="margin: 0; font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 800; font-size: 46px; line-height: 1.35; color: #F4F1EA">ستّ خدمات. مسؤولية واحدة.</h2>
+<h2 style="margin: 0; font-family: 'Alexandria', sans-serif; font-weight: 700; font-size: 46px; line-height: 1.35; color: #F4F1EA">سبع خدمات. مسؤولية واحدة.</h2>
 </div>
 <p style="margin: 0; font-size: 17px; line-height: 1.9; color: rgba(244,241,234,.7); max-width: 460px">اختر الخدمة لمعرفة نطاق الأعمال التي ننفذها ضمنها.</p>
 </div>
@@ -324,7 +492,7 @@ html{scroll-behavior:smooth}
 <div style="flex: 1.3 1 520px; min-width: 0; position: relative; border-radius: 28px; overflow: hidden; background: linear-gradient(160deg, #14325C 0%, #0B1F3B 100%); border: 1px solid rgba(201,154,61,.25); padding: 48px; display: flex; flex-direction: column; gap: 26px">
 <span aria-hidden="true" style="position: absolute; left: 32px; top: 8px; font-family: Cinzel, serif; font-weight: 700; font-size: 180px; line-height: 1; color: rgba(201,154,61,.08)"><span data-c="num"></span></span>
 <span style="font-family: Cinzel, serif; letter-spacing: 3px; font-size: 13px; color: #C99A3D"><span data-c="en"></span></span>
-<h3 style="margin: 0; font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 800; font-size: 38px; color: #F4F1EA"><span data-c="title"></span></h3>
+<h3 style="margin: 0; font-family: 'Alexandria', sans-serif; font-weight: 700; font-size: 38px; color: #F4F1EA"><span data-c="title"></span></h3>
 <p style="margin: 0; font-size: 17px; line-height: 1.9; color: rgba(244,241,234,.78); max-width: 520px"><span data-c="desc"></span></p>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
 <div id="cItems" style="display: contents"></div>
@@ -340,37 +508,76 @@ html{scroll-behavior:smooth}
 <section id="process" style="background: #071528; position: relative">
 <div style="max-width: 1280px; margin: 0 auto; padding: 120px 40px; display: flex; flex-direction: column; gap: 64px">
 <div style="display: flex; flex-direction: column; gap: 16px; align-items: center; text-align: center">
-<span style="font-family: Cinzel, serif; letter-spacing: 4px; font-size: 13px; color: #C99A3D">HOW WE WORK · منهجيتنا</span>
-<h2 style="margin: 0; font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 800; font-size: 46px; color: #F4F1EA">من المخطط إلى تسليم المفتاح</h2>
+<span style="font-family: Cinzel, serif; letter-spacing: 4px; font-size: 13px; color: #C99A3D">OUR APPROACH · منهجيتنا</span>
+<h2 style="margin: 0; font-family: 'Alexandria', sans-serif; font-weight: 700; font-size: 46px; color: #F4F1EA">من الرؤية إلى التسليم</h2>
 </div>
 <div style="position: relative">
 <div aria-hidden="true" style="position: absolute; top: 36px; right: 10%; left: 10%; height: 2px; background: linear-gradient(90deg, rgba(201,154,61,.1), #C99A3D, rgba(201,154,61,.1))"></div>
 <div style="position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px">
 <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px">
 <span style="width: 72px; height: 72px; border-radius: 50%; background: #0B1F3B; border: 2px solid #C99A3D; display: flex; align-items: center; justify-content: center; font-family: Cinzel, serif; font-size: 22px; font-weight: 700; color: #C99A3D">01</span>
-<h3 style="margin: 0; font-family: 'Noto Kufi Arabic', sans-serif; font-size: 20px; color: #F4F1EA">الدراسة والاستشارة</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: rgba(244,241,234,.68)">فهم المتطلبات ومراجعة المخططات وزيارة الموقع.</p>
+<h3 style="margin: 0; font-family: 'Alexandria', sans-serif; font-size: 20px; color: #F4F1EA">التخطيط والتحضير</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: rgba(244,241,234,.68)">دراسة الموقع · تحديد النطاق · برنامج العمل · تخطيط الموارد</p>
 </div>
 <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px">
 <span style="width: 72px; height: 72px; border-radius: 50%; background: #0B1F3B; border: 2px solid #C99A3D; display: flex; align-items: center; justify-content: center; font-family: Cinzel, serif; font-size: 22px; font-weight: 700; color: #C99A3D">02</span>
-<h3 style="margin: 0; font-family: 'Noto Kufi Arabic', sans-serif; font-size: 20px; color: #F4F1EA">التخطيط والتسعير</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: rgba(244,241,234,.68)">جدول كميات وعرض سعر واضح وجدول زمني معتمد.</p>
+<h3 style="margin: 0; font-family: 'Alexandria', sans-serif; font-size: 20px; color: #F4F1EA">التوريد والتجهيز</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: rgba(244,241,234,.68)">مواد معتمدة · موردون مؤهلون · الإمداد والتوريد · جاهزية الموقع</p>
 </div>
 <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px">
 <span style="width: 72px; height: 72px; border-radius: 50%; background: #C99A3D; display: flex; align-items: center; justify-content: center; font-family: Cinzel, serif; font-size: 22px; font-weight: 700; color: #0B1F3B">03</span>
-<h3 style="margin: 0; font-family: 'Noto Kufi Arabic', sans-serif; font-size: 20px; color: #F4F1EA">التنفيذ</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: rgba(244,241,234,.68)">فرق ميدانية وتنسيق كامل بين المقاولين والموردين.</p>
+<h3 style="margin: 0; font-family: 'Alexandria', sans-serif; font-size: 20px; color: #F4F1EA">التنفيذ والإنشاء</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: rgba(244,241,234,.68)">الأعمال المدنية · التنفيذ الإنشائي · تنسيق الأعمال الكهروميكانيكية · التشطيبات</p>
 </div>
 <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px">
 <span style="width: 72px; height: 72px; border-radius: 50%; background: #0B1F3B; border: 2px solid #C99A3D; display: flex; align-items: center; justify-content: center; font-family: Cinzel, serif; font-size: 22px; font-weight: 700; color: #C99A3D">04</span>
-<h3 style="margin: 0; font-family: 'Noto Kufi Arabic', sans-serif; font-size: 20px; color: #F4F1EA">مراقبة الجودة</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: rgba(244,241,234,.68)">فحص مستمر للأعمال وتقارير دورية لك.</p>
+<h3 style="margin: 0; font-family: 'Alexandria', sans-serif; font-size: 20px; color: #F4F1EA">الجودة والمتابعة</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: rgba(244,241,234,.68)">الفحوصات والاختبارات · خطط الفحص وطلبات الاستلام · اعتماد المواد · متابعة الملاحظات</p>
 </div>
 <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px">
 <span style="width: 72px; height: 72px; border-radius: 50%; background: #0B1F3B; border: 2px solid #C99A3D; display: flex; align-items: center; justify-content: center; font-family: Cinzel, serif; font-size: 22px; font-weight: 700; color: #C99A3D">05</span>
-<h3 style="margin: 0; font-family: 'Noto Kufi Arabic', sans-serif; font-size: 20px; color: #F4F1EA">التسليم والاستلام</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.8; color: rgba(244,241,234,.68)">تسليم المشروع جاهزاً للاستخدام مع المتابعة بعد التسليم.</p>
+<h3 style="margin: 0; font-family: 'Alexandria', sans-serif; font-size: 20px; color: #F4F1EA">التسليم وما بعده</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: rgba(244,241,234,.68)">الفحص النهائي · التوثيق الكامل · تسليم العميل · دعم ما بعد التسليم</p>
 </div>
+</div>
+</div>
+<div class="awh-rv" style="display: flex; flex-direction: column; gap: 18px; padding: 32px; border-radius: 22px; border: 1px solid rgba(201,154,61,.2); background: linear-gradient(160deg, rgba(20,50,92,.6), rgba(11,31,59,.6))">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px"><span style="font-family: 'Alexandria', sans-serif; font-weight: 700; font-size: 24px; color: #F4F1EA">مسار اعتماد المواد</span><span style="font-size: 15px; color: rgba(244,241,234,.72)">الجودة تبدأ من المادة الصحيحة.</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px"><span style="flex: 1 1 140px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 16px 14px; border-radius: 14px; border: 1px solid rgba(201,154,61,.25); background: rgba(244,241,234,.03); font-size: 15px; font-weight: 500; color: #F4F1EA"><span dir="ltr" style="font-family: Cinzel, serif; font-weight: 700; color: #C99A3D">01</span>تقديم المواد</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C99A3D" stroke-width="2"><path d="M15 6l-6 6 6 6"></path></svg><span style="flex: 1 1 140px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 16px 14px; border-radius: 14px; border: 1px solid rgba(201,154,61,.25); background: rgba(244,241,234,.03); font-size: 15px; font-weight: 500; color: #F4F1EA"><span dir="ltr" style="font-family: Cinzel, serif; font-weight: 700; color: #C99A3D">02</span>المراجعة الفنية</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C99A3D" stroke-width="2"><path d="M15 6l-6 6 6 6"></path></svg><span style="flex: 1 1 140px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 16px 14px; border-radius: 14px; border: 1px solid rgba(201,154,61,.25); background: rgba(244,241,234,.03); font-size: 15px; font-weight: 500; color: #F4F1EA"><span dir="ltr" style="font-family: Cinzel, serif; font-weight: 700; color: #C99A3D">03</span>اعتماد العيّنة</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C99A3D" stroke-width="2"><path d="M15 6l-6 6 6 6"></path></svg><span style="flex: 1 1 140px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 16px 14px; border-radius: 14px; border: 1px solid rgba(201,154,61,.25); background: rgba(244,241,234,.03); font-size: 15px; font-weight: 500; color: #F4F1EA"><span dir="ltr" style="font-family: Cinzel, serif; font-weight: 700; color: #C99A3D">04</span>التوريد والتحقق</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C99A3D" stroke-width="2"><path d="M15 6l-6 6 6 6"></path></svg><span style="flex: 1 1 140px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 16px 14px; border-radius: 14px; border: 1px solid rgba(201,154,61,.25); background: rgba(244,241,234,.03); font-size: 15px; font-weight: 500; color: #F4F1EA"><span dir="ltr" style="font-family: Cinzel, serif; font-weight: 700; color: #C99A3D">05</span>التوثيق والأرشفة</span></div>
+</div>
+</div>
+</section>
+
+<!-- ============ STANDARDS ============ -->
+<section id="standards" style="background: #0E2547; color: #F4F1EA">
+<div style="max-width: 1280px; margin: 0 auto; padding: 110px 40px; display: flex; flex-direction: column; align-items: center; gap: 22px">
+<span style="font-family: Cinzel, serif; letter-spacing: 4px; font-size: 13px; color: #C99A3D">OUR STANDARDS</span>
+<h2 style="margin: 0; font-family: 'Alexandria', sans-serif; font-weight: 700; font-size: 60px; line-height: 1.3; text-align: center">معايير <span style="color: #C99A3D">لا نتنازل عنها</span></h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.9; color: rgba(244,241,234,.72); text-align: center; max-width: 820px">الجودة والسلامة والانضباط ليست بنوداً في العقد، بل جزء من كل مرحلة — من التوريد حتى التسليم والتشغيل.</p>
+<div style="width: 100%; margin-top: 40px; display: flex; flex-wrap: wrap; gap: 24px">
+<div class="awh-card" style="flex: 1 1 300px; box-sizing: border-box; min-width: 0; position: relative; border-radius: 22px; padding: 36px 32px; background: rgba(244,241,234,.03); border: 1px solid rgba(201,154,61,.22); display: flex; flex-direction: column; gap: 16px">
+<span aria-hidden="true" style="position: absolute; top: 24px; left: 28px; font-family: Cinzel, serif; font-weight: 700; font-size: 54px; line-height: 1; color: rgba(201,154,61,.12)">01</span>
+<span style="width: 60px; height: 60px; border-radius: 16px; background: #C99A3D; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0B1F3B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"></rect><path d="M3 9h18M8 2v4M16 2v4M7 13h4M7 17h7"></path></svg></span>
+<span dir="ltr" style="font-family: Cinzel, serif; letter-spacing: 2px; font-size: 12px; color: #C99A3D; text-align: right">PROJECT MANAGEMENT</span>
+<h3 style="margin: 0; font-family: 'Alexandria', sans-serif; font-weight: 700; font-size: 24px">إدارة المشاريع والتسليم</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.95; color: rgba(244,241,234,.72)">جدولة تفصيلية بأسلوب المسار الحرج وبرنامج Primavera P6، مع تخطيط الموارد وسجلات المخاطر وتتبع المراحل الرئيسية، وتقارير تقدّم يومية وتنسيق كامل مع المقاولين والموردين.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px"><span dir="auto" style="font-size: 13px; padding: 6px 12px; border-radius: 999px; background: rgba(201,154,61,.12); color: #E2BC6E">Primavera P6</span><span dir="auto" style="font-size: 13px; padding: 6px 12px; border-radius: 999px; background: rgba(201,154,61,.12); color: #E2BC6E">CPM</span><span dir="auto" style="font-size: 13px; padding: 6px 12px; border-radius: 999px; background: rgba(201,154,61,.12); color: #E2BC6E">تقارير يومية</span></div>
+</div>
+<div class="awh-card" style="flex: 1 1 300px; box-sizing: border-box; min-width: 0; position: relative; border-radius: 22px; padding: 36px 32px; background: rgba(244,241,234,.03); border: 1px solid rgba(201,154,61,.22); display: flex; flex-direction: column; gap: 16px">
+<span aria-hidden="true" style="position: absolute; top: 24px; left: 28px; font-family: Cinzel, serif; font-weight: 700; font-size: 54px; line-height: 1; color: rgba(201,154,61,.12)">02</span>
+<span style="width: 60px; height: 60px; border-radius: 16px; background: #C99A3D; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0B1F3B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3M8 11l2 2 4-4"></path></svg></span>
+<span dir="ltr" style="font-family: Cinzel, serif; letter-spacing: 2px; font-size: 12px; color: #C99A3D; text-align: right">QA / QC</span>
+<h3 style="margin: 0; font-family: 'Alexandria', sans-serif; font-weight: 700; font-size: 24px">ضمان الجودة وضبطها</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.95; color: rgba(244,241,234,.72)">منظومة جودة متوافقة مع ISO 9001، وخطط فحص واختبار معتمدة، وفحوصات مستمرة في الموقع واختبارات طرف ثالث، وتوقيعات موثّقة تضمن سلامة الإنشاء وجودة التنفيذ في كل مرحلة.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px"><span dir="auto" style="font-size: 13px; padding: 6px 12px; border-radius: 999px; background: rgba(201,154,61,.12); color: #E2BC6E">ISO 9001</span><span dir="auto" style="font-size: 13px; padding: 6px 12px; border-radius: 999px; background: rgba(201,154,61,.12); color: #E2BC6E">ITP</span><span dir="auto" style="font-size: 13px; padding: 6px 12px; border-radius: 999px; background: rgba(201,154,61,.12); color: #E2BC6E">WIR</span></div>
+</div>
+<div class="awh-card" style="flex: 1 1 300px; box-sizing: border-box; min-width: 0; position: relative; border-radius: 22px; padding: 36px 32px; background: rgba(244,241,234,.03); border: 1px solid rgba(201,154,61,.22); display: flex; flex-direction: column; gap: 16px">
+<span aria-hidden="true" style="position: absolute; top: 24px; left: 28px; font-family: Cinzel, serif; font-weight: 700; font-size: 54px; line-height: 1; color: rgba(201,154,61,.12)">03</span>
+<span style="width: 60px; height: 60px; border-radius: 16px; background: #C99A3D; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0B1F3B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 0116 0"></path><path d="M2 15h20v3H2z"></path><path d="M12 7V4M9 15V9M15 15V9"></path></svg></span>
+<span dir="ltr" style="font-family: Cinzel, serif; letter-spacing: 2px; font-size: 12px; color: #C99A3D; text-align: right">HEALTH · SAFETY · ENVIRONMENT</span>
+<h3 style="margin: 0; font-family: 'Alexandria', sans-serif; font-weight: 700; font-size: 24px">الصحة والسلامة والبيئة</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.95; color: rgba(244,241,234,.72)">بروتوكولات سلامة متوافقة مع المعايير السعودية والدولية، وتهيئة إلزامية لكل العاملين، وتدقيق دوري — بهدف صفر إصابات، مع إدارة مسؤولة للمخلفات والغبار والضوضاء.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px"><span dir="auto" style="font-size: 13px; padding: 6px 12px; border-radius: 999px; background: rgba(201,154,61,.12); color: #E2BC6E">صفر إصابات</span><span dir="auto" style="font-size: 13px; padding: 6px 12px; border-radius: 999px; background: rgba(201,154,61,.12); color: #E2BC6E">تدقيق دوري</span><span dir="auto" style="font-size: 13px; padding: 6px 12px; border-radius: 999px; background: rgba(201,154,61,.12); color: #E2BC6E">بيئة مستدامة</span></div>
 </div>
 </div>
 </div>
@@ -382,72 +589,97 @@ html{scroll-behavior:smooth}
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 16px">
 <span style="font-family: Cinzel, serif; letter-spacing: 4px; font-size: 13px; color: #C99A3D">PORTFOLIO · مشاريعنا</span>
-<h2 style="margin: 0; font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 800; font-size: 46px">أعمال تتحدث عنّا</h2>
+<h2 style="margin: 0; font-family: 'Alexandria', sans-serif; font-weight: 700; font-size: 46px">أعمال تتحدث عنّا</h2>
 </div>
 <div role="group" aria-label="تصفية المشاريع" style="display: flex; flex-wrap: wrap; gap: 10px">
 <div id="filterBar" style="display: contents"></div>
 </div>
 </div>
 
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
 <div id="projGrid" style="display: contents"></div>
 </div>
+</div>
+</section>
+
+<!-- ============ VISION TO REALITY ============ -->
+<section id="reality" style="background: #0E2547; color: #F4F1EA">
+<div style="max-width: 1280px; margin: 0 auto; padding: 110px 40px; display: flex; flex-direction: column; align-items: center; gap: 22px">
+<span style="font-family: Cinzel, serif; letter-spacing: 4px; font-size: 13px; color: #C99A3D">FROM DESIGN TO REALITY</span>
+<h2 style="margin: 0; font-family: 'Alexandria', sans-serif; font-weight: 700; font-size: 60px; line-height: 1.3; text-align: center">من التصميم <span style="color: #C99A3D">إلى الواقع</span></h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.9; color: rgba(244,241,234,.72); text-align: center; max-width: 820px">في مشروع فلل حي النرجس، نقارن التصميم ثلاثي الأبعاد بالموقع في كل مرحلة — حتى يستلم العميل تماماً ما رآه في التصميم.</p>
+<div style="width: 100%; margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px">
+<figure class="awh-card" style="margin: 0; position: relative; border-radius: 22px; overflow: hidden; border: 1px solid rgba(201,154,61,.3); aspect-ratio: 3 / 4; background: #0B1F3B">
+<img src="assets/projects/v2r-1.jpg" alt="مطابقة التصميم مع الموقع — مشروع فلل حي النرجس" class="awh-zoom" style="display: block; width: 100%; height: 100%; object-fit: cover">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,31,59,0) 60%, rgba(7,21,40,.9) 100%)"></div>
+<figcaption style="position: absolute; right: 22px; left: 22px; bottom: 20px; display: flex; align-items: center; gap: 12px; color: #F4F1EA; font-family: 'Alexandria', sans-serif; font-weight: 700; font-size: 18px"><span dir="ltr" style="font-family: Cinzel, serif; font-size: 13px; color: #C99A3D">01</span>مطابقة التصميم مع الموقع</figcaption>
+</figure>
+<figure class="awh-card" style="margin: 0; position: relative; border-radius: 22px; overflow: hidden; border: 1px solid rgba(201,154,61,.3); aspect-ratio: 3 / 4; background: #0B1F3B">
+<img src="assets/projects/v2r-2.jpg" alt="من المخطط إلى الواقع — مشروع فلل حي النرجس" class="awh-zoom" style="display: block; width: 100%; height: 100%; object-fit: cover">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,31,59,0) 60%, rgba(7,21,40,.9) 100%)"></div>
+<figcaption style="position: absolute; right: 22px; left: 22px; bottom: 20px; display: flex; align-items: center; gap: 12px; color: #F4F1EA; font-family: 'Alexandria', sans-serif; font-weight: 700; font-size: 18px"><span dir="ltr" style="font-family: Cinzel, serif; font-size: 13px; color: #C99A3D">02</span>من المخطط إلى الواقع</figcaption>
+</figure>
+<figure class="awh-card" style="margin: 0; position: relative; border-radius: 22px; overflow: hidden; border: 1px solid rgba(201,154,61,.3); aspect-ratio: 3 / 4; background: #0B1F3B">
+<img src="assets/projects/v2r-3.jpg" alt="كل زاوية محسوبة — مشروع فلل حي النرجس" class="awh-zoom" style="display: block; width: 100%; height: 100%; object-fit: cover">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,31,59,0) 60%, rgba(7,21,40,.9) 100%)"></div>
+<figcaption style="position: absolute; right: 22px; left: 22px; bottom: 20px; display: flex; align-items: center; gap: 12px; color: #F4F1EA; font-family: 'Alexandria', sans-serif; font-weight: 700; font-size: 18px"><span dir="ltr" style="font-family: Cinzel, serif; font-size: 13px; color: #C99A3D">03</span>كل زاوية محسوبة</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section id="gallery" style="background: #0B1F3B; color: #F4F1EA; position: relative; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(60% 50% at 85% 0%, rgba(201,154,61,.10), transparent 70%), radial-gradient(50% 40% at 0% 100%, rgba(30,86,168,.18), transparent 70%)"></div>
+<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 110px 40px; display: flex; flex-direction: column; align-items: center; gap: 22px">
+<span style="font-family: Cinzel, serif; letter-spacing: 4px; font-size: 13px; color: #C99A3D">GALLERY</span>
+<h2 style="margin: 0; font-family: 'Alexandria', sans-serif; font-weight: 700; font-size: 60px; line-height: 1.3; text-align: center">معرض <span style="color: #C99A3D">الصور</span></h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.9; color: rgba(244,241,234,.72); text-align: center; max-width: 760px">لقطات حقيقية من مواقعنا ومشاريعنا — من أول يوم في الموقع حتى لحظة التسليم.</p>
+<div id="galFilters" role="group" aria-label="تصفية الصور" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px"></div>
+<div id="galGrid" class="awh-gal"></div>
+<button type="button" id="galMore" class="awh-gal-more">عرض المزيد</button>
 </div>
 </section>
 
 <!-- ============ WHY US ============ -->
 <section id="why" style="background: #071528; color: #F4F1EA">
 <div style="max-width: 1280px; margin: 0 auto; padding: 110px 40px; display: flex; flex-direction: column; align-items: center; gap: 22px">
-<span style="font-family: Cinzel, serif; letter-spacing: 4px; font-size: 13px; color: #C99A3D">WHY CHOOSE US</span>
-<h2 style="margin: 0; font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 800; font-size: 60px; line-height: 1.3; text-align: center">لماذا <span style="color: #C99A3D">نحن</span></h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.9; color: rgba(244,241,234,.72); text-align: center; max-width: 820px">لأن الشريك المناسب هو أساس نجاح أي مشروع، نحرص في APEX WAVE HORIZON على تقديم قيمة حقيقية تتجاوز التنفيذ، لنكون خيارك الأول عن ثقة واستحقاق.</p>
+<span style="font-family: Cinzel, serif; letter-spacing: 4px; font-size: 13px; color: #C99A3D">WHY CHOOSE US · BUILT ON STRUCTURAL INTEGRITY</span>
+<h2 style="margin: 0; font-family: 'Alexandria', sans-serif; font-weight: 700; font-size: 60px; line-height: 1.3; text-align: center">لماذا <span style="color: #C99A3D">نحن</span></h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.9; color: rgba(244,241,234,.72); text-align: center; max-width: 860px">نجمع بين خبرة عميقة في قطاع المقاولات السعودي وفهم دقيق للأنظمة المحلية وظروف المواقع، مع ضبط صارم للجودة وإدارة منظمة للمشاريع وثقافة راسخة للسلامة — لنسلّم كل مشروع وفق النطاق والجدول والمواصفات.</p>
 <div style="width: 100%; margin-top: 48px; display: flex; flex-wrap: wrap; gap: 22px">
-
-<div class="awh-card" style="flex: 1 1 200px; min-width: 0; position: relative; overflow: hidden; background: rgba(244,241,234,.04); border: 1px solid rgba(201,154,61,.22); border-radius: 20px; padding: 44px 26px 40px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px">
+<div class="awh-card" style="flex: 1 1 200px; box-sizing: border-box; min-width: 0; position: relative; overflow: hidden; background: rgba(244,241,234,.04); border: 1px solid rgba(201,154,61,.22); border-radius: 20px; padding: 36px 28px; display: flex; flex-direction: column; gap: 14px">
 <span aria-hidden="true" style="position: absolute; top: 0; right: 0; left: 0; height: 3px; background: #C99A3D"></span>
-<span style="width: 84px; height: 84px; border-radius: 50%; background: rgba(201,154,61,.12); display: flex; align-items: center; justify-content: center">
-<svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#C99A3D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"></path><path d="M3 3.5V8h4.5"></path><path d="M9 12.5l2.5 2 4-4.5"></path></svg>
-</span>
-<h3 style="margin: 0; font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 700; font-size: 22px">خبرة راسخة</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.9; color: rgba(244,241,234,.72)">خبرة عملية في تنفيذ مشاريع متنوعة أكسبتنا فهماً عميقاً لاحتياجات السوق.</p>
+<div style="display: flex; justify-content: space-between; align-items: center"><span dir="ltr" style="font-family: Cinzel, serif; font-size: 13px; letter-spacing: 2px; color: #C99A3D"><b style="font-size: 26px">01</b> / INTEGRITY</span>
+<span style="width: 56px; height: 56px; border-radius: 50%; background: rgba(201,154,61,.12); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C99A3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7l7-4z"></path><path d="M9 12l2 2 4-4"></path></svg></span></div>
+<span style="font-size: 14px; color: #C99A3D; font-weight: 600">النزاهة</span>
+<h3 style="margin: 0; font-family: 'Alexandria', sans-serif; font-weight: 700; font-size: 22px">البناء وفق المتطلبات المعتمدة</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.9; color: rgba(244,241,234,.72)">التنفيذ وفق المخططات والمواصفات وبيانات طريقة العمل والمواد المعتمدة والفحوصات.</p>
 </div>
-
-<div class="awh-card" style="flex: 1 1 200px; min-width: 0; position: relative; overflow: hidden; background: rgba(244,241,234,.04); border: 1px solid rgba(201,154,61,.22); border-radius: 20px; padding: 44px 26px 40px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px">
+<div class="awh-card" style="flex: 1 1 200px; box-sizing: border-box; min-width: 0; position: relative; overflow: hidden; background: rgba(244,241,234,.04); border: 1px solid rgba(201,154,61,.22); border-radius: 20px; padding: 36px 28px; display: flex; flex-direction: column; gap: 14px">
 <span aria-hidden="true" style="position: absolute; top: 0; right: 0; left: 0; height: 3px; background: #D8CABB"></span>
-<span style="width: 84px; height: 84px; border-radius: 50%; background: rgba(201,154,61,.12); display: flex; align-items: center; justify-content: center">
-<svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#C99A3D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.3 1.8 2.9-.3 1 2.7 2.5 1.5-.8 2.8.8 2.8-2.5 1.5-1 2.7-2.9-.3L12 21.5l-2.3-1.8-2.9.3-1-2.7-2.5-1.5.8-2.8-.8-2.8 2.5-1.5 1-2.7 2.9.3z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg>
-</span>
-<h3 style="margin: 0; font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 700; font-size: 22px">جودة بلا مساومة</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.9; color: rgba(244,241,234,.72)">نلتزم بأعلى معايير الجودة في جميع مراحل التنفيذ، لنضمن نتائج تعكس احترافيتنا.</p>
+<div style="display: flex; justify-content: space-between; align-items: center"><span dir="ltr" style="font-family: Cinzel, serif; font-size: 13px; letter-spacing: 2px; color: #C99A3D"><b style="font-size: 26px">02</b> / PERFORMANCE</span>
+<span style="width: 56px; height: 56px; border-radius: 50%; background: rgba(201,154,61,.12); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C99A3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></span></div>
+<span style="font-size: 14px; color: #C99A3D; font-weight: 600">الأداء</span>
+<h3 style="margin: 0; font-family: 'Alexandria', sans-serif; font-weight: 700; font-size: 22px">حماية الجدول الزمني</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.9; color: rgba(244,241,234,.72)">تخطيط جبهات العمل والتوريد والموارد والإمداد والتسلسل حول المراحل الرئيسية.</p>
 </div>
-
-<div class="awh-card" style="flex: 1 1 200px; min-width: 0; position: relative; overflow: hidden; background: rgba(244,241,234,.04); border: 1px solid rgba(201,154,61,.22); border-radius: 20px; padding: 44px 26px 40px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px">
+<div class="awh-card" style="flex: 1 1 200px; box-sizing: border-box; min-width: 0; position: relative; overflow: hidden; background: rgba(244,241,234,.04); border: 1px solid rgba(201,154,61,.22); border-radius: 20px; padding: 36px 28px; display: flex; flex-direction: column; gap: 14px">
 <span aria-hidden="true" style="position: absolute; top: 0; right: 0; left: 0; height: 3px; background: #C99A3D"></span>
-<span style="width: 84px; height: 84px; border-radius: 50%; background: rgba(201,154,61,.12); display: flex; align-items: center; justify-content: center">
-<svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#C99A3D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path><path d="M7 14h2M11 14h2M15 14h2M7 17.5h2M11 17.5h2"></path></svg>
-</span>
-<h3 style="margin: 0; font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 700; font-size: 22px">الدقة بالمواعيد</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.9; color: rgba(244,241,234,.72)">نحرص على تسليم المشاريع وفق الجداول الزمنية المحددة دون تأخير.</p>
+<div style="display: flex; justify-content: space-between; align-items: center"><span dir="ltr" style="font-family: Cinzel, serif; font-size: 13px; letter-spacing: 2px; color: #C99A3D"><b style="font-size: 26px">03</b> / QUALITY</span>
+<span style="width: 56px; height: 56px; border-radius: 50%; background: rgba(201,154,61,.12); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C99A3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"></path></svg></span></div>
+<span style="font-size: 14px; color: #C99A3D; font-weight: 600">الجودة</span>
+<h3 style="margin: 0; font-family: 'Alexandria', sans-serif; font-weight: 700; font-size: 22px">التحقق في كل مرحلة</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.9; color: rgba(244,241,234,.72)">نقاط توقف، وخطط فحص، وطلبات استلام، وعيّنات ونماذج، واختبارات وإغلاق موثّق.</p>
 </div>
-
-<div class="awh-card" style="flex: 1 1 200px; min-width: 0; position: relative; overflow: hidden; background: rgba(244,241,234,.04); border: 1px solid rgba(201,154,61,.22); border-radius: 20px; padding: 44px 26px 40px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px">
+<div class="awh-card" style="flex: 1 1 200px; box-sizing: border-box; min-width: 0; position: relative; overflow: hidden; background: rgba(244,241,234,.04); border: 1px solid rgba(201,154,61,.22); border-radius: 20px; padding: 36px 28px; display: flex; flex-direction: column; gap: 14px">
 <span aria-hidden="true" style="position: absolute; top: 0; right: 0; left: 0; height: 3px; background: #D8CABB"></span>
-<span style="width: 84px; height: 84px; border-radius: 50%; background: rgba(201,154,61,.12); display: flex; align-items: center; justify-content: center">
-<svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#C99A3D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 4.5-9 4.5-9-4.5z"></path><path d="M3 12l9 4.5 9-4.5"></path><path d="M3 16.5l9 4.5 9-4.5"></path></svg>
-</span>
-<h3 style="margin: 0; font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 700; font-size: 22px">حلول متكاملة</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.9; color: rgba(244,241,234,.72)">خدمات شاملة تغطي مختلف جوانب المشروع، لتجربة تنفيذ سلسة ومتكاملة حتى التسليم.</p>
+<div style="display: flex; justify-content: space-between; align-items: center"><span dir="ltr" style="font-family: Cinzel, serif; font-size: 13px; letter-spacing: 2px; color: #C99A3D"><b style="font-size: 26px">04</b> / TRUST</span>
+<span style="width: 56px; height: 56px; border-radius: 50%; background: rgba(201,154,61,.12); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C99A3D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10l4-4 4 1.5"></path><path d="M22 10l-4-4-6 2-3 3a1.4 1.4 0 0 0 2 2l2.5-1.5"></path><path d="M5 9.5l-1 1 6 6a1.4 1.4 0 0 0 2-2"></path><path d="M12.5 13l2 2a1.4 1.4 0 0 0 2-2l-3-3"></path></svg></span></div>
+<span style="font-size: 14px; color: #C99A3D; font-weight: 600">الثقة</span>
+<h3 style="margin: 0; font-family: 'Alexandria', sans-serif; font-weight: 700; font-size: 22px">تسليم متكامل</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.9; color: rgba(244,241,234,.72)">تواصل واضح، وإشراف مسؤول، وسجلات قابلة للتتبع، وجاهزية كاملة لاستلام العميل.</p>
 </div>
-
-<div class="awh-card" style="flex: 1 1 200px; min-width: 0; position: relative; overflow: hidden; background: rgba(244,241,234,.04); border: 1px solid rgba(201,154,61,.22); border-radius: 20px; padding: 44px 26px 40px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px">
-<span aria-hidden="true" style="position: absolute; top: 0; right: 0; left: 0; height: 3px; background: #C99A3D"></span>
-<span style="width: 84px; height: 84px; border-radius: 50%; background: rgba(201,154,61,.12); display: flex; align-items: center; justify-content: center">
-<svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#C99A3D" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10l4-4 4 1.5"></path><path d="M22 10l-4-4-6 2-3 3a1.4 1.4 0 0 0 2 2l2.5-1.5"></path><path d="M5 9.5l-1 1 6 6a1.4 1.4 0 0 0 2-2"></path><path d="M10 14.5l1.5 1.5a1.4 1.4 0 0 0 2-2"></path><path d="M12.5 13l2 2a1.4 1.4 0 0 0 2-2l-3-3"></path><path d="M16.5 13l1 1 3-3"></path></svg>
-</span>
-<h3 style="margin: 0; font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 700; font-size: 22px">شريك يُعتمد عليه</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.9; color: rgba(244,241,234,.72)">نبني علاقات طويلة الأمد مع عملائنا قائمة على الثقة والشفافية والنتائج الموثوقة.</p>
-</div>
-
 </div>
 </div>
 </section>
@@ -456,39 +688,33 @@ html{scroll-behavior:smooth}
 <section id="partners" style="background: #0E2547; color: #F4F1EA">
 <div style="max-width: 1280px; margin: 0 auto; padding: 110px 40px; display: flex; flex-direction: column; align-items: center; gap: 22px">
 <span style="font-family: Cinzel, serif; letter-spacing: 4px; font-size: 13px; color: #C99A3D">OUR PARTNERS</span>
-<h2 style="margin: 0; font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 800; font-size: 60px; line-height: 1.3; text-align: center">شركاؤنا في <span style="color: #C99A3D">النجاح</span></h2>
+<h2 style="margin: 0; font-family: 'Alexandria', sans-serif; font-weight: 700; font-size: 60px; line-height: 1.3; text-align: center">شركاؤنا في <span style="color: #C99A3D">النجاح</span></h2>
 <p style="margin: 0; font-size: 18px; line-height: 1.9; color: rgba(244,241,234,.72); text-align: center; max-width: 820px">نفخر بشراكاتنا مع نخبة من الجهات والعملاء والموردين، نبني معهم قصص نجاح قائمة على الثقة والتعاون.</p>
 <div dir="ltr" style="width: 100%; margin-top: 48px; overflow: hidden; position: relative; padding: 14px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent)">
-<div dir="ltr" class="awh-marq" style="display: flex; gap: 20px; width: max-content; animation: awhMarq 45s linear infinite">
+<div dir="ltr" class="awh-marq" style="display: flex; gap: 20px; width: max-content; animation: awhMarq 50s linear infinite">
 <div style="display: flex; gap: 20px">
-<div class="awh-card" style="flex: none; width: 168px; height: 168px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center"><svg role="img" aria-label="RAMLEX" width="76" height="76" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4l17 10v20L24 44 7 34V14z" fill="#5B6470"></path><path d="M24 14l9 5v10l-9 5-9-5V19z" fill="#FFFFFF"></path></svg></div>
-<div class="awh-card" style="flex: none; width: 168px; height: 168px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center"><svg role="img" aria-label="Talvora Glass" width="76" height="76" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="22" height="28" fill="#1F7A8C" opacity=".85"></rect><rect x="18" y="6" width="22" height="28" fill="#7FC8D6" opacity=".8"></rect></svg></div>
-<div class="awh-card" style="flex: none; width: 168px; height: 168px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center"><svg role="img" aria-label="Zefron Electric" width="76" height="76" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="19" stroke="#D97B1F" stroke-width="3"></circle><path d="M27 9L15 27h9l-3 12 12-18h-9z" fill="#D97B1F"></path></svg></div>
-<div class="awh-card" style="flex: none; width: 168px; height: 168px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center"><svg role="img" aria-label="Qiran Steel" width="76" height="76" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8h28v7H28v18h10v7H10v-7h10V15H10z" fill="#2C3E66"></path></svg></div>
-<div class="awh-card" style="flex: none; width: 168px; height: 168px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center"><svg role="img" aria-label="Mirval Ceramics" width="76" height="76" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><g fill="#9A5B3C"><path d="M24 4l9 9-9 9-9-9z"></path><path d="M13 15l9 9-9 9-9-9z" opacity=".7"></path><path d="M35 15l9 9-9 9-9-9z" opacity=".7"></path><path d="M24 26l9 9-9 9-9-9z" opacity=".45"></path></g></svg></div>
-<div class="awh-card" style="flex: none; width: 168px; height: 168px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center"><svg role="img" aria-label="Kavera HVAC" width="76" height="76" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#2E7D5B" stroke-width="3"><path d="M24 5v38M7.5 14.5l33 19M7.5 33.5l33-19"></path><path d="M19 8l5 5 5-5M19 40l5-5 5 5"></path></g></svg></div>
-<div class="awh-card" style="flex: none; width: 168px; height: 168px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center"><svg role="img" aria-label="Dunewood" width="76" height="76" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4c10 8 14 18 0 40C10 22 14 12 24 4z" fill="#7A5232"></path><path d="M24 12v28M24 20l-5-4M24 27l6-5M24 34l-5-4" stroke="#F4F1EA" stroke-width="2"></path></svg></div>
-<div class="awh-card" style="flex: none; width: 168px; height: 168px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center"><svg role="img" aria-label="Rangora Paints" width="76" height="76" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5C17 15 12 22 12 29a12 12 0 0 0 24 0c0-7-5-14-12-24z" fill="#B23A48"></path><path d="M18 30a6 6 0 0 0 6 6" stroke="#FFFFFF" stroke-width="2.5"></path></svg></div>
-<div class="awh-card" style="flex: none; width: 168px; height: 168px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center"><svg role="img" aria-label="Aqwell Plumbing" width="76" height="76" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16h18a8 8 0 0 1 8 8v18" stroke="#2B6CB0" stroke-width="7"></path><path d="M38 6c-3 5-5 8-5 10a5 5 0 0 0 10 0c0-2-2-5-5-10z" fill="#63A4E8"></path></svg></div>
-<div class="awh-card" style="flex: none; width: 168px; height: 168px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center"><svg role="img" aria-label="Hoistra Equipment" width="76" height="76" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#D69E00" stroke-width="3"><path d="M14 44V8M20 44V8M14 8h28M8 8h6M14 8l6 6M20 14l-6 6M14 20l6 6M20 26l-6 6M14 32l6 6"></path><path d="M38 8v12"></path></g><rect x="34" y="20" width="8" height="6" fill="#D69E00"></rect></svg></div>
-<div class="awh-card" style="flex: none; width: 168px; height: 168px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center"><svg role="img" aria-label="Jabalstone" width="76" height="76" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 40L17 14l9 14 6-9 13 21z" fill="#6B5B4B"></path><path d="M17 14l-4 8 4-2 4 4z" fill="#FFFFFF"></path></svg></div>
-<div class="awh-card" style="flex: none; width: 168px; height: 168px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center"><svg role="img" aria-label="Liftora Elevators" width="76" height="76" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="5" width="32" height="38" rx="3" stroke="#3C4858" stroke-width="3"></rect><path d="M24 5v38" stroke="#3C4858" stroke-width="2"></path><path d="M12 22l4-5 4 5M28 26l4 5 4-5" stroke="#3C4858" stroke-width="3"></path></svg></div>
-<div class="awh-card" style="flex: none; width: 168px; height: 168px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center"><svg role="img" aria-label="Lumaq Lighting" width="76" height="76" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6a12 12 0 0 0-7 21.7V33h14v-5.3A12 12 0 0 0 24 6z" fill="#C77D1A"></path><path d="M18 37h12M20 42h8" stroke="#C77D1A" stroke-width="3"></path></svg></div>
+<div class="awh-card" style="flex: none; width: 250px; height: 160px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box"><img src="assets/partner-agriserv.png" alt="الشركة الوطنية للخدمات الزراعية" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain"></div>
+<div class="awh-card" style="flex: none; width: 250px; height: 160px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box"><img src="assets/partner-caremedical.png" alt="رعاية الطبية" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain"></div>
+<div class="awh-card" style="flex: none; width: 250px; height: 160px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box"><img src="assets/partner-nhc.png" alt="الشركة الوطنية للإسكان" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain"></div>
+<div class="awh-card" style="flex: none; width: 250px; height: 160px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box"><img src="assets/partner-riyadh.png" alt="أمانة منطقة الرياض" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain"></div>
+<div class="awh-card" style="flex: none; width: 250px; height: 160px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box"><img src="assets/partner-roshn.png" alt="مجموعة روشن" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain"></div>
+<div class="awh-card" style="flex: none; width: 250px; height: 160px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box"><img src="assets/partner-agriserv.png" alt="الشركة الوطنية للخدمات الزراعية" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain"></div>
+<div class="awh-card" style="flex: none; width: 250px; height: 160px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box"><img src="assets/partner-caremedical.png" alt="رعاية الطبية" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain"></div>
+<div class="awh-card" style="flex: none; width: 250px; height: 160px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box"><img src="assets/partner-nhc.png" alt="الشركة الوطنية للإسكان" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain"></div>
+<div class="awh-card" style="flex: none; width: 250px; height: 160px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box"><img src="assets/partner-riyadh.png" alt="أمانة منطقة الرياض" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain"></div>
+<div class="awh-card" style="flex: none; width: 250px; height: 160px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box"><img src="assets/partner-roshn.png" alt="مجموعة روشن" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain"></div>
 </div>
 <div aria-hidden="true" style="display: flex; gap: 20px">
-<div class="awh-card" style="flex: none; width: 168px; height: 168px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="76" height="76" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4l17 10v20L24 44 7 34V14z" fill="#5B6470"></path><path d="M24 14l9 5v10l-9 5-9-5V19z" fill="#FFFFFF"></path></svg></div>
-<div class="awh-card" style="flex: none; width: 168px; height: 168px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="76" height="76" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="22" height="28" fill="#1F7A8C" opacity=".85"></rect><rect x="18" y="6" width="22" height="28" fill="#7FC8D6" opacity=".8"></rect></svg></div>
-<div class="awh-card" style="flex: none; width: 168px; height: 168px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="76" height="76" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="19" stroke="#D97B1F" stroke-width="3"></circle><path d="M27 9L15 27h9l-3 12 12-18h-9z" fill="#D97B1F"></path></svg></div>
-<div class="awh-card" style="flex: none; width: 168px; height: 168px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="76" height="76" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8h28v7H28v18h10v7H10v-7h10V15H10z" fill="#2C3E66"></path></svg></div>
-<div class="awh-card" style="flex: none; width: 168px; height: 168px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="76" height="76" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><g fill="#9A5B3C"><path d="M24 4l9 9-9 9-9-9z"></path><path d="M13 15l9 9-9 9-9-9z" opacity=".7"></path><path d="M35 15l9 9-9 9-9-9z" opacity=".7"></path><path d="M24 26l9 9-9 9-9-9z" opacity=".45"></path></g></svg></div>
-<div class="awh-card" style="flex: none; width: 168px; height: 168px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="76" height="76" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#2E7D5B" stroke-width="3"><path d="M24 5v38M7.5 14.5l33 19M7.5 33.5l33-19"></path><path d="M19 8l5 5 5-5M19 40l5-5 5 5"></path></g></svg></div>
-<div class="awh-card" style="flex: none; width: 168px; height: 168px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="76" height="76" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4c10 8 14 18 0 40C10 22 14 12 24 4z" fill="#7A5232"></path><path d="M24 12v28M24 20l-5-4M24 27l6-5M24 34l-5-4" stroke="#F4F1EA" stroke-width="2"></path></svg></div>
-<div class="awh-card" style="flex: none; width: 168px; height: 168px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="76" height="76" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5C17 15 12 22 12 29a12 12 0 0 0 24 0c0-7-5-14-12-24z" fill="#B23A48"></path><path d="M18 30a6 6 0 0 0 6 6" stroke="#FFFFFF" stroke-width="2.5"></path></svg></div>
-<div class="awh-card" style="flex: none; width: 168px; height: 168px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="76" height="76" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16h18a8 8 0 0 1 8 8v18" stroke="#2B6CB0" stroke-width="7"></path><path d="M38 6c-3 5-5 8-5 10a5 5 0 0 0 10 0c0-2-2-5-5-10z" fill="#63A4E8"></path></svg></div>
-<div class="awh-card" style="flex: none; width: 168px; height: 168px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="76" height="76" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#D69E00" stroke-width="3"><path d="M14 44V8M20 44V8M14 8h28M8 8h6M14 8l6 6M20 14l-6 6M14 20l6 6M20 26l-6 6M14 32l6 6"></path><path d="M38 8v12"></path></g><rect x="34" y="20" width="8" height="6" fill="#D69E00"></rect></svg></div>
-<div class="awh-card" style="flex: none; width: 168px; height: 168px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="76" height="76" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 40L17 14l9 14 6-9 13 21z" fill="#6B5B4B"></path><path d="M17 14l-4 8 4-2 4 4z" fill="#FFFFFF"></path></svg></div>
-<div class="awh-card" style="flex: none; width: 168px; height: 168px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="76" height="76" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="5" width="32" height="38" rx="3" stroke="#3C4858" stroke-width="3"></rect><path d="M24 5v38" stroke="#3C4858" stroke-width="2"></path><path d="M12 22l4-5 4 5M28 26l4 5 4-5" stroke="#3C4858" stroke-width="3"></path></svg></div>
-<div class="awh-card" style="flex: none; width: 168px; height: 168px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="76" height="76" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6a12 12 0 0 0-7 21.7V33h14v-5.3A12 12 0 0 0 24 6z" fill="#C77D1A"></path><path d="M18 37h12M20 42h8" stroke="#C77D1A" stroke-width="3"></path></svg></div>
+<div class="awh-card" style="flex: none; width: 250px; height: 160px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box"><img alt="" src="assets/partner-agriserv.png" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain"></div>
+<div class="awh-card" style="flex: none; width: 250px; height: 160px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box"><img alt="" src="assets/partner-caremedical.png" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain"></div>
+<div class="awh-card" style="flex: none; width: 250px; height: 160px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box"><img alt="" src="assets/partner-nhc.png" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain"></div>
+<div class="awh-card" style="flex: none; width: 250px; height: 160px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box"><img alt="" src="assets/partner-riyadh.png" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain"></div>
+<div class="awh-card" style="flex: none; width: 250px; height: 160px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box"><img alt="" src="assets/partner-roshn.png" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain"></div>
+<div class="awh-card" style="flex: none; width: 250px; height: 160px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box"><img alt="" src="assets/partner-agriserv.png" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain"></div>
+<div class="awh-card" style="flex: none; width: 250px; height: 160px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box"><img alt="" src="assets/partner-caremedical.png" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain"></div>
+<div class="awh-card" style="flex: none; width: 250px; height: 160px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box"><img alt="" src="assets/partner-nhc.png" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain"></div>
+<div class="awh-card" style="flex: none; width: 250px; height: 160px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box"><img alt="" src="assets/partner-riyadh.png" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain"></div>
+<div class="awh-card" style="flex: none; width: 250px; height: 160px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box"><img alt="" src="assets/partner-roshn.png" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain"></div>
 </div>
 </div>
 </div>
@@ -500,7 +726,7 @@ html{scroll-behavior:smooth}
 <div style="max-width: 1280px; margin: 0 auto; padding: 100px 40px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
 <div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <span style="font-family: Cinzel, serif; letter-spacing: 4px; font-size: 13px; color: #C99A3D">CRAFT &amp; FINISHING</span>
-<h2 style="margin: 0; font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 800; font-size: 40px; line-height: 1.4; color: #F4F1EA">التفاصيل هي ما يصنع الفرق.</h2>
+<h2 style="margin: 0; font-family: 'Alexandria', sans-serif; font-weight: 700; font-size: 40px; line-height: 1.4; color: #F4F1EA">التفاصيل هي ما يصنع الفرق.</h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.9; color: rgba(244,241,234,.75)">رخام، حجر، خشب، ومعادن — نختار المواد ونركّبها بعناية تجعل كل مساحة تعكس قيمتها.</p>
 </div>
 <div style="flex: 1.4 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px">
@@ -519,28 +745,30 @@ html{scroll-behavior:smooth}
 <div style="flex: 1 1 420px; min-width: 0; position: relative; background: #0B1F3B; color: #F4F1EA; padding: 56px; display: flex; flex-direction: column; gap: 26px">
 <svg aria-hidden="true" viewBox="0 0 400 120" preserveAspectRatio="none" style="position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 120px"><path d="M -10 120 Q 200 10 410 120" fill="none" stroke="#C99A3D" stroke-width="2.5"></path></svg>
 <span style="font-family: Cinzel, serif; letter-spacing: 4px; font-size: 13px; color: #C99A3D">CONTACT · تواصل معنا</span>
-<h2 style="margin: 0; font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 800; font-size: 40px; line-height: 1.4">لديك مشروع؟<br>لنبدأ البناء.</h2>
+<h2 style="margin: 0; font-family: 'Alexandria', sans-serif; font-weight: 700; font-size: 40px; line-height: 1.4">لديك مشروع؟<br>لنبدأ البناء.</h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.9; color: rgba(244,241,234,.75)">أرسل لنا تفاصيل مشروعك وسيتواصل معك فريقنا لمناقشة المتطلبات وتقديم عرض سعر.</p>
 <div style="display: flex; flex-direction: column; gap: 18px; font-size: 16px; position: relative">
-<div style="display: flex; align-items: center; gap: 14px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C99A3D" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"></path></svg><a href="tel:+966592361009" dir="ltr" style="color: #F4F1EA">059 236 1009</a></div>
-<div style="display: flex; align-items: center; gap: 14px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C99A3D" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg><a href="mailto:example@gmail.com" dir="ltr" style="color: #F4F1EA">example@gmail.com</a></div>
-<div style="display: flex; align-items: center; gap: 14px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C99A3D" stroke-width="1.8"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>الرياض، حي العليا</span></div>
+<div style="display: flex; align-items: center; gap: 14px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C99A3D" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"></path></svg><span style="display: flex; flex-wrap: wrap; gap: 6px 18px"><a data-k="phone1" href="tel:+966592361009" dir="ltr" style="color: #F4F1EA">059 236 1009</a><a data-k="phone2" href="tel:+966559407770" dir="ltr" style="color: #F4F1EA">055 940 7770</a></span></div>
+<div style="display: flex; align-items: center; gap: 14px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C99A3D" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg><a data-k="email" href="mailto:info@apexw.sa" dir="ltr" style="color: #F4F1EA">info@apexw.sa</a></div>
+<div style="display: flex; align-items: center; gap: 14px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C99A3D" stroke-width="1.8"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span data-k="address">الرياض، حي العليا</span></div>
 </div>
-<a href="https://wa.me/966592361009" style="position: relative; align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; background: #0E2547; color: #F4F1EA; font-weight: 600; padding: 14px 24px; border-radius: 999px; min-height: 44px; box-sizing: border-box; margin-bottom: 40px">
+<div style="display: flex; gap: 10px"><a data-k="instagram" href="https://www.instagram.com/apex.wave.horizon" aria-label="إنستقرام" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(201,154,61,.45); color: #C99A3D; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg></a><a data-k="x" href="https://x.com/Apexwavehorizon" aria-label="إكس (تويتر)" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(201,154,61,.45); color: #C99A3D; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h4.5L20 20h-4.5z"></path><path d="M20 4l-6.7 7.6M4 20l6.7-7.6"></path></svg></a><a data-k="tiktok" href="https://www.tiktok.com/@apex.wave.horizon" aria-label="تيك توك" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(201,154,61,.45); color: #C99A3D; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"></path><path d="M14 3c.5 2.6 2.4 4.5 5 4.8"></path></svg></a></div>
+<a data-k="whatsapp" href="https://wa.me/966592361009" style="position: relative; align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; background: #0E2547; color: #F4F1EA; font-weight: 600; padding: 14px 24px; border-radius: 999px; min-height: 44px; box-sizing: border-box; margin-bottom: 40px">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.4-4A8 8 0 1112 20a8 8 0 01-4-1.1L4 20z"></path></svg>تواصل عبر واتساب</a>
 </div>
-<form style="flex: 1.3 1 480px; min-width: 0; padding: 56px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-content: start">
+<form id="quoteForm" novalidate style="flex: 1.3 1 480px; min-width: 0; padding: 56px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-content: start">
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: rgba(244,241,234,.72)">الاسم الكامل
-<input type="text" placeholder="اسمك" style="height: 52px; border-radius: 12px; border: 1px solid rgba(244,241,234,.18); background: #0B1F3B; padding: 0 16px; font-size: 16px; color: #F4F1EA"></label>
+<input type="text" name="name" required maxlength="100" autocomplete="name" placeholder="اسمك" style="height: 52px; border-radius: 12px; border: 1px solid rgba(244,241,234,.18); background: #0B1F3B; padding: 0 16px; font-size: 16px; color: #F4F1EA"></label>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: rgba(244,241,234,.72)">رقم الجوال
-<input type="tel" placeholder="05XXXXXXXX" style="height: 52px; border-radius: 12px; border: 1px solid rgba(244,241,234,.18); background: #0B1F3B; padding: 0 16px; font-size: 16px; color: #F4F1EA"></label>
+<input type="tel" name="phone" required maxlength="20" autocomplete="tel" dir="ltr" placeholder="05XXXXXXXX" style="height: 52px; border-radius: 12px; border: 1px solid rgba(244,241,234,.18); background: #0B1F3B; padding: 0 16px; font-size: 16px; color: #F4F1EA"></label>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: rgba(244,241,234,.72)">نوع المشروع
-<select style="height: 52px; border-radius: 12px; border: 1px solid rgba(244,241,234,.18); background: #0B1F3B; padding: 0 16px; font-size: 16px; color: #F4F1EA"><option>مقاولات عامة</option><option>تشطيبات وتجهيز</option><option>ترميم وتجديد</option><option>أعمال كهروميكانيكية</option><option>أعمال خارجية</option><option>تسليم مفتاح</option></select></label>
+<select name="project_type" style="height: 52px; border-radius: 12px; border: 1px solid rgba(244,241,234,.18); background: #0B1F3B; padding: 0 16px; font-size: 16px; color: #F4F1EA"><option>مقاولات عامة</option><option>تشطيبات وتجهيز</option><option>ترميم وتجديد</option><option>أعمال كهروميكانيكية</option><option>أعمال خارجية</option><option>تسليم مفتاح</option></select></label>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: rgba(244,241,234,.72)">المدينة
-<input type="text" placeholder="مدينة المشروع" style="height: 52px; border-radius: 12px; border: 1px solid rgba(244,241,234,.18); background: #0B1F3B; padding: 0 16px; font-size: 16px; color: #F4F1EA"></label>
+<input type="text" name="city" maxlength="60" placeholder="مدينة المشروع" style="height: 52px; border-radius: 12px; border: 1px solid rgba(244,241,234,.18); background: #0B1F3B; padding: 0 16px; font-size: 16px; color: #F4F1EA"></label>
 <label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: rgba(244,241,234,.72)">تفاصيل المشروع
-<textarea rows="5" placeholder="المساحة، الموقع، الموعد المتوقع للبدء…" style="border-radius: 12px; border: 1px solid rgba(244,241,234,.18); background: #0B1F3B; padding: 14px 16px; font-size: 16px; color: #F4F1EA; resize: vertical"></textarea></label>
-<button type="button" style="grid-column: 1 / -1; height: 58px; border: none; border-radius: 999px; background: #C99A3D; color: #0B1F3B; font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 700; font-size: 17px; cursor: pointer">أرسل الطلب</button>
+<textarea name="details" maxlength="2000" rows="5" placeholder="المساحة، الموقع، الموعد المتوقع للبدء…" style="border-radius: 12px; border: 1px solid rgba(244,241,234,.18); background: #0B1F3B; padding: 14px 16px; font-size: 16px; color: #F4F1EA; resize: vertical"></textarea></label>
+<button type="submit" id="quoteBtn" style="grid-column: 1 / -1; height: 58px; border: none; border-radius: 999px; background: #C99A3D; color: #0B1F3B; font-family: 'Alexandria', sans-serif; font-weight: 700; font-size: 17px; cursor: pointer">أرسل الطلب</button>
+<p id="quoteMsg" role="status" aria-live="polite" style="grid-column: 1 / -1; margin: 0; font-size: 15px; line-height: 1.8; display: none"></p>
 </form>
 </div>
 </div>
@@ -548,36 +776,44 @@ html{scroll-behavior:smooth}
 
 <!-- ============ FOOTER ============ -->
 <footer style="background: #071528; border-top: 2px solid #C99A3D">
-<div style="max-width: 1280px; margin: 0 auto; padding: 72px 40px 32px; display: flex; flex-direction: column; gap: 48px">
+<div class="awh-foot" style="max-width: 1280px; margin: 0 auto; padding: 72px 40px 32px; display: flex; flex-direction: column; gap: 48px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px">
 <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 18px; max-width: 380px">
-<img src="assets/logo-full.png" alt="APEX WAVE HORIZON" style="width: 240px; height: auto">
+<div style="display: flex; align-items: center; gap: 14px">
+<img src="assets/logo-mark.png" alt="شعار APEX WAVE HORIZON" style="height: 64px; width: auto">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: Cinzel, serif; font-weight: 600; font-size: 19px; letter-spacing: 2px; color: #F4F1EA">APEX <span style="color: #C99A3D">WAVE</span> HORIZON</span>
+<span style="font-family: Cinzel, serif; font-size: 10px; letter-spacing: 3.5px; color: #B9A999">CONSTRUCTION &amp; CONTRACTING</span>
+</div>
+</div>
 <p style="margin: 0; font-size: 15px; line-height: 1.9; color: rgba(244,241,234,.65)">شركة مقاولات ملتزمة بتقديم مشاريع عالية الجودة من خلال الدقة والتنفيذ الاحترافي والإدارة الموثوقة.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 14px; font-size: 15px">
-<span style="font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 700; color: #C99A3D">الخدمات</span>
-<a href="#services" style="color: rgba(244,241,234,.75)">المقاولات العامة</a>
-<a href="#services" style="color: rgba(244,241,234,.75)">التشطيبات والتجهيز</a>
-<a href="#services" style="color: rgba(244,241,234,.75)">الترميم والتجديد</a>
-<a href="#services" style="color: rgba(244,241,234,.75)">الأعمال الكهروميكانيكية</a>
-<a href="#services" style="color: rgba(244,241,234,.75)">إدارة المشاريع</a>
-<a href="#services" style="color: rgba(244,241,234,.75)">الأعمال الخارجية</a>
+<span class="awh-fh" style="font-family: 'Alexandria', sans-serif; font-weight: 700; color: #F4F1EA; margin-bottom: 6px">الخدمات</span>
+<a href="#services" class="awh-flink">المقاولات العامة</a>
+<a href="#services" class="awh-flink">التشطيبات والتجهيز</a>
+<a href="#services" class="awh-flink">الترميم والتجديد</a>
+<a href="#services" class="awh-flink">الأعمال الكهروميكانيكية</a>
+<a href="#services" class="awh-flink">إدارة المشاريع</a>
+<a href="#services" class="awh-flink">الأعمال الخارجية</a>
 </div>
 <div style="display: flex; flex-direction: column; gap: 14px; font-size: 15px">
-<span style="font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 700; color: #C99A3D">الشركة</span>
-<a href="#about" style="color: rgba(244,241,234,.75)">من نحن</a>
-<a href="#process" style="color: rgba(244,241,234,.75)">منهجيتنا</a>
-<a href="#projects" style="color: rgba(244,241,234,.75)">مشاريعنا</a>
-<a href="#contact" style="color: rgba(244,241,234,.75)">تواصل معنا</a>
+<span class="awh-fh" style="font-family: 'Alexandria', sans-serif; font-weight: 700; color: #F4F1EA; margin-bottom: 6px">الشركة</span>
+<a href="#about" class="awh-flink">من نحن</a>
+<a href="#process" class="awh-flink">منهجيتنا</a>
+<a href="#projects" class="awh-flink">مشاريعنا</a>
+<a href="#contact" class="awh-flink">تواصل معنا</a>
 </div>
 <div style="display: flex; flex-direction: column; gap: 14px; font-size: 15px">
-<span style="font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 700; color: #C99A3D">تواصل</span>
-<a href="tel:+966592361009" dir="ltr" style="color: rgba(244,241,234,.75); text-align: right">059 236 1009</a>
-<a href="mailto:example@gmail.com" dir="ltr" style="color: rgba(244,241,234,.75); text-align: right">example@gmail.com</a>
-<span style="color: rgba(244,241,234,.75)">الرياض، حي العليا</span>
+<span class="awh-fh" style="font-family: 'Alexandria', sans-serif; font-weight: 700; color: #F4F1EA; margin-bottom: 6px">تواصل</span>
+<a data-k="phone1" href="tel:+966592361009" class="awh-flink"><span dir="ltr">059 236 1009</span></a>
+<a data-k="phone2" href="tel:+966559407770" class="awh-flink"><span dir="ltr">055 940 7770</span></a>
+<a data-k="email" href="mailto:info@apexw.sa" class="awh-flink"><span dir="ltr">info@apexw.sa</span></a>
+<span data-k="address" class="awh-flink" style="cursor: default">الرياض، حي العليا</span>
+<div style="display: flex; gap: 10px"><a data-k="instagram" href="https://www.instagram.com/apex.wave.horizon" aria-label="إنستقرام" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(201,154,61,.45); color: #C99A3D; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg></a><a data-k="x" href="https://x.com/Apexwavehorizon" aria-label="إكس (تويتر)" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(201,154,61,.45); color: #C99A3D; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h4.5L20 20h-4.5z"></path><path d="M20 4l-6.7 7.6M4 20l6.7-7.6"></path></svg></a><a data-k="tiktok" href="https://www.tiktok.com/@apex.wave.horizon" aria-label="تيك توك" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(201,154,61,.45); color: #C99A3D; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"></path><path d="M14 3c.5 2.6 2.4 4.5 5 4.8"></path></svg></a></div>
 </div>
 </div>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(244,241,234,.1); font-size: 14px; color: rgba(244,241,234,.6)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 24px; padding-inline-end: 90px; border-top: 1px solid rgba(244,241,234,.1); font-size: 14px; color: rgba(244,241,234,.6)">
 <span>© 2026 APEX WAVE HORIZON. جميع الحقوق محفوظة.</span>
 <span dir="ltr" style="font-family: Cinzel, serif; letter-spacing: 2px; color: #C99A3D">Built with Precision. Delivered with Excellence.</span>
 </div>
@@ -586,24 +822,40 @@ html{scroll-behavior:smooth}
 
 </div>
 
+
+<div id="lb" class="awh-lb" role="dialog" aria-modal="true" aria-label="معرض الصور" aria-hidden="true">
+<button type="button" class="lb-btn lb-close" id="lbClose" aria-label="إغلاق"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="السابق"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 6 l6 6 -6 6"></path></svg></button>
+<figure class="lb-fig">
+<div class="lb-stage"><img id="lbImg" alt=""></div>
+<figcaption class="lb-cap"><span id="lbCount" class="lb-count"></span><span id="lbCat" class="lb-cat"></span><span id="lbText" class="lb-text"></span></figcaption>
+<div id="lbThumbs" class="lb-thumbs"></div>
+</figure>
+<button type="button" class="lb-btn lb-next" id="lbNext" aria-label="التالي"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+</div>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 
 const S = [
-      { num: '01', title: 'المقاولات العامة', en: 'GENERAL CONTRACTING', desc: 'تنفيذ متكامل للمشاريع السكنية والتجارية، من أعمال البناء والإنشاء إلى إدارة وتنسيق الأعمال في الموقع.', items: ['تنفيذ المشاريع السكنية والتجارية', 'أعمال البناء والإنشاء', 'الأعمال المدنية والمعمارية', 'إدارة وتنسيق الأعمال بالموقع'] },
+      { num: '01', title: 'المقاولات العامة', en: 'GENERAL CONTRACTING', desc: 'تنفيذ متكامل للمشاريع السكنية والتجارية، من أعمال البناء والإنشاء إلى إدارة وتنسيق الأعمال في الموقع.', items: ['تنفيذ المشاريع السكنية والتجارية', 'الأساسات والهياكل الخرسانية', 'الإنشاءات المعدنية وغلاف المبنى', 'الأعمال المدنية والمعمارية', 'إدارة وتنسيق الأعمال بالموقع'] },
       { num: '02', title: 'التجهيز والتشطيبات', en: 'FIT-OUT & FINISHING', desc: 'تشطيبات داخلية وخارجية بمواد مختارة وتنفيذ دقيق يمنح كل مساحة طابعها الخاص.', items: ['تشطيبات داخلية وخارجية', 'الأرضيات والرخام والبلاط', 'أعمال الجبس والأسقف', 'الدهانات والكسوات الجدارية', 'تركيب الأبواب والزجاج'] },
       { num: '03', title: 'الترميم والتجديد', en: 'RENOVATION & REMODELING', desc: 'نعيد الحياة للمساحات القائمة ونرفع قيمتها بتحديث شامل ومدروس.', items: ['تجديد الفلل والشقق', 'إعادة تأهيل المساحات', 'تحديث التشطيبات', 'أعمال التعديل والتطوير'] },
       { num: '04', title: 'الأعمال الكهروميكانيكية', en: 'MEP WORKS', desc: 'تنفيذ وتنسيق الأنظمة الكهربائية والميكانيكية والصحية بما يضمن كفاءة التشغيل وسلامته.', items: ['الأعمال الكهربائية والإنارة', 'أنظمة التكييف والتهوية', 'السباكة والصرف الصحي', 'تنسيق وتنفيذ الأنظمة الفنية'] },
       { num: '05', title: 'تنفيذ وإدارة المشاريع', en: 'PROJECT EXECUTION & MANAGEMENT', desc: 'إدارة احترافية لكل مراحل التنفيذ مع متابعة الجدول الزمني ومراقبة الجودة حتى الاستلام.', items: ['إدارة مراحل التنفيذ', 'متابعة الجدول الزمني', 'التنسيق مع المقاولين والموردين', 'مراقبة جودة الأعمال', 'متابعة التسليم والاستلام'] },
-      { num: '06', title: 'الأعمال الخارجية', en: 'EXTERNAL & LANDSCAPE WORKS', desc: 'واجهات ومساحات خارجية تكمل المبنى وتعكس فخامته، حتى المسابح والأعمال المحيطة بها.', items: ['تنفيذ الواجهات الخارجية', 'أعمال تنسيق المواقع', 'الممرات والأرضيات الخارجية', 'الأسوار والبوابات', 'المسابح والأعمال المحيطة بها'] }
+      { num: '06', title: 'الأعمال الخارجية', en: 'EXTERNAL & LANDSCAPE WORKS', desc: 'واجهات ومساحات خارجية تكمل المبنى وتعكس فخامته، حتى المسابح والأعمال المحيطة بها.', items: ['تنفيذ الواجهات الخارجية', 'أعمال تنسيق المواقع', 'الممرات والأرضيات الخارجية', 'الأسوار والبوابات', 'المسابح والأعمال المحيطة بها'] },
+      { num: '07', title: 'البنية التحتية وتطوير المواقع', en: 'INFRASTRUCTURE & SITE DEVELOPMENT', desc: 'أعمال الطرق والحفر والردم وشبكات المرافق والصرف، وإدارة تطوير الموقع بالكامل من التجهيز الأولي حتى التسليم النهائي ضمن الجدول والميزانية.', items: ['الطرق وأعمال الحفر والردم', 'شبكات المرافق', 'شبكات الصرف والتصريف', 'تجهيز المواقع وتطويرها'] }
 ];
 const P = [
-      { k: 'res', num: 'PROJECT 01', loc: 'حي قرطبة، الرياض', cat: 'سكني', title: 'فيلا سكنية فاخرة', scope: 'تسليم مفتاح', img: 'assets/p-villa.jpg', alt: 'واجهة فيلا سكنية حديثة بإضاءة ليلية' },
-      { k: 'com', num: 'PROJECT 02', loc: 'حي العليا، الرياض', cat: 'تجاري', title: 'مبنى تجاري إداري', scope: 'مقاولات عامة', img: 'assets/p-building.jpg', alt: 'مبنى تجاري بواجهة حجرية وزجاجية' },
-      { k: 'fit', num: 'PROJECT 03', loc: 'حي الازدهار، الرياض', cat: 'تشطيبات', title: 'تجهيز مكاتب إدارية', scope: 'تجهيز وتشطيب', img: 'assets/p-office.jpg', alt: 'مكاتب إدارية بفواصل زجاجية وإضاءة مخفية' },
-      { k: 'fit', num: 'PROJECT 04', loc: 'حي الصحافة، الرياض', cat: 'تشطيبات', title: 'صالة عرض', scope: 'تشطيبات داخلية', img: 'assets/p-showroom.jpg', alt: 'صالة عرض بأرضيات تيرازو وجدران حجرية' }
+      { k: 'res', num: 'PROJECT 01', cat: 'سكني', title: 'مشروع الفريدة السكني', loc: 'الدمام', scope: 'مقاولات عامة · بنية تحتية', hl: '760 وحدة سكنية', desc: 'مشروع إسكان متكامل يضم 760 وحدة سكنية حديثة، شمل المباني وشبكات المرافق والطرق وتنسيق المواقع وجميع الأعمال الإنشائية والكهروميكانيكية.', img: 'assets/projects/fareeda-1.jpg', img2: 'assets/projects/fareeda-2.jpg', img3: 'assets/projects/fareeda-3.jpg', alt: 'مشروع الفريدة السكني' },
+      { k: 'com', num: 'PROJECT 02', cat: 'تجاري', title: 'مكتب مبيعات لمطوّر عقاري', loc: 'المملكة العربية السعودية', scope: 'تصميم وتنفيذ وتجهيز', hl: 'تجهيز تجاري', desc: 'مقر عصري لعرض المشاريع واستقبال العملاء، بتشطيبات فاخرة ونجارة مخصصة وأنظمة إضاءة وبنية مكتبية متكاملة.', img: 'assets/projects/sales-1.jpg', img2: 'assets/projects/sales-2.jpg', img3: 'assets/projects/sales-3.jpg', alt: 'مكتب مبيعات لمطوّر عقاري' },
+      { k: 'com', num: 'PROJECT 03', cat: 'تجاري', title: 'إنشاء مكتب خاص', loc: 'المملكة العربية السعودية', scope: 'إنشاء وتجهيز داخلي', hl: 'نجارة مخصصة', desc: 'مساحة عمل راقية تجمع بين التصميم الحديث والكفاءة، بتشطيبات معمارية وأعمال كهروميكانيكية وإضاءة متكاملة.', img: 'assets/projects/office-1.jpg', img2: 'assets/projects/office-2.jpg', img3: 'assets/projects/office-3.jpg', alt: 'إنشاء مكتب خاص' },
+      { k: 'res', num: 'PROJECT 04', cat: 'سكني', title: 'فلل خاصة – حي البيان', loc: 'حي البيان', scope: 'من الأساسات حتى التسليم', hl: 'فلل فاخرة', desc: 'مجموعة فلل سكنية راقية تجمع العمارة الحديثة وجودة الحِرفة، بأعمال إنشائية ومعمارية وكهروميكانيكية وخارجية متكاملة.', img: 'assets/projects/bayan-1.jpg', img2: 'assets/projects/bayan-2.jpg', img3: 'assets/projects/bayan-3.jpg', alt: 'فلل خاصة – حي البيان' },
+      { k: 'res', num: 'PROJECT 05', cat: 'سكني', title: 'فلل خاصة – حي الياسمين', loc: 'حي الياسمين', scope: 'إنشاء وتشطيبات خارجية', hl: 'كسوة حجرية', desc: 'فلل فاخرة بتصميم معاصر وتشطيبات مميزة وكسوة حجرية، مع أعمال خارجية وتنسيق مواقع حتى التسليم النهائي.', img: 'assets/projects/yasmin-1.jpg', img2: 'assets/projects/yasmin-2.jpg', img3: 'assets/projects/yasmin-3.jpg', alt: 'فلل خاصة – حي الياسمين' },
+      { k: 'res', num: 'PROJECT 06', cat: 'سكني', title: 'فلل خاصة – حي النرجس', loc: 'حي النرجس', scope: 'إنشاء وتشطيبات داخلية', hl: 'مطابقة التصميم', desc: 'فلل خاصة نراجع فيها التصميم ثلاثي الأبعاد مع الموقع في كل مرحلة، من التخطيط حتى أدق التفاصيل الداخلية.', img: 'assets/projects/narjes-1.jpg', img2: 'assets/projects/narjes-2.jpg', img3: 'assets/projects/narjes-3.jpg', alt: 'فلل خاصة – حي النرجس' }
 ];
-const F = [['all', 'الكل'], ['res', 'سكني'], ['com', 'تجاري'], ['fit', 'تشطيبات']];
-const T = {"sA": "\n<button type=\"button\" class=\"awh-svc\" data-i=\"{{s.i}}\" style=\"all: unset; cursor: pointer; display: flex; align-items: center; gap: 18px; padding: 20px 24px; border-radius: 16px; background: #C99A3D; color: #0B1F3B; min-height: 44px\">\n<span style=\"font-family: Cinzel, serif; font-size: 20px; font-weight: 700; width: 36px\">{{s.num}}</span>\n<span style=\"display: flex; flex-direction: column; gap: 2px; flex: 1\">\n<span style=\"font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 700; font-size: 19px\">{{s.title}}</span>\n<span style=\"font-family: Cinzel, serif; font-size: 12px; letter-spacing: 1.5px\">{{s.en}}</span>\n</span>\n<svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M15 6l-6 6 6 6\"></path></svg>\n</button>\n", "sI": "\n<button type=\"button\" class=\"awh-svc\" data-i=\"{{s.i}}\" style=\"all: unset; cursor: pointer; display: flex; align-items: center; gap: 18px; padding: 20px 24px; border-radius: 16px; background: rgba(244,241,234,.04); border: 1px solid rgba(244,241,234,.1); color: #F4F1EA; min-height: 44px\">\n<span style=\"font-family: Cinzel, serif; font-size: 20px; font-weight: 700; width: 36px; color: #C99A3D\">{{s.num}}</span>\n<span style=\"display: flex; flex-direction: column; gap: 2px; flex: 1\">\n<span style=\"font-family: 'Noto Kufi Arabic', sans-serif; font-weight: 600; font-size: 19px\">{{s.title}}</span>\n<span style=\"font-family: Cinzel, serif; font-size: 12px; letter-spacing: 1.5px; color: #B9A999\">{{s.en}}</span>\n</span>\n</button>\n", "it": "\n<div style=\"display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-radius: 14px; background: rgba(244,241,234,.05); border: 1px solid rgba(244,241,234,.08); font-size: 16px; color: #F4F1EA\">\n<svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#C99A3D\" stroke-width=\"2.2\"><path d=\"M5 12l4 4 10-10\"></path></svg>\n<span>{{it}}</span>\n</div>\n", "fA": "\n<button type=\"button\" data-f=\"{{f.id}}\" style=\"all: unset; cursor: pointer; padding: 12px 22px; border-radius: 999px; background: #C99A3D; color: #0B1F3B; font-size: 15px; font-weight: 500; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center\">{{f.label}}</button>\n", "fI": "\n<button type=\"button\" data-f=\"{{f.id}}\" style=\"all: unset; cursor: pointer; padding: 12px 22px; border-radius: 999px; border: 1px solid rgba(244,241,234,.3); color: #F4F1EA; font-size: 15px; font-weight: 500; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center\">{{f.label}}</button>\n", "p": "\n<article class=\"awh-card\" style=\"border-radius: 22px; overflow: hidden; background: #102A4C; border: 1px solid rgba(201,154,61,.2); display: flex; flex-direction: column\">\n<div style=\"position: relative; height: 380px; overflow: hidden; background: #0B1F3B\">\n<img src=\"{{p.img}}\" alt=\"{{p.alt}}\" style=\"display: block; width: 100%; height: 100%; object-fit: cover\">\n<div aria-hidden=\"true\" style=\"position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,31,59,0) 55%, rgba(11,31,59,.75) 100%)\"></div>\n<span style=\"position: absolute; top: 18px; right: 18px; background: #C99A3D; color: #0B1F3B; font-size: 13px; font-weight: 600; padding: 7px 16px; border-radius: 999px\">{{p.cat}}</span>\n<span style=\"position: absolute; bottom: 18px; left: 20px; font-family: Cinzel, serif; font-size: 13px; letter-spacing: 2px; color: #F4F1EA\">{{p.num}}</span>\n</div>\n<div style=\"padding: 24px; display: flex; flex-direction: column; gap: 8px\">\n<h3 style=\"margin: 0; font-family: 'Noto Kufi Arabic', sans-serif; font-size: 22px\">{{p.title}}</h3>\n<div style=\"display: flex; justify-content: space-between; font-size: 14px; color: rgba(244,241,234,.72)\"><span style=\"display: inline-flex; align-items: center; gap: 6px\"><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#C99A3D\" stroke-width=\"2\"><path d=\"M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z\"></path><circle cx=\"12\" cy=\"10\" r=\"2.5\"></circle></svg>{{p.loc}}</span><span>{{p.scope}}</span></div>\n</div>\n</article>\n"};
+const F = [['all', 'الكل'], ['res', 'سكني'], ['com', 'تجاري']];
+const T = {"sA": "\n<button type=\"button\" class=\"awh-svc\" data-i=\"{{s.i}}\" style=\"all: unset; cursor: pointer; display: flex; align-items: center; gap: 18px; padding: 20px 24px; border-radius: 16px; background: #C99A3D; color: #0B1F3B; min-height: 44px\">\n<span style=\"font-family: Cinzel, serif; font-size: 20px; font-weight: 700; width: 36px\">{{s.num}}</span>\n<span style=\"display: flex; flex-direction: column; gap: 2px; flex: 1\">\n<span style=\"font-family: 'Alexandria', sans-serif; font-weight: 700; font-size: 19px\">{{s.title}}</span>\n<span style=\"font-family: Cinzel, serif; font-size: 12px; letter-spacing: 1.5px\">{{s.en}}</span>\n</span>\n<svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M15 6l-6 6 6 6\"></path></svg>\n</button>\n", "sI": "\n<button type=\"button\" class=\"awh-svc\" data-i=\"{{s.i}}\" style=\"all: unset; cursor: pointer; display: flex; align-items: center; gap: 18px; padding: 20px 24px; border-radius: 16px; background: rgba(244,241,234,.04); border: 1px solid rgba(244,241,234,.1); color: #F4F1EA; min-height: 44px\">\n<span style=\"font-family: Cinzel, serif; font-size: 20px; font-weight: 700; width: 36px; color: #C99A3D\">{{s.num}}</span>\n<span style=\"display: flex; flex-direction: column; gap: 2px; flex: 1\">\n<span style=\"font-family: 'Alexandria', sans-serif; font-weight: 600; font-size: 19px\">{{s.title}}</span>\n<span style=\"font-family: Cinzel, serif; font-size: 12px; letter-spacing: 1.5px; color: #B9A999\">{{s.en}}</span>\n</span>\n</button>\n", "it": "\n<div style=\"display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-radius: 14px; background: rgba(244,241,234,.05); border: 1px solid rgba(244,241,234,.08); font-size: 16px; color: #F4F1EA\">\n<svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#C99A3D\" stroke-width=\"2.2\"><path d=\"M5 12l4 4 10-10\"></path></svg>\n<span>{{it}}</span>\n</div>\n", "fA": "\n<button type=\"button\" data-f=\"{{f.id}}\" style=\"all: unset; cursor: pointer; padding: 12px 22px; border-radius: 999px; background: #C99A3D; color: #0B1F3B; font-size: 15px; font-weight: 500; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center\">{{f.label}}</button>\n", "fI": "\n<button type=\"button\" data-f=\"{{f.id}}\" style=\"all: unset; cursor: pointer; padding: 12px 22px; border-radius: 999px; border: 1px solid rgba(244,241,234,.3); color: #F4F1EA; font-size: 15px; font-weight: 500; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center\">{{f.label}}</button>\n", "p": "\n<article class=\"awh-card\" style=\"border-radius: 22px; overflow: hidden; background: #102A4C; border: 1px solid rgba(201,154,61,.2); display: flex; flex-direction: column\">\n<div style=\"position: relative; height: 270px; overflow: hidden; background: #0B1F3B\">\n<img src=\"{{p.img}}\" alt=\"{{p.alt}}\" class=\"awh-zoom\" style=\"display: block; width: 100%; height: 100%; object-fit: cover\">\n<div aria-hidden=\"true\" style=\"position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,31,59,0) 50%, rgba(11,31,59,.85) 100%)\"></div>\n<span style=\"position: absolute; top: 16px; right: 16px; background: #C99A3D; color: #0B1F3B; font-size: 13px; font-weight: 600; padding: 6px 14px; border-radius: 999px\">{{p.cat}}</span>\n<span style=\"position: absolute; bottom: 16px; right: 16px; background: rgba(7,21,40,.85); border: 1px solid rgba(201,154,61,.45); color: #E2BC6E; font-size: 13px; font-weight: 600; padding: 6px 14px; border-radius: 999px\">{{p.hl}}</span>\n<span style=\"position: absolute; bottom: 20px; left: 18px; font-family: Cinzel, serif; font-size: 12px; letter-spacing: 2px; color: #F4F1EA\">{{p.num}}</span>\n</div>\n<div style=\"display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px 4px 0\">\n<img src=\"{{p.img2}}\" alt=\"\" style=\"display: block; width: 100%; height: 100px; object-fit: cover; border-radius: 4px\">\n<img src=\"{{p.img3}}\" alt=\"\" style=\"display: block; width: 100%; height: 100px; object-fit: cover; border-radius: 4px\">\n</div>\n<div style=\"padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1\">\n<h3 style=\"margin: 0; font-family: 'Alexandria', sans-serif; font-size: 20px\">{{p.title}}</h3>\n<p style=\"margin: 0; font-size: 14px; line-height: 1.85; color: rgba(244,241,234,.72)\">{{p.desc}}</p>\n<div style=\"display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(201,154,61,.15); font-size: 13px; color: rgba(244,241,234,.72)\"><span style=\"display: inline-flex; align-items: center; gap: 6px\"><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#C99A3D\" stroke-width=\"2\"><path d=\"M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z\"></path><circle cx=\"12\" cy=\"10\" r=\"2.5\"></circle></svg>{{p.loc}}</span><span>{{p.scope}}</span></div>\n</div>\n</article>\n"};
 const fill = (t, o) => t.replace(/\{\{\s*([\w]+)(?:\.([\w]+))?\s*\}\}/g, (m, a, b) => { const v = b ? o[b] : o; return v == null ? '' : String(v); });
 let svc = 0, filt = 'all';
 function renderSvc() {
@@ -628,19 +880,246 @@ function closeIntro() { intro.classList.add('gone'); document.body.style.overflo
 document.body.style.overflow = 'hidden';
 setTimeout(closeIntro, 9000);
 // scroll spy
-const ids = ['top', 'about', 'services', 'process', 'projects', 'why', 'partners', 'contact'];
+const ids = ['top', 'about', 'vision', 'services', 'process', 'standards', 'projects', 'reality', 'why', 'partners', 'contact'];
 const side = ['top', 'about', 'services', 'projects', 'partners', 'contact'];
 function spy() {
+  const hd = document.querySelector('.awh-hdr'); if (hd) hd.classList.toggle('scrolled', scrollY > 40);
   let cur = 'top';
   for (const id of ids) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < innerHeight * 0.45) cur = id; }
   document.querySelectorAll('.awh-link').forEach(a => a.classList.toggle('on', a.dataset.sec === cur));
-  const key = cur === 'process' ? 'services' : (cur === 'why' ? 'projects' : cur);
+  const MAPK = { vision: 'about', process: 'services', standards: 'services', reality: 'projects', why: 'projects' }; const key = MAPK[cur] || cur;
   const ai = Math.max(0, side.indexOf(key));
   document.querySelectorAll('.awh-dot').forEach((a, i) => { a.classList.toggle('on', i === ai); a.classList.toggle('done', i < ai); });
   document.querySelectorAll('.awh-ln').forEach((l, i) => l.classList.toggle('done', i + 1 <= ai));
 }
 addEventListener('scroll', spy, { passive: true }); spy();
+// before / after
+const baR = document.getElementById('baRange'), baB = document.getElementById('baBefore'), baH = document.getElementById('baHandle');
+if (baR) baR.addEventListener('input', () => { const v = +baR.value; baB.style.clipPath = 'inset(0 ' + (100 - v) + '% 0 0)'; baH.style.left = v + '%'; });
+// reveal
+try {
+  const els = Array.from(document.querySelectorAll('section h2, section h2 + p, section .awh-card, section .awh-rv, #process h3'));
+  if ('IntersectionObserver' in window) {
+    document.body.classList.add('rv-on');
+    els.forEach(el => { const sib = el.parentElement ? Array.from(el.parentElement.children).indexOf(el) : 0; el.classList.add('awh-rvx'); el.style.transitionDelay = (Math.min(sib, 6) * 0.09) + 's'; });
+    const io = new IntersectionObserver(ents => ents.forEach(en => { if (!en.isIntersecting) return; const el = en.target; el.classList.add('in'); io.unobserve(el); setTimeout(() => { el.classList.remove('awh-rvx', 'in'); el.style.transitionDelay = ''; }, 1500); }), { threshold: 0.12 });
+    els.forEach(el => io.observe(el));
+    const fmt = (el, v) => { el.textContent = (el.dataset.prefix || '') + Math.round(v).toLocaleString('en-US'); };
+    const run = el => { cancelAnimationFrame(el._raf); const to = +el.dataset.count, t0 = performance.now(), d = 2200;
+      const step = t => { const k = Math.min(1, (t - t0) / d); fmt(el, to * (1 - Math.pow(1 - k, 4))); if (k < 1) el._raf = requestAnimationFrame(step); else el.dataset.done = '1'; };
+      el._raf = requestAnimationFrame(step); };
+    const co = new IntersectionObserver(ents => ents.forEach(en => { const el = en.target;
+      if (en.isIntersecting) run(el); else if (en.boundingClientRect.top > 0) { cancelAnimationFrame(el._raf); el.dataset.done = ''; fmt(el, 0); } }), { threshold: 0.35 });
+    document.querySelectorAll('[data-count]').forEach(n => { fmt(n, 0); co.observe(n); });
+  }
+} catch (e) {}
 
+
+// ================= GALLERY =================
+const GAL_LANG = (document.documentElement.lang || 'ar').slice(0, 2);
+const GAL_CATS = { interiors: 'التصميم الداخلي', villas: 'الفلل', commercial: 'تجاري', finish: 'التشطيبات', site: 'مواقع التنفيذ' };
+const GAL_DEFAULT = [{"img": "assets/gallery/g24.jpg", "cat": "interiors", "caption": "ردهة بكسوة ترافرتين وألواح خشبية", "caption_en": "Lounge in travertine cladding and timber slats"}, {"img": "assets/gallery/g27.jpg", "cat": "commercial", "caption": "رعاية الطبية — منطقة الاستقبال والانتظار", "caption_en": "Care Medical — reception and waiting area"}, {"img": "assets/gallery/g10.jpg", "cat": "villas", "caption": "فلل البيان — الواجهة", "caption_en": "Al Bayan villas — façade"}, {"img": "assets/gallery/g21.jpg", "cat": "interiors", "caption": "صالة معيشة بجدار خشبي وثريا كريستالية", "caption_en": "Living room with timber wall and crystal chandelier"}, {"img": "assets/gallery/g33.jpg", "cat": "villas", "caption": "فلل بكسوة حجرية وأبواب خشبية", "caption_en": "Stone-clad villas with timber doors"}, {"img": "assets/gallery/g01.jpg", "cat": "site", "caption": "مشروع الفريدة — الهياكل الخرسانية", "caption_en": "Al Fareeda — concrete structures"}, {"img": "assets/gallery/g29.jpg", "cat": "villas", "caption": "فيلا بواجهة شرائح خشبية وإضاءة مخفية", "caption_en": "Villa with timber-slat façade and concealed lighting"}, {"img": "assets/gallery/g25.jpg", "cat": "finish", "caption": "حمّام بتشطيب خشبي وأرضية حصوية", "caption_en": "Bathroom with timber-look finish and pebble floor"}, {"img": "assets/gallery/g13.jpg", "cat": "finish", "caption": "تشطيب رخام وإضاءة مخفية", "caption_en": "Marble finish with concealed lighting"}, {"img": "assets/gallery/g22.jpg", "cat": "interiors", "caption": "مجلس واسع بإضاءة دافئة وستائر مزدوجة", "caption_en": "Spacious majlis with warm lighting and layered drapes"}, {"img": "assets/gallery/g28.jpg", "cat": "commercial", "caption": "رعاية الطبية — مكتب الاستقبال", "caption_en": "Care Medical — reception desk"}, {"img": "assets/gallery/g14.jpg", "cat": "villas", "caption": "فلل الياسمين — الكسوة الحجرية", "caption_en": "Al Yasmin villas — stone cladding"}, {"img": "assets/gallery/g30.jpg", "cat": "villas", "caption": "فيلا معاصرة ببوابات معدنية وزجاج", "caption_en": "Contemporary villa with metal gates and glazing"}, {"img": "assets/gallery/g23.jpg", "cat": "interiors", "caption": "جدار تلفزيون خشبي مع رفوف مضاءة", "caption_en": "Timber TV wall with lit shelving"}, {"img": "assets/gallery/g02.jpg", "cat": "site", "caption": "فريق العمل في موقع الفريدة", "caption_en": "Our team on the Al Fareeda site"}, {"img": "assets/gallery/g26.jpg", "cat": "commercial", "caption": "منطقة جلوس بإضاءة دائرية معلّقة", "caption_en": "Seating area with suspended ring lighting"}, {"img": "assets/gallery/g31.jpg", "cat": "villas", "caption": "فيلا بلون بيج وتفاصيل إضاءة", "caption_en": "Beige villa with lighting details"}, {"img": "assets/gallery/g32.jpg", "cat": "interiors", "caption": "مدخل وصالة بتشطيب خشبي فاتح", "caption_en": "Entry and living area in light timber finish"}, {"img": "assets/gallery/g03.jpg", "cat": "site", "caption": "أعمال الواجهات بالرافعات", "caption_en": "Façade works with aerial lifts"}, {"img": "assets/gallery/g04.jpg", "cat": "site", "caption": "تجهيز الموقع وأعمال الرفع", "caption_en": "Site mobilization and lifting works"}, {"img": "assets/gallery/g05.jpg", "cat": "site", "caption": "أعمال الطرق والسفلتة", "caption_en": "Road works and asphalting"}, {"img": "assets/gallery/g06.jpg", "cat": "site", "caption": "تقدّم الأعمال الإنشائية", "caption_en": "Structural works in progress"}, {"img": "assets/gallery/g07.jpg", "cat": "commercial", "caption": "مكتب المبيعات — منطقة الاستقبال", "caption_en": "Sales office — reception area"}, {"img": "assets/gallery/g08.jpg", "cat": "commercial", "caption": "مكتب المبيعات — ركن عرض المخططات", "caption_en": "Sales office — plans display"}, {"img": "assets/gallery/g09.jpg", "cat": "commercial", "caption": "ممر المكتب الخاص بإضاءة مخفية", "caption_en": "Private office corridor with concealed lighting"}, {"img": "assets/gallery/g11.jpg", "cat": "villas", "caption": "فلل البيان — صف الفلل", "caption_en": "Al Bayan villas — the row"}, {"img": "assets/gallery/g12.jpg", "cat": "villas", "caption": "فلل البيان — المدخل", "caption_en": "Al Bayan villas — entrance"}, {"img": "assets/gallery/g15.jpg", "cat": "finish", "caption": "قطع الحجر قبل التركيب", "caption_en": "Stone pieces ready for installation"}, {"img": "assets/gallery/g16.jpg", "cat": "finish", "caption": "أعمال تركيب البلاط", "caption_en": "Tiling works"}, {"img": "assets/gallery/g17.jpg", "cat": "site", "caption": "توريد المواد إلى الموقع", "caption_en": "Material delivery to site"}, {"img": "assets/gallery/g18.jpg", "cat": "finish", "caption": "عيّنات الخشب والتشطيبات", "caption_en": "Wood and finish samples"}, {"img": "assets/gallery/g19.jpg", "cat": "finish", "caption": "أعمال الجبس والتجاويف", "caption_en": "Gypsum works and niches"}, {"img": "assets/gallery/g20.jpg", "cat": "finish", "caption": "مطابقة التصميم في فلل النرجس", "caption_en": "Design check at Al Narjes villas"}];
+let GAL = GAL_DEFAULT.slice(), galFilter = 'all', galShown = 12, lbIndex = 0, lbList = [];
+const GAL_SIZES = ['big', '', '', '', '', 'wide', 'wide', '', '', 'big', '', ''];
+const galEsc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const galCap = g => (GAL_LANG === 'en' && g.caption_en) ? g.caption_en : (g.caption || '');
+const galCat = g => GAL_CATS[g.cat] || '';
+function galCurrent() { return GAL.filter(g => galFilter === 'all' || g.cat === galFilter); }
+function renderGal() {
+  const fb = document.getElementById('galFilters'), grid = document.getElementById('galGrid'), more = document.getElementById('galMore');
+  if (!grid) return;
+  const present = Object.keys(GAL_CATS).filter(k => GAL.some(g => g.cat === k));
+  const chip = (id, label, n) => '<button type="button" class="awh-gf' + (galFilter === id ? ' on' : '') + '" data-gf="' + id + '">' + galEsc(label) + '</button>';
+  fb.innerHTML = chip('all', 'الكل', GAL.length) + present.map(k => chip(k, GAL_CATS[k], GAL.filter(g => g.cat === k).length)).join('');
+  const list = galCurrent();
+  grid.innerHTML = list.slice(0, galShown).map((g, i) => '<figure class="awh-gi ' + GAL_SIZES[i % GAL_SIZES.length] + '" role="button" tabindex="0" data-gi="' + i + '" style="animation-delay:' + ((i % 12) * 70) + 'ms" aria-label="تكبير الصورة: ' + galEsc(galCap(g)) + '">' +
+    '<img src="' + galEsc(g.img) + '" alt="' + galEsc(galCap(g)) + '" loading="lazy">' +
+    '<span class="gc gc1" aria-hidden="true"></span><span class="gc gc2" aria-hidden="true"></span>' +
+    '<span class="gz" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"></path></svg></span>' +
+    '<figcaption><b>' + galEsc(galCat(g)) + '</b><span>' + galEsc(galCap(g)) + '</span></figcaption></figure>').join('');
+  more.style.display = list.length > galShown ? '' : 'none';
+}
+function lbShow(i) {
+  lbIndex = (i + lbList.length) % lbList.length;
+  const g = lbList[lbIndex], img = document.getElementById('lbImg');
+  img.classList.remove('ready');
+  img.onload = () => requestAnimationFrame(() => img.classList.add('ready'));
+  img.src = g.img; img.alt = galCap(g);
+  document.getElementById('lbCount').textContent = String(lbIndex + 1).padStart(2, '0') + ' / ' + String(lbList.length).padStart(2, '0');
+  document.getElementById('lbCat').textContent = galCat(g);
+  document.getElementById('lbText').textContent = galCap(g);
+  const th = document.getElementById('lbThumbs');
+  th.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === lbIndex));
+  const on = th.querySelector('button.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+}
+function lbOpen(i) {
+  lbList = galCurrent();
+  document.getElementById('lbThumbs').innerHTML = lbList.map((g, k) => '<button type="button" data-lt="' + k + '" aria-label="' + galEsc(galCap(g)) + '"><img src="' + galEsc(g.img) + '" alt="" loading="lazy"></button>').join('');
+  const lb = document.getElementById('lb'); lb.classList.add('on'); lb.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden'; lbShow(i); document.getElementById('lbClose').focus();
+}
+function lbClose() { const lb = document.getElementById('lb'); lb.classList.remove('on'); lb.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
+(function () {
+  const grid = document.getElementById('galGrid'); if (!grid) return;
+  document.getElementById('galFilters').addEventListener('click', e => { const b = e.target.closest('[data-gf]'); if (!b) return; galFilter = b.dataset.gf; galShown = 12; renderGal(); });
+  document.getElementById('galMore').addEventListener('click', () => { galShown += 12; renderGal(); });
+  grid.addEventListener('click', e => { const f = e.target.closest('[data-gi]'); if (f) lbOpen(+f.dataset.gi); });
+  grid.addEventListener('keydown', e => { const f = e.target.closest('[data-gi]'); if (f && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); lbOpen(+f.dataset.gi); } });
+  grid.addEventListener('mousemove', e => { const f = e.target.closest('.awh-gi'); if (!f) return; const r = f.getBoundingClientRect(); f.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(3)); f.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3)); });
+  grid.addEventListener('mouseout', e => { const f = e.target.closest('.awh-gi'); if (f && !f.contains(e.relatedTarget)) { f.style.setProperty('--mx', 0); f.style.setProperty('--my', 0); } });
+  const rtl = document.documentElement.dir === 'rtl';
+  document.getElementById('lbPrev').addEventListener('click', () => lbShow(lbIndex - 1));
+  document.getElementById('lbNext').addEventListener('click', () => lbShow(lbIndex + 1));
+  document.getElementById('lbClose').addEventListener('click', lbClose);
+  document.getElementById('lb').addEventListener('click', e => { if (e.target.id === 'lb' || e.target.classList.contains('lb-stage')) lbClose(); });
+  document.getElementById('lbThumbs').addEventListener('click', e => { const b = e.target.closest('[data-lt]'); if (b) lbShow(+b.dataset.lt); });
+  document.addEventListener('keydown', e => {
+    if (!document.getElementById('lb').classList.contains('on')) return;
+    if (e.key === 'Escape') lbClose();
+    else if (e.key === 'ArrowRight') lbShow(lbIndex + (rtl ? -1 : 1));
+    else if (e.key === 'ArrowLeft') lbShow(lbIndex + (rtl ? 1 : -1));
+  });
+  let tx = null;
+  document.getElementById('lb').addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  document.getElementById('lb').addEventListener('touchend', e => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 50) lbShow(lbIndex + ((dx < 0) !== rtl ? 1 : -1)); });
+  renderGal();
+})();
+
+// ================= MOBILE MENU =================
+(function () {
+  const btn = document.getElementById('mnBtn'), menu = document.getElementById('mnav'); if (!btn || !menu) return;
+  const set = open => { document.body.classList.toggle('mn-open', open); btn.setAttribute('aria-expanded', open); menu.setAttribute('aria-hidden', !open); document.body.style.overflow = open ? 'hidden' : ''; };
+  btn.addEventListener('click', () => set(!document.body.classList.contains('mn-open')));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('mn-open')) set(false); });
+  addEventListener('resize', () => { if (innerWidth > 900) set(false); });
+})();
+
+// ================= ABOUT SHOWCASE =================
+(function () {
+  const main = document.getElementById('scMain'), sec = document.getElementById('scSec'), card = document.getElementById('scCard'); if (!main || !sec || !card) return;
+  const P = [
+    { t: 'فلل خاصة – حي البيان', s: 'من الأساسات حتى التسليم', a: 'assets/projects/bayan-1.jpg', b: 'assets/projects/bayan-2.jpg' },
+    { t: 'مشروع الفريدة السكني', s: 'مقاولات عامة · بنية تحتية', a: 'assets/projects/fareeda-1.jpg', b: 'assets/projects/fareeda-2.jpg' },
+    { t: 'فلل خاصة – حي الياسمين', s: 'إنشاء وتشطيبات خارجية', a: 'assets/projects/yasmin-1.jpg', b: 'assets/projects/yasmin-3.jpg' },
+    { t: 'مكتب مبيعات لمطوّر عقاري', s: 'تصميم وتنفيذ وتجهيز', a: 'assets/projects/sales-1.jpg', b: 'assets/projects/sales-2.jpg' }
+  ];
+  const D = 2000, bars = [...document.querySelectorAll('#scBars i')];
+  const ids = ['scNum', 'scTitle', 'scScope'].map(id => document.getElementById(id)); ids.forEach(e => e.classList.add('sc-t'));
+  document.getElementById('scBars').style.setProperty('--o', document.documentElement.dir === 'rtl' ? 'right' : 'left');
+  document.getElementById('scBars').style.setProperty('--d', D + 'ms');
+  P.forEach(p => { [p.a, p.b].forEach(u => { const im = new Image(); im.src = u; }); });
+  let i = 0, timer = null, paused = false;
+  function swap(img, src) {
+    const n = img.cloneNode(); n.removeAttribute('id'); n.src = src; n.classList.add('sc-fade');
+    img.parentNode.insertBefore(n, img.nextSibling);
+    requestAnimationFrame(() => requestAnimationFrame(() => n.classList.add('in')));
+    setTimeout(() => { img.src = src; n.remove(); }, 950);
+  }
+  function bar() { bars.forEach((b, k) => { b.classList.remove('on'); b.classList.toggle('done', k < i); }); void bars[0].offsetWidth; bars[i].classList.add('on'); }
+  function go(k) {
+    i = (k + P.length) % P.length; const p = P[i];
+    swap(main, p.a); swap(sec, p.b); main.alt = p.t;
+    card.classList.add('sw');
+    setTimeout(() => { ids[0].textContent = 'P-0' + (i + 1); ids[1].textContent = p.t; ids[2].textContent = p.s; card.classList.remove('sw'); }, 450);
+    bar();
+  }
+  function tick() { clearTimeout(timer); timer = setTimeout(() => { if (!paused && !document.hidden) go(i + 1); tick(); }, D); }
+  const box = main.parentNode;
+  const barsEl = document.getElementById('scBars');
+  box.addEventListener('mouseenter', () => { paused = true; clearTimeout(timer); barsEl.classList.add('hold'); });
+  box.addEventListener('mouseleave', () => { paused = false; barsEl.classList.remove('hold'); bar(); tick(); });
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { sec.src = P[0].b; bar(); tick(); }
+})();
+
+// ================= LIVE DATA (Supabase) =================
+(function () {
+  const CFG = window.AWH_CONFIG || {};
+  const ok = CFG.supabaseUrl && !/YOUR_/.test(CFG.supabaseUrl) && window.supabase && window.supabase.createClient;
+  const sb = ok ? window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey) : null;
+  const digits = v => String(v || '').replace(/\D/g, '');
+  const intl = v => { let d = digits(v); if (d.startsWith('00')) d = d.slice(2); if (d.startsWith('0')) d = '966' + d.slice(1); return d; };
+  const pretty = v => { const d = digits(v); return d.length === 10 ? d.slice(0, 3) + ' ' + d.slice(3, 6) + ' ' + d.slice(6) : String(v || ''); };
+  let waNumber = '966592361009';
+
+  function applySettings(rows) {
+    const S = {}; rows.forEach(r => { S[r.key] = r.value; });
+    if (S.whatsapp) waNumber = intl(S.whatsapp);
+    document.querySelectorAll('[data-k]').forEach(el => {
+      const k = el.dataset.k, v = S[k];
+      if (v == null || v === '') return;
+      if (k === 'phone1' || k === 'phone2') { el.href = 'tel:+' + intl(v); el.textContent = pretty(v); }
+      else if (k === 'whatsapp') el.href = 'https://wa.me/' + intl(v);
+      else if (k === 'email') { el.href = 'mailto:' + v; if (el.textContent.includes('@')) el.textContent = v; }
+      else if (k === 'address') el.textContent = v;
+      else if (k === 'instagram' || k === 'x' || k === 'tiktok') el.href = v;
+      else if (k.startsWith('stat_')) { const n = parseInt(digits(v), 10); if (!isNaN(n)) { el.dataset.count = n; if (el.dataset.done) el.textContent = (el.dataset.prefix || '') + n.toLocaleString('en-US'); } }
+    });
+  }
+
+  const CAT = { res: 'سكني', com: 'تجاري' };
+  function applyProjects(rows) {
+    if (!rows.length) return;
+    P.length = 0;
+    rows.forEach((r, i) => {
+      const im = (r.images || []).filter(Boolean);
+      const a = im[0] || 'assets/logo-mark.png';
+      P.push({ k: r.category, num: 'PROJECT ' + String(i + 1).padStart(2, '0'), cat: CAT[r.category] || '', title: r.title, loc: r.location, scope: r.scope, hl: r.highlight || CAT[r.category] || '', desc: r.description, img: a, img2: im[1] || a, img3: im[2] || im[1] || a, alt: r.title });
+    });
+    renderProj();
+  }
+
+  function applyPartners(rows) {
+    if (!rows.length) return;
+    const track = document.querySelector('.awh-marq'); if (!track) return;
+    const esc = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    let list = rows.slice(); while (list.length < 10) list = list.concat(rows);
+    const tile = (p, hide) => '<div class="awh-card" style="flex: none; width: 250px; height: 160px; border: 1px solid rgba(201,154,61,.35); border-radius: 18px; background: #F4F1EA; display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box"><img src="' + esc(p.logo_url) + '" alt="' + (hide ? '' : esc(p.name)) + '" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain"></div>';
+    const sets = track.children;
+    if (sets.length >= 2) { sets[0].innerHTML = list.map(p => tile(p, false)).join(''); sets[1].innerHTML = list.map(p => tile(p, true)).join(''); }
+  }
+
+  async function load() {
+    if (!sb) return;
+    try {
+      const [st, pr, pa, ga] = await Promise.all([
+        sb.from('settings').select('key,value'),
+        sb.from('projects').select('*').eq('published', true).order('sort_order').order('created_at'),
+        sb.from('partners').select('*').order('sort_order').order('created_at'),
+        sb.from('gallery').select('*').order('sort_order').order('created_at')
+      ]);
+      if (!st.error && st.data) applySettings(st.data);
+      if (!pr.error && pr.data) applyProjects(pr.data);
+      if (!pa.error && pa.data) applyPartners(pa.data);
+      if (ga && !ga.error && ga.data && ga.data.length) { GAL = ga.data.map(r => ({ img: r.image_url, cat: r.category, caption: r.caption, caption_en: r.caption_en })); galShown = 12; renderGal(); }
+    } catch (e) { console.warn('live data unavailable', e); }
+  }
+  load();
+
+  // ---- quote form ----
+  const form = document.getElementById('quoteForm'), btn = document.getElementById('quoteBtn'), msg = document.getElementById('quoteMsg');
+  function say(text, good) { msg.style.display = 'block'; msg.style.color = good ? '#E2BC6E' : '#F2A5A5'; msg.textContent = text; }
+  function viaWhatsApp(d) {
+    const t = 'طلب عرض سعر\nالاسم: ' + d.name + '\nالجوال: ' + d.phone + '\nنوع المشروع: ' + d.project_type + '\nالمدينة: ' + (d.city || '-') + '\nالتفاصيل: ' + (d.details || '-');
+    window.open('https://wa.me/' + waNumber + '?text=' + encodeURIComponent(t), '_blank', 'noopener');
+  }
+  if (form) form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = new FormData(form);
+    const d = { name: String(f.get('name') || '').trim(), phone: String(f.get('phone') || '').trim(), project_type: String(f.get('project_type') || ''), city: String(f.get('city') || '').trim(), details: String(f.get('details') || '').trim() };
+    if (d.name.length < 2) return say('فضلاً اكتب اسمك.', false);
+    if (digits(d.phone).length < 9) return say('فضلاً اكتب رقم جوال صحيح.', false);
+    btn.disabled = true; btn.style.opacity = '.6'; btn.textContent = 'جارٍ الإرسال…';
+    try {
+      if (!sb) { viaWhatsApp(d); say('فتحنا لك واتساب برسالة جاهزة، أرسلها وبنتواصل معك.', true); form.reset(); return; }
+      const { error } = await sb.from('quote_requests').insert(d);
+      if (error) throw error;
+      say('تم استلام طلبك بنجاح ✓ سيتواصل معك فريقنا قريباً.', true); form.reset();
+    } catch (err) {
+      console.warn(err); viaWhatsApp(d); say('تعذّر الإرسال الآن، فتحنا لك واتساب برسالة جاهزة بدلاً من ذلك.', false);
+    } finally { btn.disabled = false; btn.style.opacity = '1'; btn.textContent = 'أرسل الطلب'; }
+  });
+})();
 </script>
 </body>
 </html>
