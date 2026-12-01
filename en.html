@@ -786,6 +786,7 @@ Built to the Saudi Building Code and aligned with Vision 2030
 <select name="project_type" style="height: 52px; border-radius: 12px; border: 1px solid rgba(244,241,234,.18); background: #0B1F3B; padding: 0 16px; font-size: 16px; color: #F4F1EA"><option>General Contracting</option><option>Fit-Out &amp; Finishing</option><option>Renovation &amp; Remodeling</option><option>MEP Works</option><option>External Works</option><option>Turnkey</option></select></label>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: rgba(244,241,234,.72)">City
 <input type="text" name="city" maxlength="60" placeholder="Project city" style="height: 52px; border-radius: 12px; border: 1px solid rgba(244,241,234,.18); background: #0B1F3B; padding: 0 16px; font-size: 16px; color: #F4F1EA"></label>
+<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0">
 <label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: rgba(244,241,234,.72)">Project Details
 <textarea name="details" maxlength="2000" rows="5" placeholder="Area, location, expected start date…" style="border-radius: 12px; border: 1px solid rgba(244,241,234,.18); background: #0B1F3B; padding: 14px 16px; font-size: 16px; color: #F4F1EA; resize: vertical"></textarea></label>
 <button type="submit" id="quoteBtn" style="grid-column: 1 / -1; height: 58px; border: none; border-radius: 999px; background: #C99A3D; color: #0B1F3B; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 17px; cursor: pointer">Send Request</button>
@@ -854,8 +855,7 @@ Built to the Saudi Building Code and aligned with Vision 2030
 </figure>
 <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Next"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
 </div>
-<script src="config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!--scripts-->
 <script>
 
 const S = [
@@ -1062,9 +1062,8 @@ function lbClose() { const lb = document.getElementById('lb'); lb.classList.remo
 
 // ================= LIVE DATA (Supabase) =================
 (function () {
-  const CFG = window.AWH_CONFIG || {};
-  const ok = CFG.supabaseUrl && !/YOUR_/.test(CFG.supabaseUrl) && window.supabase && window.supabase.createClient;
-  const sb = ok ? window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey) : null;
+  const API = location.protocol.startsWith('http') && !/github\.io$/.test(location.hostname);
+  let apiOk = false;
   const digits = v => String(v || '').replace(/\D/g, '');
   const intl = v => { let d = digits(v); if (d.startsWith('00')) d = d.slice(2); if (d.startsWith('0')) d = '966' + d.slice(1); return d; };
   const pretty = v => { const d = digits(v); return d.length === 10 ? d.slice(0, 3) + ' ' + d.slice(3, 6) + ' ' + d.slice(6) : String(v || ''); };
@@ -1108,18 +1107,15 @@ function lbClose() { const lb = document.getElementById('lb'); lb.classList.remo
   }
 
   async function load() {
-    if (!sb) return;
+    if (!API) return;
     try {
-      const [st, pr, pa, ga] = await Promise.all([
-        sb.from('settings').select('key,value'),
-        sb.from('projects').select('*').eq('published', true).order('sort_order').order('created_at'),
-        sb.from('partners').select('*').order('sort_order').order('created_at'),
-        sb.from('gallery').select('*').order('sort_order').order('created_at')
-      ]);
-      if (!st.error && st.data) applySettings(st.data);
-      if (!pr.error && pr.data) applyProjects(pr.data);
-      if (!pa.error && pa.data) applyPartners(pa.data);
-      if (ga && !ga.error && ga.data && ga.data.length) { GAL = ga.data.map(r => ({ img: r.image_url, cat: r.category, caption: r.caption, caption_en: r.caption_en })); galShown = 12; renderGal(); }
+      const r = await fetch('/api/public', { headers: { accept: 'application/json' } });
+      if (!r.ok || !(r.headers.get('content-type') || '').includes('application/json')) return;
+      const d = await r.json(); apiOk = true;
+      if (d.settings) applySettings(Object.keys(d.settings).map(k => ({ key: k, value: d.settings[k] })));
+      if (d.projects) applyProjects(d.projects);
+      if (d.partners) applyPartners(d.partners);
+      if (d.gallery && d.gallery.length && typeof renderGal === 'function') { GAL = d.gallery.map(x => ({ img: x.image_url, cat: x.category, caption: x.caption, caption_en: x.caption_en })); galShown = 12; renderGal(); }
     } catch (e) { console.warn('live data unavailable', e); }
   }
   load();
@@ -1139,9 +1135,10 @@ function lbClose() { const lb = document.getElementById('lb'); lb.classList.remo
     if (digits(d.phone).length < 9) return say('Please enter a valid mobile number.', false);
     btn.disabled = true; btn.style.opacity = '.6'; btn.textContent = 'Sending…';
     try {
-      if (!sb) { viaWhatsApp(d); say('We’ve opened WhatsApp with a ready message — send it and we’ll be in touch.', true); form.reset(); return; }
-      const { error } = await sb.from('quote_requests').insert(d);
-      if (error) throw error;
+      if (!API) { viaWhatsApp(d); say('We’ve opened WhatsApp with a ready message — send it and we’ll be in touch.', true); form.reset(); return; }
+      d.website = String(f.get('website') || '');
+      const r = await fetch('/api/quote', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
       say('Your request has been received ✓ Our team will contact you shortly.', true); form.reset();
     } catch (err) {
       console.warn(err); viaWhatsApp(d); say('We couldn’t send it right now, so we’ve opened WhatsApp with a ready message instead.', false);

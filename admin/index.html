@@ -119,6 +119,15 @@ select.st-select{width:auto;padding:7px 12px;border-radius:999px;font-size:13px}
 .drop{border:1.5px dashed rgba(201,154,61,.45);border-radius:14px;padding:18px;text-align:center;color:var(--mut);font-size:13px;cursor:pointer;position:relative}
 .drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .en-box{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:rgba(244,241,234,.02)}.en-box summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--gold2)}
+.sw-card{padding:26px;margin-bottom:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;border-width:1.5px}
+.sw-card.on{border-color:rgba(111,207,151,.45)}.sw-card.off{border-color:rgba(229,123,123,.55);background:linear-gradient(150deg,rgba(229,123,123,.08),var(--panel))}
+.sw-dot{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600}.sw-dot:before{content:'';width:10px;height:10px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 20%,transparent)}
+.switch{position:relative;width:74px;height:40px;flex:none;border-radius:999px;border:0;background:rgba(244,241,234,.18);cursor:pointer;transition:background .3s}
+.switch[aria-checked=true]{background:var(--green)}.switch span{position:absolute;top:4px;right:4px;width:32px;height:32px;border-radius:50%;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.35);transition:right .3s cubic-bezier(.2,.8,.2,1)}
+.switch[aria-checked=true] span{right:38px}.switch:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.site-chip{display:flex;align-items:center;gap:8px;margin:0 6px 12px;padding:9px 12px;border-radius:12px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid transparent;background:transparent;font-family:inherit;width:calc(100% - 12px)}
+.site-chip.on{color:var(--green);background:rgba(111,207,151,.08);border-color:rgba(111,207,151,.25)}.site-chip.off{color:var(--red);background:rgba(229,123,123,.1);border-color:rgba(229,123,123,.35)}
+.site-chip:before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
 .check{flex-direction:row;align-items:center;gap:10px;font-size:14px;color:var(--ivory)}
 .check input{width:20px;height:20px;accent-color:var(--gold)}
 /* modal & toast */
@@ -149,6 +158,7 @@ select.st-select{width:auto;padding:7px 12px;border-radius:999px;font-size:13px}
  .nav button{width:auto;white-space:nowrap;padding:10px 14px}
  .nav button.on:before{display:none}
  .side-foot{flex-direction:row;border-top:0;padding-top:8px}
+ .site-chip{width:auto;margin:0 0 10px}
  main{padding:22px 16px 50px}
  .form-grid{grid-template-columns:1fr}
 }
@@ -176,13 +186,14 @@ select.st-select{width:auto;padding:7px 12px;border-radius:999px;font-size:13px}
 <div id="app" class="hidden">
 <aside>
 <div class="brand"><img src="../assets/logo-mark.png" alt=""><div><b>APEX <span style="color:var(--gold)">WAVE</span> HORIZON</b><small>لوحة التحكم</small></div></div>
+<button type="button" class="site-chip on" id="siteChip" data-go="settings">الموقع شغّال</button>
 <nav class="nav" id="nav" aria-label="أقسام لوحة التحكم">
 <button data-page="overview"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>نظرة عامة</button>
 <button data-page="requests"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 4h16v12H5.2L4 17.2z"/><path d="M8 9h8M8 12h5"/></svg>طلبات عروض الأسعار<span class="badge hidden" id="newBadge">0</span></button>
 <button data-page="projects"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-5h6v5M9 10h.01M15 10h.01"/></svg>المشاريع</button>
 <button data-page="partners"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 10l4-4 4 1.5"/><path d="M22 10l-4-4-6 2-3 3a1.4 1.4 0 0 0 2 2l2.5-1.5"/><path d="M5 9.5l-1 1 6 6a1.4 1.4 0 0 0 2-2"/><path d="M12.5 13l2 2a1.4 1.4 0 0 0 2-2l-3-3"/></svg>الشركاء</button>
 <button data-page="gallery"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>معرض الصور</button>
-<button data-page="settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>بيانات التواصل والأرقام</button>
+<button data-page="settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>الإعدادات والتواصل</button>
 </nav>
 <div class="side-foot">
 <a href="../" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>عرض الموقع</a>
@@ -190,7 +201,7 @@ select.st-select{width:auto;padding:7px 12px;border-radius:999px;font-size:13px}
 </div>
 </aside>
 <main>
-<div id="demoBar" class="demo-bar hidden">وضع تجريبي: اللوحة تشتغل ببيانات تجريبية في متصفحك فقط وما تنحفظ. لتشغيلها فعلياً اربطها بـ Supabase من ملف <b dir="ltr">config.js</b> (الخطوات في دليل الإطلاق).</div>
+<div id="demoBar" class="demo-bar hidden">وضع تجريبي: اللوحة تشتغل ببيانات تجريبية في متصفحك فقط وما تنحفظ. تشتغل فعلياً بعد رفع الموقع على Cloudflare Pages وربط قاعدة البيانات (الخطوات في دليل الإطلاق).</div>
 <div class="topbar">
 <div><h1 id="pageTitle">نظرة عامة</h1><p id="pageSub"></p></div>
 <div class="user-chip"><span id="userEmail" dir="ltr">admin</span><span class="av" id="userAv">A</span></div>
@@ -202,8 +213,6 @@ select.st-select{width:auto;padding:7px 12px;border-radius:999px;font-size:13px}
 <div id="modalRoot"></div>
 <div id="toasts" aria-live="polite"></div>
 
-<script src="../config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function () {
 'use strict';
@@ -211,7 +220,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const digits = v => String(v || '').replace(/\D/g, '');
 const intl = v => { let d = digits(v); if (d.startsWith('00')) d = d.slice(2); if (d.startsWith('0')) d = '966' + d.slice(1); return d; };
-const src = u => !u ? '' : (/^(https?:|blob:|data:)/.test(u) ? u : '../' + u);
+const src = u => !u ? '' : (/^(https?:|blob:|data:|\/)/.test(u) ? u : '../' + u);
 const fmtDate = d => { try { return new Date(d).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', { year: 'numeric', month: 'short', day: 'numeric' }); } catch (e) { return String(d).slice(0, 10); } };
 const fmtTime = d => { try { return new Date(d).toLocaleTimeString('ar-SA-u-nu-latn', { hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } };
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
@@ -225,12 +234,19 @@ function toast(msg, err) {
 }
 
 /* ---------------- data layer ---------------- */
-const CFG = window.AWH_CONFIG || {};
-const LIVE = !!(CFG.supabaseUrl && !/YOUR_/.test(CFG.supabaseUrl) && window.supabase && window.supabase.createClient);
-const sb = LIVE ? window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey) : null;
+let LIVE = false;
+async function req(path, opts = {}) {
+  const o = Object.assign({ credentials: 'same-origin', headers: {} }, opts);
+  if (o.body && !(o.body instanceof FormData)) { o.headers['content-type'] = 'application/json'; o.body = JSON.stringify(o.body); }
+  const r = await fetch('/api/' + path, o);
+  let data = null; try { data = await r.json(); } catch (e) { /* not json */ }
+  if (r.status === 401 && path !== 'login' && path !== 'me') { showLogin('انتهت الجلسة، سجّل دخولك من جديد.'); throw new Error('انتهت الجلسة'); }
+  if (!r.ok) throw new Error((data && data.error) || ('HTTP ' + r.status));
+  return data;
+}
 
 const SEED = {
-  settings: { phone1: '0559407770', phone2: '0592361009', whatsapp: '0559407770', email: 'info@apexw.sa', address: 'الرياض، حي العليا', address_en: 'Al Olaya, Riyadh', instagram: 'https://www.instagram.com/apex.wave.horizon', x: 'https://x.com/Apexwavehorizon', tiktok: 'https://www.tiktok.com/@apex.wave.horizon', stat_projects: '45', stat_years: '7', stat_area: '32541' },
+  settings: { phone1: '0559407770', phone2: '0592361009', whatsapp: '0559407770', email: 'info@apexw.sa', address: 'الرياض، حي العليا', address_en: 'Al Olaya, Riyadh', instagram: 'https://www.instagram.com/apex.wave.horizon', x: 'https://x.com/Apexwavehorizon', tiktok: 'https://www.tiktok.com/@apex.wave.horizon', stat_projects: '45', stat_years: '7', stat_area: '32541', site_enabled: '1', maintenance_msg: 'نعمل حالياً على تحديث الموقع لنقدّم لكم تجربة أفضل. سنعود قريباً.', maintenance_msg_en: 'We are updating our website to serve you better. We will be back shortly.' },
   projects: [
     ['مشروع الشركة الوطنية للإسكان', 'res', 'الدمام', 'مقاولات عامة · بنية تحتية', '760 وحدة سكنية', 'مشروع إسكان متكامل يضم 760 وحدة سكنية حديثة.', 'fareeda'],
     ['مكتب مبيعات لمطوّر عقاري', 'com', 'المملكة العربية السعودية', 'تصميم وتنفيذ وتجهيز', 'تجهيز تجاري', 'مقر عصري لعرض المشاريع واستقبال العملاء.', 'sales'],
@@ -259,46 +275,41 @@ const api = {
       const rows = demo[table].slice();
       return table === 'quote_requests' ? rows.sort((a, b) => b.created_at.localeCompare(a.created_at)) : rows.sort((a, b) => a.sort_order - b.sort_order);
     }
-    let q = sb.from(table).select('*');
-    q = table === 'quote_requests' ? q.order('created_at', { ascending: false }) : q.order('sort_order').order('created_at');
-    const { data, error } = await q; if (error) throw error; return data;
+    return req('admin/' + table);
   },
   async insert(table, row) {
     if (!LIVE) { const r = Object.assign({ id: uid(), created_at: new Date().toISOString() }, row); demo[table].push(r); return r; }
-    const { data, error } = await sb.from(table).insert(row).select().single(); if (error) throw error; return data;
+    return req('admin/' + table, { method: 'POST', body: row });
   },
   async update(table, id, patch) {
     if (!LIVE) { const r = demo[table].find(x => x.id === id); Object.assign(r, patch); return r; }
-    const { error } = await sb.from(table).update(patch).eq('id', id); if (error) throw error;
+    return req('admin/' + table + '/' + encodeURIComponent(id), { method: 'PATCH', body: patch });
   },
   async remove(table, id) {
     if (!LIVE) { demo[table] = demo[table].filter(x => x.id !== id); return; }
-    const { error } = await sb.from(table).delete().eq('id', id); if (error) throw error;
+    return req('admin/' + table + '/' + encodeURIComponent(id), { method: 'DELETE' });
   },
   async getSettings() {
     if (!LIVE) return Object.assign({}, demo.settings);
-    const { data, error } = await sb.from('settings').select('key,value'); if (error) throw error;
-    const o = {}; data.forEach(r => { o[r.key] = r.value; }); return o;
+    return req('admin/settings');
   },
   async saveSettings(obj) {
     if (!LIVE) { Object.assign(demo.settings, obj); return; }
-    const rows = Object.keys(obj).map(k => ({ key: k, value: obj[k], updated_at: new Date().toISOString() }));
-    const { error } = await sb.from('settings').upsert(rows, { onConflict: 'key' }); if (error) throw error;
+    return req('admin/settings', { method: 'PUT', body: obj });
   },
   async upload(file, folder) {
     const blob = await compress(file);
     if (!LIVE) return URL.createObjectURL(blob);
-    const ext = blob.type === 'image/png' ? 'png' : blob.type === 'image/webp' ? 'webp' : blob.type === 'image/svg+xml' ? 'svg' : 'jpg';
-    const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-    const { error } = await sb.storage.from('media').upload(path, blob, { contentType: blob.type, cacheControl: '31536000', upsert: false });
-    if (error) throw error;
-    return sb.storage.from('media').getPublicUrl(path).data.publicUrl;
+    const fd = new FormData();
+    const ext = blob.type === 'image/png' ? 'png' : blob.type === 'image/webp' ? 'webp' : blob.type === 'image/svg+xml' ? 'svg' : blob.type === 'image/gif' ? 'gif' : 'jpg';
+    fd.append('file', blob, 'upload.' + ext); fd.append('folder', folder);
+    const r = await req('admin/upload', { method: 'POST', body: fd });
+    return r.url;
   },
   async removeFiles(urls) {
     if (!LIVE) return;
-    const marker = '/storage/v1/object/public/media/';
-    const paths = (urls || []).filter(u => u && u.includes(marker)).map(u => decodeURIComponent(u.split(marker)[1]));
-    if (paths.length) { try { await sb.storage.from('media').remove(paths); } catch (e) { /* ignore */ } }
+    const list = (urls || []).filter(u => u && u.startsWith('/media/'));
+    if (list.length) { try { await req('admin/media-delete', { method: 'POST', body: { urls: list } }); } catch (e) { /* ignore */ } }
   }
 };
 
@@ -346,7 +357,7 @@ const PAGES = {
   projects: { title: 'المشاريع', sub: 'المشاريع المعروضة في قسم «أعمالنا» بالموقع.', render: renderProjects },
   partners: { title: 'الشركاء', sub: 'الشعارات اللي تظهر في شريط «شركاؤنا في النجاح».', render: renderPartners },
   gallery: { title: 'معرض الصور', sub: 'كل الصور اللي تظهر في قسم «معرض الصور» بالموقع.', render: renderGallery },
-  settings: { title: 'بيانات التواصل والأرقام', sub: 'الجوالات والإيميل والحسابات والأرقام اللي تظهر في الموقع.', render: renderSettings }
+  settings: { title: 'الإعدادات والتواصل', sub: 'تشغيل وإطفاء الموقع، والجوالات والإيميل والحسابات والأرقام.', render: renderSettings }
 };
 const ICON = {
   inbox: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h16v12H5.2L4 17.2z"/><path d="M8 9h8M8 12h5"/></svg>',
@@ -367,8 +378,11 @@ function go(page) {
   $('#pageTitle').textContent = PAGES[page].title; $('#pageSub').textContent = PAGES[page].sub;
   $('#view').innerHTML = '<div class="loading"><span class="spinner"></span>جارٍ التحميل…</div>';
   try { history.replaceState(null, '', '#' + page); } catch (e) {}
+  refreshBadge();
   PAGES[page].render().catch(err => { console.error(err); $('#view').innerHTML = `<div class="card empty">تعذّر تحميل البيانات: ${esc(err.message || err)}</div>`; });
 }
+function setSiteChip(on) { const c = $('#siteChip'); if (!c) return; c.classList.toggle('on', on); c.classList.toggle('off', !on); c.textContent = on ? 'الموقع شغّال' : 'الموقع مطفي'; }
+async function refreshSiteChip() { try { const s = await api.getSettings(); setSiteChip(s.site_enabled !== '0'); } catch (e) {} }
 async function refreshBadge() {
   try { const rows = await api.list('quote_requests'); state.cache.requests = rows; const n = rows.filter(r => r.status === 'new').length; const b = $('#newBadge'); b.textContent = n; b.classList.toggle('hidden', !n); } catch (e) {}
 }
@@ -606,7 +620,20 @@ function galleryForm(g) {
 async function renderSettings() {
   const s = await api.getSettings();
   const f = (k, label, extra = '') => `<label>${label}<input name="${k}" value="${esc(s[k] || '')}" ${extra}></label>`;
-  $('#view').innerHTML = `<form id="setForm" novalidate>
+  const on = s.site_enabled !== '0';
+  $('#view').innerHTML = `
+  <div class="card sw-card ${on ? 'on' : 'off'}" id="swCard">
+    <div style="display:flex;flex-direction:column;gap:8px;min-width:0;flex:1 1 320px">
+      <h2 style="font-size:20px">حالة الموقع</h2>
+      <span class="sw-dot" id="swState" style="color:${on ? 'var(--green)' : 'var(--red)'}">${on ? 'الموقع شغّال ويشوفه الزوار' : 'الموقع مطفي — الزوار يشوفون صفحة «نعود قريباً»'}</span>
+      <p style="margin:0;color:var(--mut);font-size:13px;line-height:1.8">لما تطفيه، الزوار يشوفون صفحة صيانة فيها الشعار ورقم الواتساب. أنت كمشرف (وأنت مسجّل دخول) تقدر تشوف الموقع وتجرّبه عادي. لوحة التحكم ونموذج الطلبات يشتغلون دايم.</p>
+    </div>
+    <button type="button" class="switch" id="siteSwitch" role="switch" aria-checked="${on}" aria-label="تشغيل أو إطفاء الموقع"><span></span></button>
+  </div>
+  <form id="setForm" novalidate>
+  <div class="card set-group"><h2>رسالة صفحة الصيانة</h2><p class="hint">تظهر للزوار لما يكون الموقع مطفي.</p>
+    <div class="form-grid"><label class="full">الرسالة بالعربي<textarea name="maintenance_msg" rows="2" maxlength="300">${esc(s.maintenance_msg || '')}</textarea></label>
+    <label class="full">الرسالة بالإنجليزي<textarea name="maintenance_msg_en" dir="ltr" rows="2" maxlength="300">${esc(s.maintenance_msg_en || '')}</textarea></label></div></div>
   <div class="card set-group"><h2>التواصل</h2><p class="hint">تظهر في قسم «تواصل معنا» والفوتر وزر الواتساب.</p>
     <div class="form-grid">${f('phone1', 'الجوال الأول', 'dir="ltr" inputmode="tel"')}${f('phone2', 'الجوال الثاني', 'dir="ltr" inputmode="tel"')}${f('whatsapp', 'رقم الواتساب', 'dir="ltr" inputmode="tel"')}${f('email', 'البريد الإلكتروني', 'dir="ltr" type="email"')}<label>العنوان<input name="address" value="${esc(s.address || '')}"></label><label>العنوان بالإنجليزي<input name="address_en" dir="ltr" value="${esc(s.address_en || '')}" placeholder="Al Olaya, Riyadh"></label></div></div>
   <div class="card set-group"><h2>حسابات التواصل الاجتماعي</h2><p class="hint">الرابط الكامل لكل حساب.</p>
@@ -615,6 +642,12 @@ async function renderSettings() {
     <div class="form-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">${f('stat_projects', 'مشروع منجز', 'inputmode="numeric" dir="ltr"')}${f('stat_years', 'سنوات الخبرة', 'inputmode="numeric" dir="ltr"')}${f('stat_area', 'م² منفّذة', 'inputmode="numeric" dir="ltr"')}</div></div>
   <div style="position:sticky;bottom:16px;display:flex;justify-content:flex-start"><button class="btn btn-gold" type="submit" id="setSave" style="min-height:50px;padding:0 34px;box-shadow:0 12px 30px rgba(0,0,0,.35)">حفظ التغييرات</button></div>
   </form>`;
+  $('#siteSwitch').addEventListener('click', async () => {
+    const turningOn = $('#siteSwitch').getAttribute('aria-checked') !== 'true';
+    if (!turningOn && !(await confirmBox('إطفاء الموقع', 'الزوار بيشوفون صفحة «نعود قريباً» بدل الموقع لين ترجع تشغّله. أنت كمشرف بتقدر تشوفه عادي.', 'إطفاء الموقع'))) return;
+    try { await api.saveSettings({ site_enabled: turningOn ? '1' : '0' }); toast(turningOn ? 'تم تشغيل الموقع ✓' : 'تم إطفاء الموقع — الزوار يشوفون صفحة الصيانة'); setSiteChip(turningOn); renderSettings(); }
+    catch (err) { toast('تعذّر التغيير: ' + err.message, true); }
+  });
   $('#setForm').addEventListener('submit', async e => {
     e.preventDefault(); const fd = new FormData(e.target); const obj = {}; fd.forEach((v, k) => { obj[k] = String(v).trim(); });
     const btn = $('#setSave'); btn.disabled = true;
@@ -659,32 +692,33 @@ function showApp(email) {
   $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
   $('#userEmail').textContent = email || 'admin'; $('#userAv').textContent = (email || 'A')[0].toUpperCase();
   $('#demoBar').classList.toggle('hidden', LIVE);
-  const start = (location.hash || '').slice(1); go(PAGES[start] ? start : 'overview'); refreshBadge();
+  const start = (location.hash || '').slice(1); go(PAGES[start] ? start : 'overview'); refreshBadge(); refreshSiteChip();
 }
 function showLogin(msg) {
   $('#app').classList.add('hidden'); $('#login').classList.remove('hidden');
   const er = $('#loginErr'); if (msg) { er.textContent = msg; er.classList.remove('hidden'); } else er.classList.add('hidden');
 }
-async function checkAdmin(session) {
-  if (!session) return showLogin();
-  const { data, error } = await sb.rpc('is_admin');
-  if (error || !data) { await sb.auth.signOut(); return showLogin('هذا الحساب ما عنده صلاحية مشرف. تواصل مع مسؤول الموقع.'); }
-  showApp(session.user.email);
-}
 $('#loginForm').addEventListener('submit', async e => {
   e.preventDefault(); if (!LIVE) return showApp('demo@apexw.sa');
   const f = new FormData(e.target), btn = $('#loginBtn'); btn.disabled = true; btn.innerHTML = '<span class="spinner" style="width:18px;height:18px"></span>';
-  const { data, error } = await sb.auth.signInWithPassword({ email: String(f.get('email')).trim(), password: String(f.get('password')) });
-  btn.disabled = false; btn.textContent = 'دخول';
-  if (error) return showLogin(error.message === 'Invalid login credentials' ? 'البريد أو كلمة المرور غير صحيحة.' : 'تعذّر الدخول: ' + error.message);
-  checkAdmin(data.session);
+  try {
+    const r = await req('login', { method: 'POST', body: { email: String(f.get('email')).trim(), password: String(f.get('password')) } });
+    showApp(r.email);
+  } catch (err) {
+    showLogin(/Invalid/.test(err.message) ? 'البريد أو كلمة المرور غير صحيحة.' : /Too many/.test(err.message) ? 'محاولات كثيرة. انتظر 15 دقيقة وحاول مرة ثانية.' : 'تعذّر الدخول: ' + err.message);
+  } finally { btn.disabled = false; btn.textContent = 'دخول'; }
 });
-$('#logoutBtn').addEventListener('click', async () => { if (LIVE) await sb.auth.signOut(); showLogin(); });
+$('#logoutBtn').addEventListener('click', async () => { if (LIVE) { try { await req('logout', { method: 'POST' }); } catch (e) {} } showLogin(); });
 
 (async function boot() {
-  if (!LIVE) return showApp('demo@apexw.sa');
-  const { data } = await sb.auth.getSession();
-  await checkAdmin(data.session);
+  try {
+    const r = await fetch('/api/me', { credentials: 'same-origin' });
+    const ct = r.headers.get('content-type') || '';
+    if (!ct.includes('application/json')) throw new Error('no api');
+    LIVE = true;
+    if (r.ok) { const d = await r.json(); return showApp(d.email); }
+    return showLogin();
+  } catch (e) { LIVE = false; showApp('demo@apexw.sa'); }
 })();
 })();
 </script>
