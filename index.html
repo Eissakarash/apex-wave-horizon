@@ -1154,7 +1154,7 @@ function lbClose() { const lb = document.getElementById('lb'); lb.classList.remo
     document.querySelectorAll('[data-k]').forEach(el => {
       const k = el.dataset.k, v = S[k];
       if (v == null || v === '') return;
-      if (k === 'phone1' || k === 'phone2') { el.href = 'tel:+' + intl(v); el.textContent = pretty(v); }
+      if (k === 'phone1' || k === 'phone2') { el.href = 'tel:+' + intl(v); const t = el.querySelector('span[dir]'); if (t) t.textContent = pretty(v); else { el.dir = 'ltr'; el.textContent = pretty(v); } }
       else if (k === 'whatsapp') el.href = 'https://wa.me/' + intl(v);
       else if (k === 'email') { el.href = 'mailto:' + v; if (el.textContent.includes('@')) el.textContent = v; }
       else if (k === 'address') el.textContent = v;
