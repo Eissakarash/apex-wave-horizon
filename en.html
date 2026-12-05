@@ -969,9 +969,23 @@ document.addEventListener('click', e => {
 renderSvc(); renderProj();
 // intro
 const intro = document.getElementById('intro');
-function closeIntro() { if (intro.classList.contains('gone')) return; intro.classList.add('gone'); document.body.style.overflow = ''; window.scrollTo(0, 0); }
-document.body.style.overflow = 'hidden';
-setTimeout(closeIntro, 9000);
+// lock the page while the intro plays (iOS ignores overflow:hidden on body, so block the gestures too)
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.scrollTo(0, 0);
+const introBlock = e => { e.preventDefault(); closeIntro(); };   // a swipe / wheel on the intro simply skips it
+const introKeys = e => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'End', 'Home'].includes(e.key)) { e.preventDefault(); closeIntro(); } };
+function closeIntro() {
+  if (intro.classList.contains('gone')) return;
+  intro.classList.add('gone');
+  document.documentElement.style.overflow = ''; document.body.style.overflow = '';
+  window.removeEventListener('wheel', introBlock); window.removeEventListener('touchmove', introBlock); window.removeEventListener('keydown', introKeys);
+  clearTimeout(introTimer);
+}
+document.documentElement.style.overflow = 'hidden'; document.body.style.overflow = 'hidden';
+window.addEventListener('wheel', introBlock, { passive: false });
+window.addEventListener('touchmove', introBlock, { passive: false });
+window.addEventListener('keydown', introKeys);
+const introTimer = setTimeout(closeIntro, 9000);
 // scroll spy
 const ids = ['top', 'about', 'vision', 'services', 'process', 'standards', 'projects', 'reality', 'why', 'partners', 'contact'];
 const side = ['top', 'about', 'services', 'projects', 'partners', 'contact'];
