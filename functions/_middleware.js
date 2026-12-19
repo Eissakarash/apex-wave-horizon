@@ -25,6 +25,7 @@ function page(S) {
   const msgEn = S.maintenance_msg_en || 'We are updating our website to serve you better. We will be back shortly.';
   const wa = intl(S.whatsapp || S.phone1 || '0559407770');
   const phone = S.phone1 || '0559407770';
+  const fmt = v => { const d = intl(v); return d.length === 12 && d.startsWith('966') ? '+966 ' + d.slice(3, 5) + ' ' + d.slice(5, 8) + ' ' + d.slice(8) : String(v); };
   return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>APEX WAVE HORIZON — قريباً</title><link rel="icon" href="/assets/logo-mark.png">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500&family=Cinzel:wght@600&display=swap" rel="stylesheet">
@@ -49,7 +50,7 @@ p{margin:0;font-size:17px;line-height:1.9;color:rgba(244,241,234,.78)}p.en{direc
 <h1>نعود <span>قريباً</span></h1>
 <p>${esc(msg)}</p><p class="en">${esc(msgEn)}</p>
 <div class="bar" aria-hidden="true"><i></i></div>
-<div class="c"><a class="w" href="https://wa.me/${esc(wa)}">تواصل عبر واتساب</a><a class="t" href="tel:+${esc(intl(phone))}" dir="ltr">${esc(phone)}</a></div>
+<div class="c"><a class="w" href="https://wa.me/${esc(wa)}">تواصل عبر واتساب</a><a class="t" href="tel:+${esc(intl(phone))}" dir="ltr">${esc(fmt(phone))}</a></div>
 </main></body></html>`;
 }
 
